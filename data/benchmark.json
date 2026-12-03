@@ -1,0 +1,34 @@
+{
+  "title": { "es": "Benchmark casero: medí vos mismo si sirvió o fue placebo", "en": "Home benchmark: measure for yourself whether it helped or was placebo" },
+  "why": { "es": "Los FPS máximos y promedios engañan. Lo que se siente como fluidez es el 1 % Low (los peores frames) y la regularidad de los frametimes.", "en": "Max and average FPS mislead. What feels like smoothness is the 1 % Low (the worst frames) and frametime consistency." },
+  "glossary": [
+    { "term": "1% Low", "def": { "es": "Promedio de los frames más lentos (el peor 1 % del tiempo). Cuanto más cerca del promedio, más fluido.", "en": "Average of the slowest frames (the worst 1 % of the time). The closer to the average, the smoother." } },
+    { "term": "Frametime", "def": { "es": "Milisegundos que tarda cada frame. Picos altos = tirones aunque el FPS promedio sea bueno.", "en": "Milliseconds each frame takes. High spikes = stutter even if average FPS is good." } }
+  ],
+  "protocol": [
+    { "es": "Cierra navegadores y apps de fondo; usa el mismo escenario del juego (misma ruta o escena repetible).", "en": "Close browsers and background apps; use the same game scenario (same route or repeatable scene)." },
+    { "es": "Mide 3 pasadas de 60–120 s ANTES del cambio y toma la mediana.", "en": "Take 3 runs of 60–120 s BEFORE the change and use the median." },
+    { "es": "Aplica UN solo cambio (con su script) y reinicia si lo pide.", "en": "Apply ONE change only (with its script) and reboot if asked." },
+    { "es": "Repite las 3 pasadas DESPUÉS y compara 1 % Low y frametimes, no solo el promedio.", "en": "Repeat the 3 runs AFTER and compare 1 % Low and frametimes, not just the average." },
+    { "es": "Si la diferencia está dentro de la variación entre pasadas (unos pocos %), fue placebo. Revierte si no aporta.", "en": "If the difference is within run-to-run variation (a few %), it was placebo. Revert if it adds nothing." }
+  ],
+  "tools": {
+    "windows": [
+      { "name": "PresentMon", "url": "https://github.com/GameTechDev/PresentMon", "winget": "winget install --id Intel.PresentMon -e", "how": { "es": "Captura frametimes por aplicación; úsalo con una hoja de cálculo o CapFrameX.", "en": "Captures per-application frametimes; use it with a spreadsheet or CapFrameX." } },
+      { "name": "CapFrameX", "url": "https://github.com/CXWorld/CapFrameX", "winget": "winget install --id CXWorld.CapFrameX -e", "how": { "es": "Interfaz para capturar y comparar 1 % Low y frametimes; usa PresentMon por debajo.", "en": "Interface to capture and compare 1 % Low and frametimes; uses PresentMon underneath." } }
+    ],
+    "windows_note": { "es": "Los ID de winget están escritos de memoria y no se verificaron: comprueba con «winget search NOMBRE».", "en": "The winget IDs are written from memory and were not verified: check with «winget search NAME»." },
+    "linux": [
+      {
+        "name": "MangoHud",
+        "url": "https://github.com/flightlessmango/MangoHud",
+        "cmd": "mangohud %command%",
+        "how": { "es": "En Steam, opciones de lanzamiento: mangohud %command%. Registro: Shift_L+F2 (por defecto) inicia/detiene el log.", "en": "In Steam launch options: mangohud %command%. Logging: Shift_L+F2 (default) starts/stops the log." },
+        "log_cmd": "MANGOHUD_CONFIG=output_folder=$HOME/mangologs,log_duration=60,autostart_log=5 mangohud %command%"
+      }
+    ],
+    "macos": [
+      { "name": "Metal HUD", "cmd": "MTL_HUD_ENABLED=1 /ruta/al/juego", "how": { "es": "Superposición de rendimiento integrada en macOS reciente; muestra FPS y frametime.", "en": "Performance overlay built into recent macOS; shows FPS and frametime." } }
+    ]
+  }
+}

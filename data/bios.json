@@ -1,0 +1,40 @@
+{
+  "intro": { "es": "Cuatro ajustes de BIOS/UEFI que sí hacen diferencia. Los nombres cambian según el fabricante: busca el término equivalente. Anota cada valor original antes de cambiarlo.", "en": "Four BIOS/UEFI settings that do make a difference. Names vary by vendor: look for the equivalent term. Write down each original value before changing it." },
+  "key_settings": [
+    {
+      "id": "xmp-expo",
+      "title": { "es": "Perfil XMP / EXPO / DOCP de la RAM", "en": "RAM XMP / EXPO / DOCP profile" },
+      "what": { "es": "Tu RAM suele arrancar a una frecuencia base conservadora (p. ej., DDR4-2133 o DDR5-4800). El perfil activa la frecuencia y latencias con las que se vende el módulo.", "en": "Your RAM usually boots at a conservative base speed (e.g., DDR4-2133 or DDR5-4800). The profile enables the speed and timings the module is sold with." },
+      "how": { "es": "BIOS → Ajustes de memoria/AI Tweaker/Extreme Tweaker → XMP (Intel), EXPO (AMD DDR5) o DOCP (AMD DDR4) → Perfil 1. Verifica la frecuencia en CPU-Z.", "en": "BIOS → Memory/AI Tweaker/Extreme Tweaker settings → XMP (Intel), EXPO (AMD DDR5) or DOCP (AMD DDR4) → Profile 1. Verify the speed in CPU-Z." },
+      "warning": { "es": "Si el equipo no arranca, limpia CMOS o espera el reintento automático y vuelve a la frecuencia base. Es un perfil oficial del módulo, pero la estabilidad depende de tu CPU/placa. Es raro que no valga la pena: en iGPU y juegos limitados por CPU es donde más se nota.", "en": "If the machine does not boot, clear CMOS or wait for the automatic retry and return to base speed. It is an official module profile, but stability depends on your CPU/board. It is rarely not worth it: iGPU and CPU-bound games benefit most." }
+    },
+    {
+      "id": "rebar",
+      "title": { "es": "Resizable BAR / Smart Access Memory", "en": "Resizable BAR / Smart Access Memory" },
+      "what": { "es": "Permite que la CPU acceda a toda la VRAM de la GPU de una vez. Ayuda en algunos juegos y no cambia otros.", "en": "Lets the CPU access the entire GPU VRAM at once. Helps some games and changes nothing in others." },
+      "how": { "es": "Requiere GPU, CPU, placa y driver compatibles. BIOS → Above 4G Decoding: Enabled → Resizable BAR / Smart Access Memory: Enabled. Verifica en GPU-Z (campo Resizable BAR).", "en": "Requires compatible GPU, CPU, board and driver. BIOS → Above 4G Decoding: Enabled → Resizable BAR / Smart Access Memory: Enabled. Verify in GPU-Z (Resizable BAR field)." },
+      "warning": { "es": "Activa también el modo UEFI (sin CSM). Mide: en unos pocos títulos puede empeorar ligeramente.", "en": "Also enable UEFI mode (no CSM). Measure: in a few titles it can slightly worsen results." }
+    },
+    {
+      "id": "uefi-no-csm",
+      "title": { "es": "Modo UEFI puro sin CSM / Legacy", "en": "Pure UEFI mode without CSM / Legacy" },
+      "what": { "es": "CSM emula BIOS antiguo. Para ReBAR, Secure Boot y Windows 11 necesitas UEFI puro con disco GPT.", "en": "CSM emulates legacy BIOS. For ReBAR, Secure Boot and Windows 11 you need pure UEFI with a GPT disk." },
+      "how": { "es": "Instalación nueva: elige UEFI y desactiva CSM antes de instalar. Windows 10+ ya instalado en MBR: valida con 'mbr2gpt /validate /allowfullos' y convierte con 'mbr2gpt /convert /allowfullos' ANTES de desactivar CSM.", "en": "New install: choose UEFI and disable CSM before installing. Windows 10+ already installed on MBR: validate with 'mbr2gpt /validate /allowfullos' and convert with 'mbr2gpt /convert /allowfullos' BEFORE disabling CSM." },
+      "warning": { "es": "Si desactivas CSM con Windows instalado en MBR sin convertir, no arrancará. Haz backup antes.", "en": "If you disable CSM with Windows installed on MBR without converting, it will not boot. Back up first." }
+    },
+    {
+      "id": "charge-fan",
+      "title": { "es": "Límite de carga y curva de ventilación", "en": "Charge limit and fan curve" },
+      "what": { "es": "Limitar la carga de la batería (≈80 %) reduce su desgaste a largo plazo. Una curva de ventilación menos agresiva baja ruido; una más agresiva baja temperaturas.", "en": "Limiting battery charge (≈80 %) reduces long-term wear. A gentler fan curve lowers noise; a more aggressive one lowers temperatures." },
+      "how": { "es": "BIOS o app del fabricante (Battery Care, Conservation Mode, Charge Limit). Alternativa ligera en Windows/Linux: G-Helper, Legion Toolkit, TLP (ver Software por Marca).", "en": "BIOS or vendor app (Battery Care, Conservation Mode, Charge Limit). Lightweight alternative on Windows/Linux: G-Helper, Legion Toolkit, TLP (see Software by Brand)." },
+      "warning": { "es": "No todas las laptops lo soportan. Un ventilador demasiado lento con polvo o pasta seca provoca thermal throttling.", "en": "Not all laptops support it. A fan that is too slow with dust or dry paste causes thermal throttling." }
+    }
+  ],
+  "do_not_touch": [
+    { "item": { "es": "Voltajes de CPU/RAM/SoC manuales", "en": "Manual CPU/RAM/SoC voltages" }, "reason": { "es": "Puede dañar el hardware o causar inestabilidad intermitente. Sin conocimiento de overclock, no.", "en": "Can damage hardware or cause intermittent instability. Without overclocking knowledge, don't." } },
+    { "item": { "es": "Cambiar SATA de AHCI a RAID/IRST con el sistema ya instalado", "en": "Switching SATA from AHCI to RAID/IRST on an installed system" }, "reason": { "es": "Windows puede no arrancar (INACCESSIBLE_BOOT_DEVICE) si no tiene el driver cargado.", "en": "Windows may fail to boot (INACCESSIBLE_BOOT_DEVICE) if the driver is not loaded." } },
+    { "item": { "es": "Desactivar TPM / Secure Boot en Windows 11", "en": "Disabling TPM / Secure Boot on Windows 11" }, "reason": { "es": "Windows 11 y algunos anti-cheat los exigen.", "en": "Windows 11 and some anti-cheats require them." } },
+    { "item": { "es": "Límites de potencia (PL1/PL2, PPT) sin refrigeración adecuada", "en": "Power limits (PL1/PL2, PPT) without adequate cooling" }, "reason": { "es": "Más temperatura y ruido, y en laptops puede acortar la vida útil.", "en": "More heat and noise, and on laptops can shorten lifespan." } },
+    { "item": { "es": "Actualizar BIOS sin necesidad y sin energía estable", "en": "Updating BIOS without need and without stable power" }, "reason": { "es": "Un corte durante la actualización puede dejar la placa inutilizable. Actualiza solo si resuelve un problema que tienes.", "en": "A power cut during the update can brick the board. Update only if it fixes a problem you have." } }
+  ]
+}

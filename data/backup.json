@@ -1,0 +1,129 @@
+{
+  "groups": [
+    {
+      "id": "windows-modern",
+      "os": ["windows-7", "windows-8", "windows-8-1", "windows-10", "windows-10-ltsc", "windows-11"],
+      "title": { "es": "Windows 7 a 11", "en": "Windows 7 to 11" },
+      "methods": [
+        {
+          "id": "restore-point-gui",
+          "title": { "es": "Punto de restauración (interfaz gráfica)", "en": "Restore point (GUI)" },
+          "steps": { "es": "Win+R → sysdm.cpl → pestaña «Protección del sistema» → selecciona C: → Configurar (activar protección) → Crear…", "en": "Win+R → sysdm.cpl → «System Protection» tab → select C: → Configure (enable protection) → Create…" },
+          "commands": [
+            { "cmd": "sysdm.cpl", "desc": { "es": "Abre Propiedades del sistema.", "en": "Opens System Properties." }, "shell": "cmd", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "restore-point-ps",
+          "title": { "es": "Punto de restauración (PowerShell)", "en": "Restore point (PowerShell)" },
+          "steps": { "es": "Requiere Protección del sistema activada. Por defecto Windows limita a un punto cada 24 h.", "en": "Requires System Protection enabled. By default Windows limits to one point per 24 h." },
+          "commands": [
+            { "cmd": "Enable-ComputerRestore -Drive \"C:\\\"", "desc": { "es": "Activa la protección en C:.", "en": "Enables protection on C:." }, "shell": "powershell", "requires_admin": true },
+            { "cmd": "Checkpoint-Computer -Description \"FastNeat\" -RestorePointType MODIFY_SETTINGS", "desc": { "es": "Crea el punto de restauración.", "en": "Creates the restore point." }, "shell": "powershell", "requires_admin": true }
+          ]
+        },
+        {
+          "id": "files-robocopy",
+          "title": { "es": "Copiar tus archivos con robocopy", "en": "Copy your files with robocopy" },
+          "steps": { "es": "Cambia D:\\Backup por tu disco externo. /E copia subcarpetas; /XJ evita bucles de uniones.", "en": "Change D:\\Backup to your external drive. /E copies subfolders; /XJ avoids junction loops." },
+          "commands": [
+            { "cmd": "robocopy \"%USERPROFILE%\\Documents\" \"D:\\Backup\\Documents\" /E /R:1 /W:1 /XJ", "desc": { "es": "Copia Documentos.", "en": "Copies Documents." }, "shell": "cmd", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "reg-export",
+          "title": { "es": "Exportar el Registro", "en": "Export the Registry" },
+          "steps": { "es": "Guarda copias .reg para poder importarlas con doble clic.", "en": "Saves .reg copies you can import by double-clicking." },
+          "commands": [
+            { "cmd": "reg export HKCU \"%USERPROFILE%\\Desktop\\fn-hkcu.reg\" /y", "desc": { "es": "Exporta HKEY_CURRENT_USER.", "en": "Exports HKEY_CURRENT_USER." }, "shell": "cmd", "requires_admin": false },
+            { "cmd": "reg export \"HKLM\\SOFTWARE\" \"%USERPROFILE%\\Desktop\\fn-hklm-software.reg\" /y", "desc": { "es": "Exporta HKLM\\SOFTWARE (puede ser grande).", "en": "Exports HKLM\\SOFTWARE (can be large)." }, "shell": "cmd", "requires_admin": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-xp",
+      "os": ["windows-xp"],
+      "title": { "es": "Windows XP", "en": "Windows XP" },
+      "methods": [
+        {
+          "id": "restore-point-gui-xp",
+          "title": { "es": "Punto de restauración (GUI)", "en": "Restore point (GUI)" },
+          "steps": { "es": "Inicio → Todos los programas → Accesorios → Herramientas del sistema → Restaurar sistema → «Crear un punto de restauración».", "en": "Start → All Programs → Accessories → System Tools → System Restore → «Create a restore point»." },
+          "commands": [
+            { "cmd": "%SystemRoot%\\system32\\restore\\rstrui.exe", "desc": { "es": "Abre Restaurar sistema.", "en": "Opens System Restore." }, "shell": "cmd", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "files-xcopy",
+          "title": { "es": "Copiar archivos con xcopy", "en": "Copy files with xcopy" },
+          "steps": { "es": "robocopy no viene en XP; xcopy sí. /I crea la carpeta destino si no existe.", "en": "robocopy does not ship with XP; xcopy does. /I creates the destination folder if missing." },
+          "commands": [
+            { "cmd": "xcopy \"%USERPROFILE%\\Mis documentos\" \"D:\\Backup\\Mis documentos\" /E /I /H /Y", "desc": { "es": "Copia Mis documentos (ruta en español; en inglés: My Documents).", "en": "Copies My Documents." }, "shell": "cmd", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "reg-export-xp",
+          "title": { "es": "Exportar el Registro", "en": "Export the Registry" },
+          "steps": { "es": "Guarda una copia .reg del usuario actual.", "en": "Saves a .reg copy of the current user." },
+          "commands": [
+            { "cmd": "reg export HKCU \"%USERPROFILE%\\Escritorio\\fn-hkcu.reg\"", "desc": { "es": "Exporta HKEY_CURRENT_USER.", "en": "Exports HKEY_CURRENT_USER." }, "shell": "cmd", "requires_admin": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "os": ["linux"],
+      "title": { "es": "Linux (universal)", "en": "Linux (universal)" },
+      "methods": [
+        {
+          "id": "rsync-config",
+          "title": { "es": "Copiar ~/.config con rsync", "en": "Copy ~/.config with rsync" },
+          "steps": { "es": "Cambia /ruta/backup por tu disco externo.", "en": "Change /ruta/backup to your external drive." },
+          "commands": [
+            { "cmd": "rsync -avh --progress ~/.config/ /ruta/backup/config/", "desc": { "es": "Copia la configuración de usuario.", "en": "Copies user configuration." }, "shell": "bash", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "tar-config",
+          "title": { "es": "Archivo comprimido de ~/.config", "en": "Compressed archive of ~/.config" },
+          "steps": { "es": "Un solo archivo fácil de mover.", "en": "One file that is easy to move." },
+          "commands": [
+            { "cmd": "tar -czvf ~/config-backup-$(date +%F).tar.gz -C ~ .config", "desc": { "es": "Crea el .tar.gz.", "en": "Creates the .tar.gz." }, "shell": "bash", "requires_admin": false }
+          ]
+        },
+        {
+          "id": "timeshift",
+          "title": { "es": "Instantánea del sistema con Timeshift", "en": "System snapshot with Timeshift" },
+          "steps": { "es": "Timeshift protege archivos del sistema (no tus documentos). Instálalo con tu gestor si no lo tienes y configura el destino la primera vez desde su interfaz.", "en": "Timeshift protects system files (not your documents). Install it with your package manager if missing and set the destination once from its interface." },
+          "commands": [
+            { "cmd": "sudo timeshift --create --comments \"FastNeat\" --tags D", "desc": { "es": "Crea una instantánea.", "en": "Creates a snapshot." }, "shell": "bash", "requires_admin": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos",
+      "os": ["macos-apple-silicon", "macos-intel"],
+      "title": { "es": "macOS", "en": "macOS" },
+      "methods": [
+        {
+          "id": "time-machine",
+          "title": { "es": "Time Machine (GUI)", "en": "Time Machine (GUI)" },
+          "steps": { "es": "Ajustes del Sistema → General → Time Machine → Añadir disco de copia de seguridad → Hacer copia ahora.", "en": "System Settings → General → Time Machine → Add Backup Disk → Back Up Now." },
+          "commands": []
+        },
+        {
+          "id": "tmutil",
+          "title": { "es": "Copia desde Terminal", "en": "Backup from Terminal" },
+          "steps": { "es": "startbackup requiere un destino ya configurado. localsnapshot crea una instantánea APFS local.", "en": "startbackup requires an already configured destination. localsnapshot creates a local APFS snapshot." },
+          "commands": [
+            { "cmd": "tmutil startbackup --block", "desc": { "es": "Inicia Time Machine y espera.", "en": "Starts Time Machine and waits." }, "shell": "bash", "requires_admin": false },
+            { "cmd": "tmutil localsnapshot", "desc": { "es": "Crea una instantánea local.", "en": "Creates a local snapshot." }, "shell": "bash", "requires_admin": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

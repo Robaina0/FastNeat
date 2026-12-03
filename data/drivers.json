@@ -1,0 +1,49 @@
+{
+  "windows": {
+    "ddu": {
+      "name": "Display Driver Uninstaller (DDU)",
+      "url": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu",
+      "note": { "es": "Gratuito, de código cerrado. Úsalo en Modo seguro cuando cambies de marca de GPU o tengas errores de driver persistentes. No lo uses por rutina.", "en": "Freeware, closed source. Use it in Safe Mode when switching GPU vendor or with persistent driver errors. Do not use it as routine." }
+    },
+    "steps": [
+      { "es": "Descarga primero el driver nuevo y guárdalo en una carpeta local.", "en": "Download the new driver first and save it to a local folder." },
+      { "es": "Desconecta de internet (para que Windows Update no instale otro driver) y entra en Modo seguro.", "en": "Disconnect from the internet (so Windows Update does not install another driver) and enter Safe Mode." },
+      { "es": "Ejecuta DDU → «Limpiar y reiniciar». Instala el driver que descargaste y reconecta.", "en": "Run DDU → «Clean and restart». Install the driver you downloaded and reconnect." }
+    ],
+    "safe_mode": [
+      { "cmd": "bcdedit /set {current} safeboot minimal", "desc": { "es": "Arrancar en Modo seguro en el próximo reinicio.", "en": "Boot into Safe Mode on next restart." }, "shell": "cmd", "requires_admin": true },
+      { "cmd": "bcdedit /deletevalue {current} safeboot", "desc": { "es": "Volver al arranque normal (ejecútalo estando en Modo seguro).", "en": "Return to normal boot (run it while in Safe Mode)." }, "shell": "cmd", "requires_admin": true }
+    ],
+    "nvcleanstall": {
+      "name": "NVCleanstall",
+      "url": "https://www.techpowerup.com/nvcleanstall/",
+      "note": { "es": "Gratuito, de código cerrado. Permite instalar el driver NVIDIA sin componentes opcionales (telemetría, GeForce Experience). Es una decisión de comodidad vs. minimalismo.", "en": "Freeware, closed source. Lets you install the NVIDIA driver without optional components (telemetry, GeForce Experience). A convenience vs minimalism decision." }
+    },
+    "amd_note": { "es": "En AMD Adrenalin elige el tipo de instalación «Solo driver» si no quieres el software adicional.", "en": "In AMD Adrenalin choose the «Driver only» install type if you do not want the extra software." }
+  },
+  "linux": {
+    "decision": { "es": "AMD e Intel: usa Mesa (ya viene incluido y es lo recomendado; no instales drivers propietarios). NVIDIA: nouveau sirve para tareas básicas pero rinde mucho menos; para juegos y aceleración completa usa el driver propietario.", "en": "AMD and Intel: use Mesa (already included and recommended; do not install proprietary drivers). NVIDIA: nouveau works for basic tasks but performs much less; for games and full acceleration use the proprietary driver." },
+    "check": [
+      { "cmd": "lspci -k | grep -A3 -E \"VGA|3D\"", "desc": { "es": "Muestra tu GPU y el driver en uso.", "en": "Shows your GPU and the driver in use." }, "shell": "bash", "requires_admin": false }
+    ],
+    "nvidia": {
+      "debian": [
+        { "cmd": "sudo apt install nvidia-driver", "desc": { "es": "Debian: requiere habilitar los repos non-free y non-free-firmware.", "en": "Debian: requires enabling the non-free and non-free-firmware repos." }, "shell": "bash", "requires_admin": true }
+      ],
+      "ubuntu": [
+        { "cmd": "sudo ubuntu-drivers install", "desc": { "es": "Ubuntu y derivadas: instala el driver recomendado.", "en": "Ubuntu and derivatives: installs the recommended driver." }, "shell": "bash", "requires_admin": true }
+      ],
+      "arch": [
+        { "cmd": "sudo pacman -S nvidia", "desc": { "es": "Arch con kernel estándar. Para otros kernels usa nvidia-dkms; para GPU Turing o posteriores existe nvidia-open.", "en": "Arch with the standard kernel. For other kernels use nvidia-dkms; for Turing or newer GPUs nvidia-open exists." }, "shell": "bash", "requires_admin": true }
+      ],
+      "fedora": [
+        { "cmd": "sudo dnf install akmod-nvidia", "desc": { "es": "Fedora: habilita primero RPM Fusion (instrucciones en rpmfusion.org). Espera unos minutos tras instalar antes de reiniciar.", "en": "Fedora: enable RPM Fusion first (instructions at rpmfusion.org). Wait a few minutes after installing before rebooting." }, "shell": "bash", "requires_admin": true }
+      ],
+      "void": [
+        { "cmd": "sudo xbps-install -S void-repo-nonfree && sudo xbps-install -S nvidia", "desc": { "es": "Void: habilita el repo nonfree e instala el driver.", "en": "Void: enable the nonfree repo and install the driver." }, "shell": "bash", "requires_admin": true }
+      ]
+    },
+    "secure_boot_note": { "es": "Con Secure Boot activo, los módulos del driver propietario deben estar firmados (MOK). Si no sabes hacerlo, desactiva Secure Boot o sigue la guía de tu distribución.", "en": "With Secure Boot enabled, proprietary driver modules must be signed (MOK). If you do not know how, disable Secure Boot or follow your distribution's guide." },
+    "revert": { "es": "Para volver a nouveau: desinstala el paquete NVIDIA con tu gestor y reinicia (en Debian/Ubuntu: \"sudo apt remove --purge '~nnvidia-.*'\" y luego reinicia).", "en": "To go back to nouveau: uninstall the NVIDIA package with your manager and reboot (on Debian/Ubuntu: \"sudo apt remove --purge '~nnvidia-.*'\" then reboot)." }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "intro": { "es": "Bajar consumo sin perder control de ventiladores ni límite de batería. Las alternativas de terceros solo soportan ciertos modelos: lee la lista de compatibilidad del proyecto antes de instalar.", "en": "Lower resource use without losing fan control or battery limit. Third-party replacements only support certain models: read the project's compatibility list before installing." },
+  "uninstall_generic": "winget list | findstr /i \"NOMBRE\"",
+  "brands": [
+    {
+      "id": "asus",
+      "label": "ASUS",
+      "factory_software": ["Armoury Crate", "MyASUS"],
+      "replacements": [
+        { "name": "G-Helper", "url": "https://github.com/seerge/g-helper", "desc": { "es": "Reemplaza Armoury Crate: perfiles, ventiladores, límite de carga. Necesita el driver ACPI de ASUS.", "en": "Replaces Armoury Crate: profiles, fans, charge limit. Needs the ASUS ACPI driver." } }
+      ],
+      "linux_alternatives": [
+        { "name": "asusctl / asus-linux", "url": "https://asus-linux.org", "desc": { "es": "Control de perfiles, ventiladores y teclado en Linux.", "en": "Profiles, fans and keyboard control on Linux." } }
+      ],
+      "note": { "es": "Mantén MyASUS solo si usas actualizaciones de firmware/drivers de ASUS. Armoury Crate se desinstala desde Aplicaciones; si queda residual, usa su desinstalador oficial.", "en": "Keep MyASUS only if you use ASUS firmware/driver updates. Armoury Crate is uninstalled from Apps; if leftovers remain, use its official uninstaller." },
+      "uninstall_hint": "winget list | findstr /i \"Armoury\""
+    },
+    {
+      "id": "lenovo",
+      "label": "Lenovo",
+      "factory_software": ["Lenovo Vantage"],
+      "replacements": [
+        { "name": "Lenovo Legion Toolkit", "url": "https://github.com/BartoszCichecki/LenovoLegionToolkit", "desc": { "es": "Para Legion/LOQ y algunos IdeaPad Gaming: modo de energía, ventiladores, límite de carga, RGB.", "en": "For Legion/LOQ and some IdeaPad Gaming: power mode, fans, charge limit, RGB." } }
+      ],
+      "linux_alternatives": [
+        { "name": "LenovoLegionLinux", "url": "https://github.com/johnfanv2/LenovoLegionLinux", "desc": { "es": "Control de laptops Legion en Linux.", "en": "Legion laptop control on Linux." } }
+      ],
+      "note": { "es": "En ThinkPad/IdeaPad no hay un reemplazo equivalente: Vantage es opcional para el sistema, pero conserva el modo de conservación de batería si lo usas.", "en": "On ThinkPad/IdeaPad there is no equivalent replacement: Vantage is optional for the system, but it holds the battery conservation mode if you use it." },
+      "uninstall_hint": "winget list | findstr /i \"Vantage\""
+    },
+    {
+      "id": "gigabyte",
+      "label": "GIGABYTE",
+      "factory_software": ["GIGABYTE Control Center (GCC)", "GiMATE"],
+      "replacements": [
+        { "name": "HWiNFO64", "url": "https://www.hwinfo.com", "desc": { "es": "Para monitorizar temperaturas y ventiladores sin el centro de control.", "en": "To monitor temperatures and fans without the control center." } }
+      ],
+      "linux_alternatives": [],
+      "note": { "es": "No hay un reemplazo de código abierto equivalente conocido para el control de ventiladores/perfiles. Aligera: deshabilita el inicio automático del GCC y los módulos que no uses; monitoriza con HWiNFO64.", "en": "No known open-source equivalent for fan/profile control. Lighten it: disable GCC autostart and unused modules; monitor with HWiNFO64." },
+      "uninstall_hint": "winget list | findstr /i \"GIGABYTE\""
+    },
+    {
+      "id": "acer",
+      "label": "Acer",
+      "factory_software": ["Acer Care Center", "NitroSense / PredatorSense"],
+      "replacements": [],
+      "linux_alternatives": [],
+      "note": { "es": "Acer Care Center se puede quitar sin perder funciones críticas. NitroSense/PredatorSense controlan ventiladores: no hay reemplazo universal, así que mantenlos si los necesitas y desactiva su inicio automático.", "en": "Acer Care Center can be removed without losing critical functions. NitroSense/PredatorSense control fans: there is no universal replacement, so keep them if you need them and disable their autostart." },
+      "uninstall_hint": "winget list | findstr /i \"Acer\""
+    },
+    {
+      "id": "msi",
+      "label": "MSI",
+      "factory_software": ["MSI Center"],
+      "replacements": [
+        { "name": "MSI Afterburner", "url": "https://www.msi.com/Landing/afterburner/graphics-cards", "desc": { "es": "Curva de GPU y ventilador sin el resto de módulos.", "en": "GPU and fan curve without the other modules." } }
+      ],
+      "linux_alternatives": [
+        { "name": "msi-ec", "url": "https://github.com/BeardOverflow/msi-ec", "desc": { "es": "Controlador de kernel para el controlador embebido de algunas laptops MSI.", "en": "Kernel driver for the embedded controller of some MSI laptops." } }
+      ],
+      "note": { "es": "En MSI Center instala solo los módulos que uses (por ejemplo, perfil de usuario y ventiladores) y elimina el resto.", "en": "In MSI Center install only the modules you use (e.g., user scenario and fans) and remove the rest." },
+      "uninstall_hint": "winget list | findstr /i \"MSI\""
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "factory_software": ["HP Support Assistant", "OMEN Gaming Hub"],
+      "replacements": [
+        { "name": "OmenMon", "url": "https://github.com/OmenMon/OmenMon", "desc": { "es": "Alternativa ligera para ventiladores y estado en laptops OMEN compatibles.", "en": "Lightweight alternative for fans and status on compatible OMEN laptops." } }
+      ],
+      "linux_alternatives": [],
+      "note": { "es": "HP Support Assistant se puede desinstalar sin riesgo para el sistema. Para OMEN, revisa la lista de modelos compatibles de OmenMon.", "en": "HP Support Assistant can be uninstalled without risk to the system. For OMEN, check OmenMon's supported-model list." },
+      "uninstall_hint": "winget list | findstr /i \"HP\""
+    },
+    {
+      "id": "dell",
+      "label": "Dell",
+      "factory_software": ["SupportAssist", "Dell Optimizer", "Alienware Command Center"],
+      "replacements": [
+        { "name": "Dell Command | Update", "url": "https://www.dell.com/support/home/en-us/product-support/product/command-update/overview", "desc": { "es": "Actualizador oficial más ligero que SupportAssist.", "en": "Official updater lighter than SupportAssist." } },
+        { "name": "AlienFX Tools", "url": "https://github.com/T-Troll/alienfx-tools", "desc": { "es": "Alternativa de código abierto para iluminación y ventiladores en Alienware.", "en": "Open-source alternative for lighting and fans on Alienware." } }
+      ],
+      "linux_alternatives": [],
+      "note": { "es": "SupportAssist y Dell Optimizer se pueden desinstalar; actualiza drivers con Dell Command | Update o desde la web oficial.", "en": "SupportAssist and Dell Optimizer can be uninstalled; update drivers with Dell Command | Update or from the official site." },
+      "uninstall_hint": "winget list | findstr /i \"Dell SupportAssist\""
+    },
+    {
+      "id": "samsung",
+      "label": "Samsung",
+      "factory_software": ["Samsung Settings", "Samsung Update"],
+      "replacements": [],
+      "linux_alternatives": [],
+      "note": { "es": "No hay reemplazo equivalente. Mantén lo que uses (límite de carga, modo silencioso) y desactiva el inicio automático del resto.", "en": "No equivalent replacement. Keep what you use (charge limit, silent mode) and disable autostart of the rest." },
+      "uninstall_hint": "winget list | findstr /i \"Samsung\""
+    },
+    {
+      "id": "other",
+      "label": "Otra / Other",
+      "factory_software": [],
+      "replacements": [],
+      "linux_alternatives": [],
+      "note": { "es": "Revisa Aplicaciones instaladas e Inicio: lo del fabricante que no uses (actualizadores, «centros de soporte») se puede quitar. Conserva el control de ventiladores/batería si lo necesitas.", "en": "Review Installed apps and Startup: manufacturer items you do not use (updaters, «support centers») can be removed. Keep fan/battery control if you need it." },
+      "uninstall_hint": "winget list"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "kits": [
+    {
+      "id": "fresh-install", "icon": "disc",
+      "title": { "es": "Recién formateado", "en": "Fresh install" },
+      "description": {
+        "es": "Base limpia y segura para un sistema recién instalado: auditar inicio, TRIM, extensiones visibles, DNS y lo mínimo útil.",
+        "en": "Clean, safe base for a freshly installed system: audit startup, TRIM, visible extensions, DNS and the useful minimum."
+      },
+      "max_risk": "intermedio",
+      "warning": null
+    },
+    {
+      "id": "old-pc", "icon": "hourglass",
+      "title": { "es": "PC antigua / 4 GB DDR2-DDR3", "en": "Old PC / 4 GB DDR2-DDR3" },
+      "description": {
+        "es": "Menos procesos y efectos para máquinas justas. Ninguna configuración reemplaza una RAM insuficiente o un HDD lento: ver el consejo de renovación.",
+        "en": "Fewer processes and effects for tight machines. No setting replaces too little RAM or a slow HDD: see the renewal advice."
+      },
+      "max_risk": "intermedio",
+      "warning": {
+        "es": "Los ajustes de servicios (SysMain, indexación) dan resultados mixtos: mide antes y después.",
+        "en": "Service tweaks (SysMain, indexing) give mixed results: measure before and after."
+      }
+    },
+    {
+      "id": "visual-recipe", "icon": "palette",
+      "title": { "es": "Receta visual: XFCE / Windows lindo y ligero", "en": "Visual recipe: pretty, light XFCE / Windows" },
+      "description": {
+        "es": "Estética sin procesos pesados: tema oscuro, menús, dock ligero, íconos y cursores.",
+        "en": "Aesthetics without heavy processes: dark theme, menus, light dock, icons and cursors."
+      },
+      "max_risk": "seguro",
+      "warning": null
+    },
+    {
+      "id": "terminal", "icon": "terminal",
+      "title": { "es": "Terminal rápida y estética con fastfetch/starship", "en": "Fast, pretty terminal with fastfetch/starship" },
+      "description": {
+        "es": "Prompt Starship y resumen fastfetch en tu terminal, con copia de seguridad del perfil.",
+        "en": "Starship prompt and fastfetch summary in your terminal, with a profile backup."
+      },
+      "max_risk": "seguro",
+      "warning": null
+    },
+    {
+      "id": "extreme", "icon": "bolt",
+      "title": { "es": "Modo Extremo / Competitivo [Avanzado - Alto Riesgo]", "en": "Extreme / Competitive mode [Advanced - High Risk]" },
+      "description": {
+        "es": "Para quien quiere exprimir la latencia y recortar procesos residentes al límite.",
+        "en": "For users who want to squeeze latency and trim resident processes to the limit."
+      },
+      "max_risk": "avanzado",
+      "warning": {
+        "es": "Estos ajustes reducen latencia y procesos residentes al límite, pero no duplican FPS si tu gráfica es el límite. Usa el script de reversión si notas alguna incompatibilidad.",
+        "en": "These tweaks reduce latency and resident processes to the limit, but they do not double FPS if your GPU is the limit. Use the undo script if you notice any incompatibility."
+      }
+    }
+  ],
+  "filters": [
+    {
+      "id": "safe-only",
+      "label": {
+        "es": "Solo cambios 100% seguros (sin tocar servicios críticos ni Registro profundo)",
+        "en": "Only 100% safe changes (no critical services or deep Registry)"
+      },
+      "rule": { "field": "safe_filter", "equals": true },
+      "note": {
+        "es": "Incluye únicamente fichas con riesgo «Seguro» y safe_filter=true.",
+        "en": "Includes only fichas with «Safe» risk and safe_filter=true."
+      }
+    }
+  ]
+}

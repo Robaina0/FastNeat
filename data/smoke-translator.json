@@ -1,0 +1,138 @@
+{
+  "verdicts": {
+    "smoke": { "es": "Puro humo", "en": "Pure smoke" },
+    "partial": { "es": "Parcial / depende", "en": "Partial / depends" },
+    "real-cost": { "es": "Real, pero con costo", "en": "Real, but with a cost" }
+  },
+  "empty_state": { "es": "No tenemos ese truco aún. Si es viral, repórtalo y lo evaluamos con evidencia.", "en": "We do not have that trick yet. If it is viral, report it and we will assess it with evidence." },
+  "entries": [
+    {
+      "id": "delete-prefetch",
+      "keywords": { "es": ["prefetch", "borrar prefetch"], "en": ["prefetch", "delete prefetch"] },
+      "claim": { "es": "Borrar la carpeta Prefetch acelera Windows", "en": "Deleting the Prefetch folder speeds up Windows" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Prefetch guarda datos que acortan la carga de programas; Windows lo reconstruye y la próxima apertura es más lenta.", "en": "Smoke. Prefetch stores data that shortens program loading; Windows rebuilds it and the next launch is slower." },
+      "alternative": { "es": "Alternativa real: revisar programas de inicio y mantener el SSD con espacio libre.", "en": "Real alternative: review startup programs and keep the SSD with free space." }
+    },
+    {
+      "id": "msconfig-cores",
+      "keywords": { "es": ["limitar núcleos msconfig", "msconfig procesadores", "número de procesadores"], "en": ["msconfig cores", "number of processors"] },
+      "claim": { "es": "Limitar núcleos en msconfig mejora el arranque", "en": "Limiting cores in msconfig improves boot" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Esa opción es para depuración: limita los núcleos que Windows puede usar y suele empeorar el rendimiento.", "en": "Smoke. That option is for debugging: it limits the cores Windows can use and usually worsens performance." },
+      "alternative": { "es": "Alternativa real: Administrador de tareas → Inicio para quitar programas, no núcleos.", "en": "Real alternative: Task Manager → Startup to remove programs, not cores." }
+    },
+    {
+      "id": "disable-pagefile",
+      "keywords": { "es": ["desactivar paginación", "archivo de paginación", "pagefile"], "en": ["disable paging file", "pagefile", "virtual memory off"] },
+      "claim": { "es": "Desactivar el archivo de paginación da más velocidad", "en": "Disabling the page file gives more speed" },
+      "verdict": "smoke",
+      "explanation": { "es": "Casi siempre humo y con riesgo: sin pagefile, al agotarse la memoria comprometida los programas se cierran o fallan.", "en": "Almost always smoke and risky: without a pagefile, when committed memory runs out programs close or crash." },
+      "alternative": { "es": "Alternativa real: déjalo administrado por el sistema y, si tienes poca RAM, amplíala.", "en": "Real alternative: leave it system-managed and, if you have little RAM, add more." }
+    },
+    {
+      "id": "timer-resolution",
+      "keywords": { "es": ["timer resolution", "resolución del temporizador", "timerresolution"], "en": ["timer resolution", "timerresolution"] },
+      "claim": { "es": "Fijar Timer Resolution a 0.5 ms baja la latencia", "en": "Setting Timer Resolution to 0.5 ms lowers latency" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Algunas apps ya la piden y los resultados son inconsistentes entre equipos; puede subir consumo y no hay mejora general demostrada.", "en": "Partial. Some apps already request it and results are inconsistent between machines; it can raise power use and no general gain is proven." },
+      "alternative": { "es": "Alternativa real: mide 1 % Low antes y después; si no cambia, quítalo.", "en": "Real alternative: measure 1 % Low before and after; if nothing changes, remove it." }
+    },
+    {
+      "id": "bcdedit-tweaks",
+      "keywords": { "es": ["bcdedit", "useplatformclock", "disabledynamictick"], "en": ["bcdedit", "useplatformclock", "disabledynamictick"] },
+      "claim": { "es": "Tweaks de bcdedit (useplatformclock, disabledynamictick) bajan la latencia", "en": "bcdedit tweaks (useplatformclock, disabledynamictick) lower latency" },
+      "verdict": "smoke",
+      "explanation": { "es": "Mayormente humo y a veces dañino: cambian el reloj/temporizador del sistema, suben el consumo y pueden empeorar el rendimiento.", "en": "Mostly smoke and sometimes harmful: they change the system clock/timer, raise power use and can worsen performance." },
+      "alternative": { "es": "Alternativa real: déjalos por defecto; si ya los cambiaste, revierte con 'bcdedit /deletevalue {current} NOMBRE'.", "en": "Real alternative: leave defaults; if you already changed them, revert with 'bcdedit /deletevalue {current} NAME'." }
+    },
+    {
+      "id": "game-boosters",
+      "keywords": { "es": ["game booster", "boosters", "optimizador de juegos"], "en": ["game booster", "game optimizer"] },
+      "claim": { "es": "Un «Game Booster» duplica los FPS", "en": "A «Game Booster» doubles FPS" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Cierran procesos de fondo que tú mismo puedes cerrar; el efecto es mínimo y algunos incluyen publicidad o telemetría.", "en": "Smoke. They close background processes you can close yourself; the effect is minimal and some include ads or telemetry." },
+      "alternative": { "es": "Alternativa real: cerrar navegadores y launchers antes de jugar y revisar el inicio.", "en": "Real alternative: close browsers and launchers before playing and review startup." }
+    },
+    {
+      "id": "regedit-ping-0",
+      "keywords": { "es": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle"], "en": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle"] },
+      "claim": { "es": "Un truco de Regedit/TCP Optimizer deja el ping en 0", "en": "A Regedit/TCP Optimizer trick drops ping to 0" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. El ping depende de la distancia y la ruta hasta el servidor. Nagle/TcpAckFrequency casi no afectan a los juegos modernos, que usan UDP.", "en": "Smoke. Ping depends on distance and route to the server. Nagle/TcpAckFrequency barely affect modern games, which use UDP." },
+      "alternative": { "es": "Alternativa real: Ethernet en vez de Wi-Fi, reiniciar el router, elegir el servidor más cercano y revisar bufferbloat.", "en": "Real alternative: Ethernet instead of Wi-Fi, reboot the router, pick the nearest server and check bufferbloat." }
+    },
+    {
+      "id": "disable-defender",
+      "keywords": { "es": ["desactivar defender", "windows defender fps"], "en": ["disable defender", "defender fps"] },
+      "claim": { "es": "Desactivar Windows Defender sube los FPS", "en": "Disabling Windows Defender raises FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial y arriesgado: el ahorro es pequeño y quedas sin protección. Defender puede causar tirones al escanear.", "en": "Partial and risky: the saving is small and you lose protection. Defender can cause stutter while scanning." },
+      "alternative": { "es": "Alternativa real: añade exclusiones solo para tu carpeta de juegos y programa los escaneos fuera de tu horario.", "en": "Real alternative: add exclusions only for your games folder and schedule scans outside your hours." }
+    },
+    {
+      "id": "ram-cleaners",
+      "keywords": { "es": ["limpiador de ram", "emptystandbylist", "liberar ram"], "en": ["ram cleaner", "emptystandbylist", "free ram"] },
+      "claim": { "es": "Un «limpiador de RAM» libera memoria y acelera", "en": "A «RAM cleaner» frees memory and speeds up" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Vacía la caché (memoria en espera) que Windows usa para abrir cosas más rápido; luego todo se recarga más lento.", "en": "Smoke. It empties the cache (standby memory) Windows uses to open things faster; then everything reloads slower." },
+      "alternative": { "es": "Alternativa real: cerrar programas que no uses y, si falta RAM, ampliarla.", "en": "Real alternative: close programs you do not use and, if RAM is short, add more." }
+    },
+    {
+      "id": "defrag-ssd",
+      "keywords": { "es": ["desfragmentar ssd", "defrag ssd"], "en": ["defrag ssd", "defragment ssd"] },
+      "claim": { "es": "Desfragmentar el SSD lo hace más rápido", "en": "Defragmenting the SSD makes it faster" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo y dañino: no hay beneficio y añade escrituras. Un SSD necesita TRIM, no desfragmentación.", "en": "Smoke and harmful: no benefit and it adds writes. An SSD needs TRIM, not defragmentation." },
+      "alternative": { "es": "Alternativa real: dejar que Windows optimice (TRIM) y mantener el SSD por debajo del 80 % de uso.", "en": "Real alternative: let Windows optimize (TRIM) and keep the SSD under 80 % full." }
+    },
+    {
+      "id": "network-throttling",
+      "keywords": { "es": ["networkthrottlingindex", "systemresponsiveness"], "en": ["networkthrottlingindex", "systemresponsiveness"] },
+      "claim": { "es": "Cambiar NetworkThrottlingIndex/SystemResponsiveness mejora juegos y red", "en": "Changing NetworkThrottlingIndex/SystemResponsiveness improves games and network" },
+      "verdict": "smoke",
+      "explanation": { "es": "Dudoso: no hay mediciones independientes sólidas de una mejora general; estos valores gobiernan el planificador multimedia, no los juegos.", "en": "Doubtful: there are no solid independent measurements of a general gain; these values govern the multimedia scheduler, not games." },
+      "alternative": { "es": "Alternativa real: mide con CapFrameX/PresentMon; si no hay diferencia, no lo apliques.", "en": "Real alternative: measure with CapFrameX/PresentMon; if there is no difference, do not apply it." }
+    },
+    {
+      "id": "debloat-scripts",
+      "keywords": { "es": ["debloat", "script debloat", "windows lite"], "en": ["debloat", "debloat script", "windows lite"] },
+      "claim": { "es": "Un script «debloat» deja Windows ultraligero", "en": "A «debloat» script makes Windows ultralight" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial y riesgoso: quitar componentes en masa puede romper actualizaciones, la Tienda o Defender, y a veces no se puede revertir.", "en": "Partial and risky: removing components in bulk can break updates, the Store or Defender, and sometimes cannot be reverted." },
+      "alternative": { "es": "Alternativa real: aplicar ajustes individuales con su método de reversión (ver fichas) y crear un punto de restauración.", "en": "Real alternative: apply individual tweaks with their undo method (see fichas) and create a restore point." }
+    },
+    {
+      "id": "linux-drop-caches",
+      "keywords": { "es": ["drop_caches", "echo 3"], "en": ["drop_caches", "echo 3"] },
+      "claim": { "es": "echo 3 > /proc/sys/vm/drop_caches libera RAM y acelera Linux", "en": "echo 3 > /proc/sys/vm/drop_caches frees RAM and speeds up Linux" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Solo vacía cachés que el kernel libera por sí solo cuando hace falta; luego todo se vuelve a leer del disco.", "en": "Smoke. It only empties caches the kernel frees by itself when needed; then everything is read from disk again." },
+      "alternative": { "es": "Alternativa real: zram + earlyoom si te falta RAM.", "en": "Real alternative: zram + earlyoom if you lack RAM." }
+    },
+    {
+      "id": "linux-swappiness-0",
+      "keywords": { "es": ["swappiness 0", "vm.swappiness=0"], "en": ["swappiness 0", "vm.swappiness=0"] },
+      "claim": { "es": "vm.swappiness=0 elimina el uso de swap y mejora todo", "en": "vm.swappiness=0 eliminates swap use and improves everything" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial: retrasa el uso de swap, pero con poca RAM el sistema puede quedarse sin memoria antes. Con zram conviene un valor alto, no bajo.", "en": "Partial: it delays swap use, but with little RAM the system can run out of memory sooner. With zram a high value is better, not low." },
+      "alternative": { "es": "Alternativa real: zram y, si usas swap en disco, un valor moderado (ver ficha).", "en": "Real alternative: zram and, if you use disk swap, a moderate value (see ficha)." }
+    },
+    {
+      "id": "linux-mitigations-off",
+      "keywords": { "es": ["mitigations=off", "desactivar mitigaciones", "spectre meltdown"], "en": ["mitigations=off", "disable mitigations", "spectre meltdown"] },
+      "claim": { "es": "mitigations=off sube el rendimiento", "en": "mitigations=off raises performance" },
+      "verdict": "real-cost",
+      "explanation": { "es": "Real pero con costo: puede dar ganancias en cargas con muchas llamadas al sistema y en CPU antiguas, a cambio de quitar protecciones contra ataques de CPU. Solo para equipos aislados.", "en": "Real but with a cost: it can give gains in syscall-heavy loads and on older CPUs, in exchange for removing protections against CPU attacks. Only for isolated machines." },
+      "alternative": { "es": "Alternativa real: déjalo por defecto en equipos con datos personales o navegación normal.", "en": "Real alternative: leave defaults on machines with personal data or normal browsing." }
+    },
+    {
+      "id": "disable-hpet",
+      "keywords": { "es": ["hpet", "desactivar hpet"], "en": ["hpet", "disable hpet"] },
+      "claim": { "es": "Desactivar HPET reduce la latencia", "en": "Disabling HPET reduces latency" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial: en equipos modernos casi no cambia nada y puede afectar a la estabilidad del reloj según la plataforma.", "en": "Partial: on modern machines it changes almost nothing and can affect clock stability depending on the platform." },
+      "alternative": { "es": "Alternativa real: actualiza BIOS solo si resuelve un problema concreto y mide con 1 % Low.", "en": "Real alternative: update BIOS only if it fixes a specific issue and measure with 1 % Low." }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "blocks": [
+    {
+      "id": "win-services", "os_family": "windows", "order": 1,
+      "title": { "es": "Servicios y procesos en segundo plano", "en": "Services and background processes" },
+      "summary": {
+        "es": "En conjunto, este bloque reduce lo que Windows ejecuta cuando no estás haciendo nada: menos apps residentes, menos servicios de indexación o precarga y menos widgets. El resultado esperable es más RAM libre y menos actividad de disco en reposo, no más FPS. Todo es reversible con su script.",
+        "en": "Together, this block reduces what Windows runs when you are idle: fewer resident apps, fewer indexing/preload services and fewer widgets. Expect more free RAM and less idle disk activity, not more FPS. Everything is reversible with its script."
+      }
+    },
+    {
+      "id": "win-storage-memory", "os_family": "windows", "order": 2,
+      "title": { "es": "Almacenamiento y memoria", "en": "Storage and memory" },
+      "summary": {
+        "es": "Estos ajustes recuperan espacio del disco del sistema y mantienen sano el SSD (TRIM, sin desfragmentar). No hacen que un SSD sano sea más rápido: evitan que se degrade y liberan GB útiles.",
+        "en": "These items recover system-drive space and keep the SSD healthy (TRIM, no defrag). They do not make a healthy SSD faster: they stop it from degrading and free useful GB."
+      }
+    },
+    {
+      "id": "win-network", "os_family": "windows", "order": 3,
+      "title": { "es": "Red y latencia", "en": "Network and latency" },
+      "summary": {
+        "es": "Aquí solo hay cambios con efecto real: el DNS acelera la resolución de nombres. Los trucos de «ping 0» están en el Traductor de Humo porque no tienen respaldo medible.",
+        "en": "Only changes with real effect live here: DNS speeds up name resolution. «Ping 0» tricks are in the Smoke Translator because they have no measurable backing."
+      }
+    },
+    {
+      "id": "win-power-gpu", "os_family": "windows", "order": 4,
+      "title": { "es": "Energía, GPU y gaming", "en": "Power, GPU and gaming" },
+      "summary": {
+        "es": "Este bloque decide cómo reparte Windows el rendimiento entre CPU y GPU y qué hooks de captura corren durante los juegos. Las ganancias son pequeñas y dependen de tu hardware; los ajustes marcados Intermedio/Avanzado cambian seguridad o estabilidad: mídelos con el benchmark casero.",
+        "en": "This block decides how Windows splits performance between CPU and GPU and which capture hooks run during games. Gains are small and hardware-dependent; items marked Intermediate/Advanced trade security or stability: measure them with the home benchmark."
+      }
+    },
+    {
+      "id": "win-aesthetics", "os_family": "windows", "order": 5,
+      "title": { "es": "Estética ligera y escritorio", "en": "Lightweight aesthetics and desktop" },
+      "summary": {
+        "es": "Aquí se cambia el aspecto sin sumar procesos pesados: tema oscuro, menú clásico, barra a la izquierda y mods opcionales con Windhawk. Los efectos de rendimiento (quitar transparencias/animaciones) y los estéticos conviven: elige según tu equipo.",
+        "en": "Here the look changes without adding heavy processes: dark theme, classic menu, left taskbar and optional Windhawk mods. Performance effects (removing transparency/animations) and cosmetic ones coexist: choose according to your machine."
+      }
+    },
+    {
+      "id": "win-terminal", "os_family": "windows", "order": 6,
+      "title": { "es": "Terminal rápida y estética", "en": "Fast, pretty terminal" },
+      "summary": {
+        "es": "Prompt informativo (Starship) y resumen del sistema (fastfetch) en PowerShell, instalados con winget y con copia de seguridad de tu perfil.",
+        "en": "Informative prompt (Starship) and system summary (fastfetch) for PowerShell, installed with winget and with a backup of your profile."
+      }
+    },
+    {
+      "id": "lx-services", "os_family": "linux", "order": 1,
+      "title": { "es": "Servicios y procesos en segundo plano", "en": "Services and background processes" },
+      "summary": {
+        "es": "Primero se mide (systemd-analyze, runit) y luego se desactivan solo servicios innecesarios para tu uso. Efecto esperable: arranque algo más corto y menos RAM residente; evita congelamientos con earlyoom.",
+        "en": "First you measure (systemd-analyze, runit), then disable only services you do not need. Expected effect: slightly shorter boot and less resident RAM; earlyoom avoids total freezes."
+      }
+    },
+    {
+      "id": "lx-storage-memory", "os_family": "linux", "order": 2,
+      "title": { "es": "Almacenamiento y memoria", "en": "Storage and memory" },
+      "summary": {
+        "es": "zram comprime memoria en RAM para que equipos con 4–8 GB aguanten mejor, TRIM mantiene el SSD sano y la limpieza de paquetes libera espacio. No sustituyen tener más RAM, pero evitan los peores congelamientos.",
+        "en": "zram compresses memory in RAM so 4–8 GB machines hold up better, TRIM keeps the SSD healthy and package cleanup frees space. They do not replace having more RAM, but they avoid the worst freezes."
+      }
+    },
+    {
+      "id": "lx-power-gpu", "os_family": "linux", "order": 3,
+      "title": { "es": "Energía y gaming", "en": "Power and gaming" },
+      "summary": {
+        "es": "TLP gestiona energía en laptops y GameMode sube el rendimiento de CPU solo mientras juegas. Ambos son reversibles y no tocan el kernel.",
+        "en": "TLP manages power on laptops and GameMode raises CPU performance only while you game. Both are reversible and do not touch the kernel."
+      }
+    },
+    {
+      "id": "lx-aesthetics", "os_family": "linux", "order": 4,
+      "title": { "es": "Estética ligera y escritorio", "en": "Lightweight aesthetics and desktop" },
+      "summary": {
+        "es": "Ajustes por escritorio: apagar efectos costosos en hardware modesto (XFCE, KDE, GNOME, Cinnamon, MATE, Hyprland) o añadir estética ligera (Plank, Papirus, Bibata). Cada ajuste respeta tu escritorio y se revierte.",
+        "en": "Per-desktop items: turning off costly effects on modest hardware (XFCE, KDE, GNOME, Cinnamon, MATE, Hyprland) or adding light aesthetics (Plank, Papirus, Bibata). Each item respects your desktop and is reversible."
+      }
+    },
+    {
+      "id": "lx-terminal", "os_family": "linux", "order": 5,
+      "title": { "es": "Terminal rápida y estética", "en": "Fast, pretty terminal" },
+      "summary": {
+        "es": "Starship (prompt) y fastfetch (resumen del sistema) con tu gestor de paquetes y copia previa de ~/.bashrc.",
+        "en": "Starship (prompt) and fastfetch (system summary) via your package manager with a prior backup of ~/.bashrc."
+      }
+    },
+    {
+      "id": "mac-services", "os_family": "macos", "order": 1,
+      "title": { "es": "Servicios y procesos en segundo plano", "en": "Services and background processes" },
+      "summary": {
+        "es": "Auditar qué se abre solo y decidir si Spotlight debe indexar. En macOS la mayoría de mejoras vienen de revisar elementos de inicio, no de desactivar servicios del sistema.",
+        "en": "Audit what opens on its own and decide whether Spotlight should index. On macOS most gains come from reviewing login items, not from disabling system services."
+      }
+    },
+    {
+      "id": "mac-aesthetics", "os_family": "macos", "order": 2,
+      "title": { "es": "Estética ligera y escritorio", "en": "Lightweight aesthetics and desktop" },
+      "summary": {
+        "es": "Pequeños ajustes de Dock, ventanas y Finder que hacen la interfaz más directa. En Apple Silicon el efecto es sobre todo de sensación; en Macs Intel antiguos también alivia la GPU.",
+        "en": "Small Dock, window and Finder tweaks that make the UI more direct. On Apple Silicon the effect is mostly perceived; on older Intel Macs it also eases the GPU."
+      }
+    },
+    {
+      "id": "mac-terminal", "os_family": "macos", "order": 3,
+      "title": { "es": "Terminal rápida y estética", "en": "Fast, pretty terminal" },
+      "summary": {
+        "es": "Starship y fastfetch con Homebrew y copia previa de ~/.zshrc.",
+        "en": "Starship and fastfetch with Homebrew and a prior backup of ~/.zshrc."
+      }
+    }
+  ]
+}

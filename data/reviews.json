@@ -1,0 +1,25 @@
+{
+  "note": { "es": "Los dos primeros ejemplos son MUESTRAS marcadas con sample=true para probar la interfaz; la web debe mostrarlas con la etiqueta «Ejemplo». Reemplázalas con reportes reales.", "en": "The first two entries are SAMPLES flagged sample=true to test the UI; the site must show them with an «Example» label. Replace them with real reports." },
+  "reviews": [
+    {
+      "id": "sample-1",
+      "sample": true,
+      "date": "2026-12-03",
+      "experience": "worked",
+      "os": "windows",
+      "applied": ["w-startup-audit"],
+      "text": { "es": "Ejemplo: desactivé tres programas de inicio y el arranque se sintió más corto.", "en": "Example: I disabled three startup programs and boot felt shorter." },
+      "status": "ok"
+    },
+    {
+      "id": "sample-2",
+      "sample": true,
+      "date": "2026-12-03",
+      "experience": "problem",
+      "os": "linux",
+      "applied": ["lx-wait-online"],
+      "text": { "es": "Ejemplo: mi carpeta de red no se montó al iniciar; revertí con el comando de reversión y se arregló.", "en": "Example: my network folder did not mount at startup; I reverted with the undo command and it was fixed." },
+      "status": "resolved"
+    }
+  ]
+}

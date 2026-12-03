@@ -1,0 +1,83 @@
+{
+  "disclaimer": { "es": "Clasificación orientativa de FastNeat para razonar, NO un benchmark ni una promesa de FPS. Para saber cuánto rinde TU equipo, mídelo con el benchmark casero.", "en": "FastNeat guidance classification for reasoning, NOT a benchmark nor an FPS promise. To know how YOUR machine performs, measure it with the home benchmark." },
+  "bottleneck": {
+    "facts": ["cpu_tier (1-4)", "gpu_tier (1-5)", "diff = gpu_tier - cpu_tier", "ram_gb (2,4,8,16,32)", "channel (single|dual|soldered)", "storage (hdd|ssd-sata|nvme)", "gpu_integrated (bool)"],
+    "cpu_tiers": [
+      { "id": "c-old2", "tier": 1 },
+      { "id": "c-old4", "tier": 2 },
+      { "id": "c-mid", "tier": 3 },
+      { "id": "c-high", "tier": 4 }
+    ],
+    "gpu_tiers": [
+      { "id": "g-igpu-basic", "tier": 1, "integrated": true, "label": { "es": "Integrada básica (Intel HD/UHD, APU antiguas)", "en": "Basic integrated (Intel HD/UHD, older APUs)" } },
+      { "id": "g-igpu-modern", "tier": 2, "integrated": true, "label": { "es": "Integrada moderna (Iris Xe, Radeon 680M/780M o similar)", "en": "Modern integrated (Iris Xe, Radeon 680M/780M or similar)" } },
+      { "id": "g-dgpu-entry", "tier": 3, "integrated": false, "label": { "es": "Dedicada de entrada (clase GTX 1650 / RX 6400)", "en": "Entry discrete (GTX 1650 / RX 6400 class)" } },
+      { "id": "g-dgpu-mid", "tier": 4, "integrated": false, "label": { "es": "Dedicada media (clase RTX 3060–4060 / RX 6600–7600)", "en": "Mid discrete (RTX 3060–4060 / RX 6600–7600 class)" } },
+      { "id": "g-dgpu-high", "tier": 5, "integrated": false, "label": { "es": "Dedicada alta (clase RTX 4070 o superior / RX 7800 o superior)", "en": "High discrete (RTX 4070 or above / RX 7800 or above class)" } }
+    ],
+    "rules": [
+      { "id": "cpu-limits", "severity": "warn", "when": [{ "fact": "diff", "op": "gte", "value": 2 }], "message": { "es": "Tu CPU limita a tu GPU: una GPU más potente no mostraría su rendimiento. Lo que más ayuda es CPU (o plataforma) más moderna, no más GPU.", "en": "Your CPU limits your GPU: a stronger GPU would not show its performance. What helps most is a more modern CPU (or platform), not more GPU." } },
+      { "id": "gpu-limits", "severity": "info", "when": [{ "fact": "diff", "op": "lte", "value": -2 }], "message": { "es": "Tu GPU es el freno: bajar resolución/calidad o cambiar de GPU es lo que mueve la aguja. Más CPU no ayudará.", "en": "Your GPU is the brake: lowering resolution/quality or changing GPU is what moves the needle. More CPU will not help." } },
+      { "id": "balanced", "severity": "ok", "when": [{ "fact": "diff", "op": "between", "min": -1, "max": 1 }], "message": { "es": "CPU y GPU están razonablemente equilibradas. Revisa RAM y almacenamiento.", "en": "CPU and GPU are reasonably balanced. Check RAM and storage." } },
+      { "id": "single-igpu", "severity": "warn", "when": [{ "fact": "channel", "op": "eq", "value": "single" }, { "fact": "gpu_integrated", "op": "eq", "value": true }], "message": { "es": "Con GPU integrada, pasar a Dual Channel suele ser la mejora más rentable: la iGPU usa la RAM como memoria de video y depende de su ancho de banda. Con 1×8 GB → 2×8 GB, o 2×4 GB.", "en": "With an integrated GPU, moving to Dual Channel is usually the most worthwhile upgrade: the iGPU uses RAM as video memory and depends on its bandwidth. 1×8 GB → 2×8 GB, or 2×4 GB." } },
+      { "id": "single-dgpu", "severity": "info", "when": [{ "fact": "channel", "op": "eq", "value": "single" }, { "fact": "gpu_integrated", "op": "eq", "value": false }], "message": { "es": "Con GPU dedicada, Dual Channel ayuda menos, pero puede notarse en juegos limitados por CPU y en 1 % Low. Mídelo antes de comprar.", "en": "With a discrete GPU, Dual Channel helps less, but it can show in CPU-bound games and 1 % Low. Measure before buying." } },
+      { "id": "ram-low", "severity": "warn", "when": [{ "fact": "ram_gb", "op": "lte", "value": 4 }], "message": { "es": "4 GB o menos es el límite real hoy: ningún script lo arregla. Ampliar RAM (si la plataforma lo permite) es lo único que cambia esto.", "en": "4 GB or less is the real limit today: no script fixes it. Adding RAM (if the platform allows) is the only thing that changes this." } },
+      { "id": "ram-8", "severity": "info", "when": [{ "fact": "ram_gb", "op": "eq", "value": 8 }], "message": { "es": "8 GB alcanza para uso diario y juegos ligeros, pero se queda corto en juegos modernos y edición.", "en": "8 GB is enough for daily use and light games, but falls short in modern games and editing." } },
+      { "id": "hdd", "severity": "warn", "when": [{ "fact": "storage", "op": "eq", "value": "hdd" }], "message": { "es": "Pasar de HDD a SSD (SATA o NVMe) es el cambio que más se siente en arranque y apertura de programas. No sube FPS por sí solo.", "en": "Moving from HDD to SSD (SATA or NVMe) is the change you feel most in boot and app launch. It does not raise FPS by itself." } },
+      { "id": "ssd-sata-nvme", "severity": "info", "when": [{ "fact": "storage", "op": "eq", "value": "ssd-sata" }], "message": { "es": "De SSD SATA a NVMe la diferencia en uso diario y juegos es poco perceptible; solo compensa para copiar archivos grandes o si tu equipo ya lo soporta y está barato.", "en": "From SATA SSD to NVMe the difference in daily use and games is hardly noticeable; it only pays off for large file copies or if your machine supports it and it is cheap." } }
+    ]
+  },
+  "goals": [
+    { "id": "aaa", "label": { "es": "Juegos modernos exigentes (tipo Zenless Zone Zero / AAA)", "en": "Demanding modern games (Zenless Zone Zero / AAA type)" }, "guidance": { "ram_gb_min": 16, "channel": "dual", "gpu_tier_min": 3, "gpu_tier_comfort": 4, "storage": "ssd" }, "text": { "es": "Orientación general: 16 GB en Dual Channel, SSD y una GPU dedicada de entrada como mínimo (media para 1080p cómodo). Consulta SIEMPRE los requisitos oficiales de cada juego: cambian con los parches.", "en": "General guidance: 16 GB in Dual Channel, SSD and at least an entry discrete GPU (mid for comfortable 1080p). ALWAYS check each game's official requirements: they change with patches." } },
+    { "id": "competitive", "label": { "es": "Competitivos ligeros", "en": "Light competitive" }, "guidance": { "ram_gb_min": 8, "channel": "dual", "gpu_tier_min": 2, "gpu_tier_comfort": 3, "storage": "ssd" }, "text": { "es": "Lo que más importa: CPU decente, RAM en Dual Channel y buen 1 % Low. Una GPU de entrada suele bastar.", "en": "What matters most: a decent CPU, Dual Channel RAM and good 1 % Low. An entry GPU is usually enough." } },
+    { "id": "edit-3d", "label": { "es": "Edición de video / 3D", "en": "Video editing / 3D" }, "guidance": { "ram_gb_min": 32, "channel": "dual", "gpu_tier_min": 4, "gpu_tier_comfort": 4, "storage": "nvme" }, "text": { "es": "Más RAM, más núcleos y almacenamiento rápido pesan más que la GPU en muchos flujos. Mira la VRAM si renderizas con GPU.", "en": "More RAM, more cores and fast storage weigh more than the GPU in many workflows. Watch VRAM if you render on GPU." } },
+    { "id": "daily", "label": { "es": "Uso diario", "en": "Daily use" }, "guidance": { "ram_gb_min": 8, "channel": "any", "gpu_tier_min": 1, "gpu_tier_comfort": 1, "storage": "ssd" }, "text": { "es": "Un SSD y 8 GB bien aprovechados cubren la mayoría de tareas. Optimiza antes de comprar.", "en": "An SSD and 8 GB well used cover most tasks. Optimize before buying." } }
+  ],
+  "purchase_map": [
+    { "need": "storage-hdd-to-ssd", "category": "ssd", "affiliate_slot": ["ssd-sata", "ssd-nvme"], "note": { "es": "Si tu equipo tiene ranura M.2 NVMe, elígela; si no, SSD SATA 2.5\". Verifica el tipo de ranura (NVMe vs SATA M.2).", "en": "If your machine has an M.2 NVMe slot, choose it; otherwise a 2.5\" SATA SSD. Check the slot type (NVMe vs SATA M.2)." } },
+    { "need": "ram-upgrade", "category": "ram", "affiliate_slot": ["ram-ddr4-dimm", "ram-ddr4-sodimm", "ram-ddr5-dimm", "ram-ddr5-sodimm"], "note": { "es": "DIMM es el formato largo de PC de escritorio; SO-DIMM es el corto de laptops y mini PC. Debe coincidir la generación (DDR3/DDR4/DDR5): no son intercambiables. En muchas laptops finas la RAM está soldada y no se amplía.", "en": "DIMM is the long desktop format; SO-DIMM is the short laptop/mini-PC one. The generation (DDR3/DDR4/DDR5) must match: they are not interchangeable. In many thin laptops RAM is soldered and cannot be upgraded." } },
+    { "need": "gpu-upgrade", "category": "gpu", "affiliate_slot": ["gpu-entry", "gpu-mid"], "note": { "es": "Solo en PC de escritorio. Antes revisa fuente (potencia y conectores), espacio en la caja y que el CPU no sea el freno.", "en": "Desktop only. First check PSU (wattage and connectors), case space and that the CPU is not the bottleneck." } }
+  ],
+  "safe_purchase_checklist": [
+    { "es": "Evita SSD sin DRAM como disco principal del sistema: se degradan antes con escritura sostenida.", "en": "Avoid DRAM-less SSDs as the main system drive: they degrade sooner under sustained writes." },
+    { "es": "Iguala frecuencia y latencia de la RAM con la que ya tienes y comprueba en laptops que no venga soldada.", "en": "Match RAM speed and latency with what you already have and check on laptops that it is not soldered." },
+    { "es": "Verifica fuente certificada y con potencia suficiente antes de añadir una GPU.", "en": "Verify a certified PSU with enough wattage before adding a GPU." },
+    { "es": "Desconfía de «PC Gamer» baratas con procesadores antiguos y GPU de nombre llamativo.", "en": "Be wary of cheap «Gamer PCs» with old processors and flashy-named GPUs." },
+    { "es": "Compara siempre por modelo exacto de CPU/GPU, no por el nombre comercial del equipo.", "en": "Always compare by exact CPU/GPU model, not by the machine's marketing name." }
+  ],
+  "renewal_advice": {
+    "triggers": ["ram_generation == ddr2", "cpu_class == c-old2", "ram_gb <= 4 AND ram platform limit"],
+    "message": { "es": "Si tu equipo es de una plataforma antigua sin margen (placa DDR2, CPU de 2 núcleos antiguo o límite de 4 GB) y quieres tareas pesadas: no gastes dinero en piezas viejas para esa máquina.", "en": "If your machine is an old platform without headroom (DDR2 board, old 2-core CPU or a 4 GB limit) and you want heavy tasks: do not spend money on old parts for it." },
+    "second_life": { "es": "Dale una segunda vida gratis con un Linux ultraligero: Void con XFCE, Lubuntu o antiX.", "en": "Give it a free second life with an ultralight Linux: Void with XFCE, Lubuntu or antiX." },
+    "buy_guidance": { "es": "Al elegir equipo nuevo busca: 16 GB de RAM (ampliable o en Dual Channel), SSD NVMe, CPU de generación reciente y, en escritorio, fuente certificada.", "en": "When choosing a new machine look for: 16 GB RAM (upgradeable or Dual Channel), NVMe SSD, a recent-generation CPU and, on desktop, a certified PSU." },
+    "affiliate_slots": ["laptop-refresh", "desktop-refresh"]
+  },
+  "wear_thermal": {
+    "myth": { "es": "Los chips no se vuelven lentos por la edad. Lo que degrada el rendimiento con los años es: pasta térmica seca y polvo (thermal throttling) y un SSD saturado.", "en": "Chips do not get slower with age. What degrades performance over the years is: dry thermal paste and dust (thermal throttling) and a full SSD." },
+    "signs": { "es": "Señales de throttling: temperatura sostenida de 95–100 °C en carga con caída de frecuencia, ventiladores al máximo y tirones. Confírmalo con HWiNFO64 (Windows) o 'sensors' (Linux).", "en": "Throttling signs: sustained 95–100 °C under load with frequency drop, fans at max and stutter. Confirm with HWiNFO64 (Windows) or 'sensors' (Linux)." },
+    "fix": { "es": "Limpia el polvo, cambia la pasta térmica (alcohol isopropílico ≥ 90 % y pasta nueva, o almohadilla tipo PTM7950). En laptops con garantía, consulta antes: abrir el equipo puede anularla.", "en": "Clean the dust, replace the thermal paste (isopropyl alcohol ≥ 90 % and new paste, or a PTM7950-type pad). On laptops under warranty, check first: opening the machine may void it." },
+    "affiliate_slots": ["thermal-paste", "thermal-pad-ptm", "isopropyl-alcohol"],
+    "ssd_full": { "es": "Mantén el SSD por debajo de ~80 % de ocupación: con poco espacio libre las escrituras sostenidas se vuelven más lentas.", "en": "Keep the SSD under ~80 % full: with little free space sustained writes get slower." },
+    "undervolt": {
+      "warning": { "es": "Undervolt y curvas de ventilación son avanzados: valores incorrectos causan inestabilidad (pantallazos, reinicios). Cambia de a poco y prueba. Muchas CPU Intel recientes bloquean el undervolt por seguridad.", "en": "Undervolting and fan curves are advanced: wrong values cause instability (crashes, reboots). Change in small steps and test. Many recent Intel CPUs lock undervolting for security." },
+      "windows": [
+        { "name": "MSI Afterburner", "use": { "es": "Curva de voltaje/frecuencia de GPU (Ctrl+F) y curva de ventilador.", "en": "GPU voltage/frequency curve (Ctrl+F) and fan curve." }, "url": "https://www.msi.com/Landing/afterburner/graphics-cards" },
+        { "name": "ThrottleStop", "use": { "es": "CPU Intel: límites de potencia y, donde esté permitido, undervolt.", "en": "Intel CPU: power limits and, where allowed, undervolt." }, "url": "https://www.techpowerup.com/download/techpowerup-throttlestop/" },
+        { "name": "UXTU (Universal x86 Tuning Utility)", "use": { "es": "CPU/APU AMD: límites de potencia y curva.", "en": "AMD CPU/APU: power limits and curve." }, "url": "https://github.com/JamesCJ60/Universal-x86-Tuning-Utility" }
+      ],
+      "linux": [
+        { "name": "tlp", "use": { "es": "Perfiles de energía y límites de carga.", "en": "Power profiles and charge limits." }, "url": "https://linrunner.de/tlp/" },
+        { "name": "auto-cpufreq", "use": { "es": "Ajusta governor y turbo según carga y batería.", "en": "Adjusts governor and turbo by load and battery." }, "url": "https://github.com/AdnanHodzic/auto-cpufreq" },
+        { "name": "fancontrol (lm-sensors)", "use": { "es": "Curva de ventilación: 'sudo pwmconfig' y luego habilita el servicio fancontrol.", "en": "Fan curve: 'sudo pwmconfig' then enable the fancontrol service." }, "url": "https://wiki.archlinux.org/title/Fan_speed_control" }
+      ]
+    }
+  },
+  "battery": {
+    "commands": [
+      { "os": "windows", "cmd": "powercfg /batteryreport /output \"%USERPROFILE%\\battery-report.html\"", "shell": "cmd", "desc": { "es": "Genera un informe HTML con capacidad de diseño vs. capacidad actual.", "en": "Generates an HTML report with design capacity vs current capacity." } },
+      { "os": "linux", "cmd": "upower -i $(upower -e | grep BAT)", "shell": "bash", "desc": { "es": "Muestra energy-full vs energy-full-design.", "en": "Shows energy-full vs energy-full-design." } },
+      { "os": "macos", "cmd": "system_profiler SPPowerDataType", "shell": "bash", "desc": { "es": "Muestra ciclos y condición de la batería.", "en": "Shows cycle count and battery condition." } }
+    ],
+    "advice": { "es": "Para laptops que casi siempre están enchufadas, limitar la carga a ~80 % reduce el desgaste a largo plazo. Úsalo si tu equipo lo soporta (BIOS, app del fabricante o TLP).", "en": "For laptops that are mostly plugged in, limiting charge to ~80 % reduces long-term wear. Use it if your machine supports it (BIOS, vendor app or TLP)." }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "type": "initial",
+      "changes": {
+        "es": [
+          "Fase 1: estructura del proyecto, config.js y datos JSON.",
+          "60 fichas: 20 de Windows 7–11, 8 de Windows legacy (XP/7/8/8.1), 25 de Linux y 7 de macOS.",
+          "Ninguna ficha fue probada aún en equipos reales (tested_by_fn=false); las insignias indican el nivel de respaldo."
+        ],
+        "en": [
+          "Phase 1: project structure, config.js and JSON data.",
+          "60 fichas: 20 Windows 7–11, 8 legacy Windows (XP/7/8/8.1), 25 Linux and 7 macOS.",
+          "No ficha has been tested on real machines yet (tested_by_fn=false); badges indicate the level of backing."
+        ]
+      }
+    }
+  ]
+}

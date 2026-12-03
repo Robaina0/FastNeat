@@ -1,0 +1,160 @@
+{
+  "inspection": {
+    "windows": {
+      "gui": [
+        { "es": "Win+I → Sistema → Información", "en": "Win+I → System → About" },
+        { "es": "Ctrl+Shift+Esc (Administrador de tareas)", "en": "Ctrl+Shift+Esc (Task Manager)" }
+      ],
+      "commands": [
+        { "cmd": "msinfo32", "desc": { "es": "Resumen completo de hardware y software.", "en": "Full hardware and software summary." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "dxdiag", "desc": { "es": "Información de GPU, DirectX y pantalla.", "en": "GPU, DirectX and display info." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "systeminfo", "desc": { "es": "Versión de Windows, RAM, arranque y parches.", "en": "Windows version, RAM, boot and hotfixes." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "wmic cpu get name,numberofcores,numberoflogicalprocessors", "desc": { "es": "CPU. WMIC está obsoleto y puede no existir en Windows 11 reciente: usa la línea de PowerShell.", "en": "CPU. WMIC is deprecated and may be missing on recent Windows 11: use the PowerShell line." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors", "desc": { "es": "Alternativa moderna a wmic.", "en": "Modern alternative to wmic." }, "shell": "powershell", "requires_admin": false },
+        { "cmd": "tasklist /v", "desc": { "es": "Procesos en ejecución.", "en": "Running processes." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "msconfig", "desc": { "es": "Servicios y arranque.", "en": "Services and startup." }, "shell": "cmd", "requires_admin": false },
+        { "cmd": "Get-ComputerInfo | Select-Object CsName,OsName,OsVersion,CsProcessors,CsTotalPhysicalMemory", "desc": { "es": "Resumen del equipo por PowerShell.", "en": "Machine summary via PowerShell." }, "shell": "powershell", "requires_admin": false },
+        { "cmd": "winget list", "desc": { "es": "Programas instalados.", "en": "Installed programs." }, "shell": "powershell", "requires_admin": false }
+      ]
+    },
+    "linux": {
+      "universal": [
+        { "cmd": "lscpu", "desc": { "es": "Modelo y núcleos de CPU.", "en": "CPU model and cores." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "free -h", "desc": { "es": "Uso de RAM y swap.", "en": "RAM and swap usage." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "lsblk -f", "desc": { "es": "Discos, particiones y sistemas de archivos.", "en": "Disks, partitions and filesystems." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "lspci", "desc": { "es": "Dispositivos PCI (GPU, red).", "en": "PCI devices (GPU, network)." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "uname -r", "desc": { "es": "Versión del kernel.", "en": "Kernel version." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "ps aux --sort=-%mem | head -n 15", "desc": { "es": "Procesos que más RAM usan.", "en": "Top RAM-using processes." }, "shell": "bash", "requires_admin": false }
+      ],
+      "by_base": {
+        "debian": [
+          { "cmd": "sudo apt install -y inxi fastfetch htop btop", "desc": { "es": "Herramientas de inspección (fastfetch puede faltar en repos antiguos).", "en": "Inspection tools (fastfetch may be missing in older repos)." }, "shell": "bash", "requires_admin": true },
+          { "cmd": "apt list --installed | wc -l", "desc": { "es": "Cantidad de paquetes instalados.", "en": "Number of installed packages." }, "shell": "bash", "requires_admin": false }
+        ],
+        "arch": [
+          { "cmd": "sudo pacman -S --needed --noconfirm inxi fastfetch htop btop", "desc": { "es": "Herramientas de inspección.", "en": "Inspection tools." }, "shell": "bash", "requires_admin": true },
+          { "cmd": "pacman -Qe", "desc": { "es": "Paquetes instalados explícitamente.", "en": "Explicitly installed packages." }, "shell": "bash", "requires_admin": false }
+        ],
+        "void": [
+          { "cmd": "doas xbps-install -Sy inxi fastfetch htop btop", "desc": { "es": "Herramientas de inspección (usa sudo si no tienes doas).", "en": "Inspection tools (use sudo if you lack doas)." }, "shell": "bash", "requires_admin": true },
+          { "cmd": "xbps-query -m", "desc": { "es": "Paquetes instalados manualmente.", "en": "Manually installed packages." }, "shell": "bash", "requires_admin": false }
+        ],
+        "fedora": [
+          { "cmd": "sudo dnf install -y inxi fastfetch htop btop", "desc": { "es": "Herramientas de inspección.", "en": "Inspection tools." }, "shell": "bash", "requires_admin": true },
+          { "cmd": "dnf list --installed | wc -l", "desc": { "es": "Cantidad de paquetes instalados.", "en": "Number of installed packages." }, "shell": "bash", "requires_admin": false }
+        ]
+      },
+      "after_install": [
+        { "cmd": "inxi -Fxz", "desc": { "es": "Resumen de hardware sin datos sensibles (-z oculta IDs).", "en": "Hardware summary without sensitive data (-z hides IDs)." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "fastfetch", "desc": { "es": "Resumen visual del sistema.", "en": "Visual system summary." }, "shell": "bash", "requires_admin": false }
+      ]
+    },
+    "macos": {
+      "commands": [
+        { "cmd": "system_profiler SPHardwareDataType", "desc": { "es": "Chip, memoria y modelo.", "en": "Chip, memory and model." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "sw_vers", "desc": { "es": "Versión de macOS.", "en": "macOS version." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "top -o mem -l 1 -n 10", "desc": { "es": "10 procesos que más memoria usan.", "en": "Top 10 memory-using processes." }, "shell": "bash", "requires_admin": false },
+        { "cmd": "brew list", "desc": { "es": "Paquetes de Homebrew.", "en": "Homebrew packages." }, "shell": "bash", "requires_admin": false }
+      ]
+    }
+  },
+  "portable_utilities": {
+    "windows": [
+      { "name": "HWiNFO64", "use": { "es": "Sensores, temperaturas y datos de hardware.", "en": "Sensors, temperatures and hardware data." }, "url": "https://www.hwinfo.com", "winget": "winget install --id REALiX.HWiNFO -e" },
+      { "name": "CrystalDiskInfo", "use": { "es": "Salud SMART de discos.", "en": "SMART disk health." }, "url": "https://crystalmark.info/en/software/crystaldiskinfo/", "winget": "winget install --id CrystalDewWorld.CrystalDiskInfo -e" },
+      { "name": "CrystalDiskMark", "use": { "es": "Velocidad de lectura/escritura del disco.", "en": "Disk read/write speed." }, "url": "https://crystalmark.info/en/software/crystaldiskmark/", "winget": "winget install --id CrystalDewWorld.CrystalDiskMark -e" },
+      { "name": "CPU-Z", "use": { "es": "Datos de CPU, RAM (frecuencia, canales) y placa.", "en": "CPU, RAM (frequency, channels) and board data." }, "url": "https://www.cpuid.com/softwares/cpu-z.html", "winget": "winget install --id CPUID.CPU-Z -e" },
+      { "name": "GPU-Z", "use": { "es": "Datos de la GPU, VRAM y ReBAR.", "en": "GPU, VRAM and ReBAR data." }, "url": "https://www.techpowerup.com/gpuz/", "winget": "winget install --id TechPowerUp.GPU-Z -e" }
+    ],
+    "windows_note": { "es": "Los ID de winget están escritos de memoria y no se verificaron: comprueba con «winget search NOMBRE» antes de instalar, o descarga desde la web oficial.", "en": "The winget IDs are written from memory and were not verified: check with «winget search NAME» before installing, or download from the official site." },
+    "linux": [
+      { "name": "smartmontools", "use": { "es": "Salud SMART.", "en": "SMART health." }, "cmd": "sudo smartctl -a /dev/sda", "note": { "es": "Para NVMe: /dev/nvme0.", "en": "For NVMe: /dev/nvme0." } },
+      { "name": "lm-sensors", "use": { "es": "Temperaturas y ventiladores.", "en": "Temperatures and fans." }, "cmd": "sudo sensors-detect && sensors", "note": { "es": "Responde a las preguntas de sensors-detect con cuidado (los valores por defecto suelen servir).", "en": "Answer the sensors-detect questions carefully (defaults are usually fine)." } },
+      { "name": "hdparm", "use": { "es": "Prueba rápida de lectura de disco.", "en": "Quick disk read test." }, "cmd": "sudo hdparm -Tt /dev/sda", "note": { "es": "Solo discos SATA.", "en": "SATA disks only." } },
+      { "name": "fio", "use": { "es": "Benchmark de disco configurable.", "en": "Configurable disk benchmark." }, "cmd": "fio --name=seqread --rw=read --bs=1M --size=1G --filename=/tmp/fio.test --direct=1 --runtime=20 --time_based && rm -f /tmp/fio.test", "note": { "es": "Escribe un archivo temporal de 1 GB en /tmp.", "en": "Writes a 1 GB temp file in /tmp." } }
+    ],
+    "macos": [
+      { "name": "Stats", "use": { "es": "Monitor de CPU, RAM, disco y temperatura en la barra de menús.", "en": "CPU, RAM, disk and temperature monitor in the menu bar." }, "url": "https://github.com/exelban/stats", "cmd": "brew install --cask stats" },
+      { "name": "smartmontools", "use": { "es": "Salud SMART (limitado en discos Apple internos).", "en": "SMART health (limited on internal Apple drives)." }, "cmd": "brew install smartmontools" }
+    ]
+  },
+  "first_aid": {
+    "windows": [
+      {
+        "id": "repair-order",
+        "title": { "es": "Reparar archivos del sistema (orden correcto)", "en": "Repair system files (correct order)" },
+        "commands": [
+          { "cmd": "DISM /Online /Cleanup-Image /RestoreHealth", "desc": { "es": "1.º: repara el almacén de componentes (puede tardar y parecer detenido).", "en": "1st: repairs the component store (can take long and look stuck)." }, "shell": "cmd", "requires_admin": true },
+          { "cmd": "sfc /scannow", "desc": { "es": "2.º: repara archivos de sistema usando el almacén ya reparado.", "en": "2nd: repairs system files using the now-repaired store." }, "shell": "cmd", "requires_admin": true },
+          { "cmd": "chkdsk C: /scan", "desc": { "es": "3.º (opcional): análisis en línea del sistema de archivos, solo lectura.", "en": "3rd (optional): online filesystem scan, read-only." }, "shell": "cmd", "requires_admin": true }
+        ]
+      },
+      {
+        "id": "dns-flush",
+        "title": { "es": "Limpiar caché DNS", "en": "Flush DNS cache" },
+        "commands": [
+          { "cmd": "ipconfig /flushdns", "desc": { "es": "Limpia la caché DNS.", "en": "Flushes the DNS cache." }, "shell": "cmd", "requires_admin": false }
+        ]
+      },
+      {
+        "id": "restart-explorer",
+        "title": { "es": "Reiniciar el Explorador", "en": "Restart Explorer" },
+        "commands": [
+          { "cmd": "taskkill /f /im explorer.exe & start explorer.exe", "desc": { "es": "Reinicia barra de tareas y escritorio.", "en": "Restarts taskbar and desktop." }, "shell": "cmd", "requires_admin": false }
+        ]
+      },
+      {
+        "id": "network-reset",
+        "title": { "es": "Restablecer la red", "en": "Reset networking" },
+        "commands": [
+          { "cmd": "netsh winsock reset", "desc": { "es": "Restablece Winsock (reinicia después).", "en": "Resets Winsock (reboot after)." }, "shell": "cmd", "requires_admin": true },
+          { "cmd": "netsh int ip reset", "desc": { "es": "Restablece la pila TCP/IP (reinicia después).", "en": "Resets the TCP/IP stack (reboot after)." }, "shell": "cmd", "requires_admin": true },
+          { "cmd": "ipconfig /release & ipconfig /renew", "desc": { "es": "Renueva la IP por DHCP.", "en": "Renews the DHCP lease." }, "shell": "cmd", "requires_admin": false }
+        ]
+      }
+    ],
+    "linux": [
+      {
+        "id": "tty",
+        "title": { "es": "Entrar a una consola TTY", "en": "Enter a TTY console" },
+        "steps": { "es": "Con el entorno gráfico congelado o roto: Ctrl+Alt+F2 (o F3…F6). Inicia sesión con tu usuario. Para volver a la interfaz gráfica: Ctrl+Alt+F1 o F7 según la distribución.", "en": "With the graphical session frozen or broken: Ctrl+Alt+F2 (or F3…F6). Log in with your user. To return to the graphical session: Ctrl+Alt+F1 or F7 depending on the distribution." },
+        "commands": [
+          { "cmd": "journalctl -p 3 -xb", "desc": { "es": "Errores del arranque actual (prioridad 3 y superior).", "en": "Errors of the current boot (priority 3 and above)." }, "shell": "bash", "requires_admin": false },
+          { "cmd": "systemctl --failed", "desc": { "es": "Servicios que fallaron.", "en": "Failed services." }, "shell": "bash", "requires_admin": false }
+        ]
+      },
+      {
+        "id": "restart-dm",
+        "title": { "es": "Reiniciar el gestor de inicio de sesión", "en": "Restart the display manager" },
+        "commands": [
+          { "cmd": "sudo systemctl restart display-manager", "desc": { "es": "Reinicia la sesión gráfica (cierra tus programas).", "en": "Restarts the graphical session (closes your programs)." }, "shell": "bash", "requires_admin": true },
+          { "cmd": "sudo sv restart sddm", "desc": { "es": "Void: sustituye sddm por tu gestor (lightdm, gdm…).", "en": "Void: replace sddm with your manager (lightdm, gdm…)." }, "shell": "bash", "requires_admin": true }
+        ]
+      },
+      {
+        "id": "dns-linux",
+        "title": { "es": "Limpiar DNS / reiniciar red", "en": "Flush DNS / restart networking" },
+        "commands": [
+          { "cmd": "resolvectl flush-caches", "desc": { "es": "Si usas systemd-resolved.", "en": "If you use systemd-resolved." }, "shell": "bash", "requires_admin": false },
+          { "cmd": "sudo systemctl restart NetworkManager", "desc": { "es": "Reinicia NetworkManager.", "en": "Restarts NetworkManager." }, "shell": "bash", "requires_admin": true }
+        ]
+      }
+    ],
+    "macos": [
+      {
+        "id": "dns-mac",
+        "title": { "es": "Limpiar caché DNS", "en": "Flush DNS cache" },
+        "commands": [
+          { "cmd": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder", "desc": { "es": "Limpia la caché DNS.", "en": "Flushes the DNS cache." }, "shell": "bash", "requires_admin": true }
+        ]
+      },
+      {
+        "id": "restart-ui",
+        "title": { "es": "Reiniciar Finder y Dock", "en": "Restart Finder and Dock" },
+        "commands": [
+          { "cmd": "killall Finder Dock", "desc": { "es": "Reinicia la interfaz del escritorio.", "en": "Restarts the desktop interface." }, "shell": "bash", "requires_admin": false }
+        ]
+      }
+    ]
+  }
+}

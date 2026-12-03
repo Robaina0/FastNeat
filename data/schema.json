@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "note": {
+    "es": "Claves núcleo exigidas por el proyecto + extensiones documentadas. index.html, editor-fichas.html y build-seo.js deben usar exactamente estas claves.",
+    "en": "Project-mandated core keys + documented extensions. index.html, editor-fichas.html and build-seo.js must use exactly these keys."
+  },
+  "ficha": {
+    "core_keys": ["id", "block_id", "os", "linux_base", "desktop_env", "laptop_brand", "mode", "risk", "before", "after", "gui_steps", "cmd_apply", "cmd_undo"],
+    "extension_keys": ["device", "title", "tested_versions", "verification", "tested_by_fn", "impact", "shell", "requires_admin", "reboot", "modifies_system", "automatable", "safe_filter", "kits", "sources"],
+    "types": {
+      "id": "string único global. Prefijos: w- (Windows 7-11), wl- (Windows legacy), lx- (Linux), mac- (macOS)",
+      "block_id": "string; debe existir en blocks.json",
+      "os": "array de ids de profile-options.json → os. Manda el array, no el nombre del archivo",
+      "linux_base": "null | array de [debian, arch, fedora, void, posix]. 'posix' = universal (todas las bases). null en no-Linux",
+      "desktop_env": "null | array de [xfce, lxqt, lxde, kde, gnome, cinnamon, mate, openbox, i3, hyprland, sway]. null = todos los escritorios",
+      "laptop_brand": "null | array de ids de laptop-brands.json. null = cualquier marca",
+      "device": "any | laptop | desktop",
+      "mode": "rendimiento | estetica",
+      "risk": "seguro | intermedio | avanzado",
+      "title": "{es,en}",
+      "before": "{es,en}",
+      "after": "{es,en}",
+      "impact": "{es,en}",
+      "gui_steps": "{es:[...],en:[...]}",
+      "shell": "powershell | cmd | bash",
+      "cmd_apply": "string multilínea. En Linux admite tokens {{PKG_INSTALL}} {{PKG_REMOVE}} {{PKG_CLEAN}} {{PKG_LIST}} {{SVC_ENABLE:nombre}} {{SVC_DISABLE:nombre}} que se resuelven con linux-bases.json, y la variable $SUDO que define el script",
+      "cmd_undo": "string multilínea; mismas reglas que cmd_apply",
+      "verification": "docs = coincide con documentación oficial del fabricante/proyecto | community = práctica extendida documentada por la comunidad | needs-test = escrita con conocimiento general, sin probar; mostrar insignia 'sin verificar'",
+      "tested_by_fn": "boolean; true solo cuando el autor lo probó en un equipo real",
+      "requires_admin": "boolean; el script debe elevar permisos",
+      "reboot": "boolean; requiere reinicio",
+      "automatable": "false = el script generado solo muestra el paso manual y no ejecuta cmd_apply",
+      "modifies_system": "false = ficha de solo lectura",
+      "safe_filter": "true = entra en el filtro «Solo cambios 100% seguros»",
+      "kits": "array de ids de kits.json (fresh-install, old-pc, visual-recipe, terminal, extreme)",
+      "sources": "array de URLs oficiales",
+      "tested_versions": "string libre con versiones/ediciones donde aplica"
+    },
+    "reg_convention": "Para generar .reg, las líneas de registro deben mantener la forma exacta: reg add \"RUTA\" /v NOMBRE /t TIPO /d VALOR /f  |  reg delete \"RUTA\" /v NOMBRE /f  |  reg delete \"RUTA\" /f  |  reg add \"RUTA\" /ve /d \"\" /f",
+    "script_behavior": "Cada ficha se ejecuta de forma independiente: si una falla, el script lo informa y continúa con la siguiente (no usar set -e global)."
+  },
+  "enums": {
+    "risk": ["seguro", "intermedio", "avanzado"],
+    "mode": ["rendimiento", "estetica"],
+    "shell": ["powershell", "cmd", "bash"],
+    "verification": ["docs", "community", "needs-test"],
+    "device": ["any", "laptop", "desktop"]
+  }
+}

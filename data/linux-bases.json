@@ -1,0 +1,83 @@
+{
+  "privilege_snippet": "if [ \"$(id -u)\" = 0 ]; then SUDO=\"\"; elif command -v doas >/dev/null 2>&1 && [ -f /etc/doas.conf ]; then SUDO=\"doas\"; elif command -v sudo >/dev/null 2>&1; then SUDO=\"sudo\"; else echo \"Necesitas sudo o doas / You need sudo or doas\"; exit 1; fi",
+  "token_syntax": "{{PKG_INSTALL}} {{PKG_REMOVE}} {{PKG_CLEAN}} {{PKG_LIST}} {{SVC_ENABLE:nombre}} {{SVC_DISABLE:nombre}}",
+  "bases": {
+    "debian": {
+      "label": "Debian / Ubuntu (apt)",
+      "init": "systemd",
+      "detect_ids": ["debian", "ubuntu", "linuxmint", "pop", "zorin", "mx", "antix", "elementary", "neon"],
+      "tokens": {
+        "PKG_INSTALL": "$SUDO apt install -y",
+        "PKG_REMOVE": "$SUDO apt remove -y",
+        "PKG_CLEAN": "$SUDO apt autoremove --purge -y && $SUDO apt clean",
+        "PKG_LIST": "apt-mark showmanual"
+      },
+      "svc": {
+        "enable": "$SUDO systemctl enable --now {svc}",
+        "disable": "$SUDO systemctl disable --now {svc}"
+      }
+    },
+    "arch": {
+      "label": "Arch (pacman)",
+      "init": "systemd",
+      "detect_ids": ["arch", "endeavouros", "manjaro", "cachyos", "garuda"],
+      "tokens": {
+        "PKG_INSTALL": "$SUDO pacman -S --needed --noconfirm",
+        "PKG_REMOVE": "$SUDO pacman -Rns --noconfirm",
+        "PKG_CLEAN": "pacman -Qdtq | $SUDO pacman -Rns --noconfirm - 2>/dev/null; $SUDO pacman -Sc --noconfirm",
+        "PKG_LIST": "pacman -Qqe"
+      },
+      "svc": {
+        "enable": "$SUDO systemctl enable --now {svc}",
+        "disable": "$SUDO systemctl disable --now {svc}"
+      }
+    },
+    "fedora": {
+      "label": "Fedora (dnf)",
+      "init": "systemd",
+      "detect_ids": ["fedora", "nobara", "rhel", "centos", "rocky", "almalinux"],
+      "tokens": {
+        "PKG_INSTALL": "$SUDO dnf install -y",
+        "PKG_REMOVE": "$SUDO dnf remove -y",
+        "PKG_CLEAN": "$SUDO dnf autoremove -y && $SUDO dnf clean all",
+        "PKG_LIST": "dnf repoquery --userinstalled"
+      },
+      "svc": {
+        "enable": "$SUDO systemctl enable --now {svc}",
+        "disable": "$SUDO systemctl disable --now {svc}"
+      }
+    },
+    "void": {
+      "label": "Void (xbps, runit)",
+      "init": "runit",
+      "detect_ids": ["void"],
+      "tokens": {
+        "PKG_INSTALL": "$SUDO xbps-install -Sy",
+        "PKG_REMOVE": "$SUDO xbps-remove -y",
+        "PKG_CLEAN": "$SUDO xbps-remove -oOy",
+        "PKG_LIST": "xbps-query -m"
+      },
+      "svc": {
+        "enable": "$SUDO ln -sf /etc/sv/{svc} /var/service/",
+        "disable": "$SUDO rm -f /var/service/{svc}"
+      }
+    },
+    "posix": {
+      "label": "Universal POSIX (~/.config)",
+      "init": "any",
+      "detect_ids": [],
+      "tokens": {},
+      "svc": {},
+      "note": {
+        "es": "Solo ajustes a nivel de usuario o con herramientas presentes en todas las bases.",
+        "en": "User-level items only, or tools present on every base."
+      }
+    }
+  },
+  "warnings": [
+    {
+      "es": "Distros con init distinto de systemd (p. ej. Artix, Alpine) no están cubiertas por los tokens de servicio: usa el modo Manual.",
+      "en": "Distros with a non-systemd init (e.g. Artix, Alpine) are not covered by the service tokens: use Manual mode."
+    }
+  ]
+}

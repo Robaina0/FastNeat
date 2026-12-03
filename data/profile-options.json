@@ -1,0 +1,154 @@
+{
+  "modes": [
+    { "id": "rendimiento", "label": { "es": "Optimizar Rendimiento (Software y Hardware)", "en": "Optimize Performance (Software and Hardware)" } },
+    { "id": "estetica", "label": { "es": "Personalizar y Dejar Lindo (Estética Ligera)", "en": "Customize and Make it Pretty (Light Aesthetics)" } },
+    { "id": "ambos", "label": { "es": "Ambos (Rápido y Lindo)", "en": "Both (Fast and Pretty)" } }
+  ],
+  "mode_filter": {
+    "rendimiento": ["rendimiento"],
+    "estetica": ["estetica"],
+    "ambos": ["rendimiento", "estetica"]
+  },
+  "os": [
+    { "id": "windows-11", "label": { "es": "Windows 11", "en": "Windows 11" }, "family": "windows", "era": "modern" },
+    { "id": "windows-10", "label": { "es": "Windows 10", "en": "Windows 10" }, "family": "windows", "era": "modern" },
+    { "id": "windows-10-ltsc", "label": { "es": "Windows 10 LTSC / IoT", "en": "Windows 10 LTSC / IoT" }, "family": "windows", "era": "modern" },
+    { "id": "windows-8-1", "label": { "es": "Windows 8.1", "en": "Windows 8.1" }, "family": "windows", "era": "legacy" },
+    { "id": "windows-8", "label": { "es": "Windows 8", "en": "Windows 8" }, "family": "windows", "era": "legacy" },
+    { "id": "windows-7", "label": { "es": "Windows 7", "en": "Windows 7" }, "family": "windows", "era": "legacy" },
+    { "id": "windows-xp", "label": { "es": "Windows XP", "en": "Windows XP" }, "family": "windows", "era": "legacy" },
+    { "id": "linux", "label": { "es": "Linux", "en": "Linux" }, "family": "linux", "era": "linux" },
+    { "id": "macos-apple-silicon", "label": { "es": "macOS (Apple Silicon M1–M4)", "en": "macOS (Apple Silicon M1–M4)" }, "family": "macos", "era": "mac" },
+    { "id": "macos-intel", "label": { "es": "macOS (Intel)", "en": "macOS (Intel)" }, "family": "macos", "era": "mac" }
+  ],
+  "script_targets": {
+    "windows-modern": ["fastneat-apply.ps1", "fastneat-apply.bat", ".reg"],
+    "windows-legacy": ["fastneat-apply.bat", ".reg"],
+    "linux": ["fastneat-apply.sh"],
+    "macos": ["fastneat-apply.sh"]
+  },
+  "device_types": [
+    { "id": "desktop", "label": { "es": "PC de escritorio", "en": "Desktop PC" } },
+    { "id": "laptop", "label": { "es": "Laptop / Notebook", "en": "Laptop / Notebook" } }
+  ],
+  "laptop_brands": [
+    { "id": "lenovo", "label": { "es": "Lenovo", "en": "Lenovo" } },
+    { "id": "asus", "label": { "es": "ASUS", "en": "ASUS" } },
+    { "id": "gigabyte", "label": { "es": "GIGABYTE", "en": "GIGABYTE" } },
+    { "id": "acer", "label": { "es": "Acer", "en": "Acer" } },
+    { "id": "msi", "label": { "es": "MSI", "en": "MSI" } },
+    { "id": "hp", "label": { "es": "HP", "en": "HP" } },
+    { "id": "dell", "label": { "es": "Dell", "en": "Dell" } },
+    { "id": "samsung", "label": { "es": "Samsung", "en": "Samsung" } },
+    { "id": "other", "label": { "es": "Otra", "en": "Other" } }
+  ],
+  "gpu_vendors": [
+    { "id": "nvidia", "label": { "es": "NVIDIA", "en": "NVIDIA" } },
+    { "id": "amd", "label": { "es": "AMD", "en": "AMD" } },
+    { "id": "integrated", "label": { "es": "Integrada", "en": "Integrated" } }
+  ],
+  "cpu_class": [
+    { "id": "c-old2", "label": { "es": "2 núcleos antiguo (≈2013 o anterior)", "en": "2-core old (≈2013 or earlier)" } },
+    { "id": "c-old4", "label": { "es": "4 núcleos antiguo (≈2014–2018)", "en": "4-core old (≈2014–2018)" } },
+    { "id": "c-mid", "label": { "es": "4–6 núcleos moderno", "en": "4–6 core modern" } },
+    { "id": "c-high", "label": { "es": "8+ núcleos moderno", "en": "8+ core modern" } }
+  ],
+  "ram_capacity": [
+    { "id": "<=2", "label": { "es": "≤ 2 GB", "en": "≤ 2 GB" } },
+    { "id": "4", "label": { "es": "4 GB", "en": "4 GB" } },
+    { "id": "8", "label": { "es": "8 GB", "en": "8 GB" } },
+    { "id": "16", "label": { "es": "16 GB", "en": "16 GB" } },
+    { "id": "32+", "label": { "es": "32 GB +", "en": "32 GB +" } }
+  ],
+  "ram_generation": [
+    { "id": "ddr2", "label": { "es": "DDR2", "en": "DDR2" } },
+    { "id": "ddr3", "label": { "es": "DDR3", "en": "DDR3" } },
+    { "id": "ddr4", "label": { "es": "DDR4", "en": "DDR4" } },
+    { "id": "ddr5", "label": { "es": "DDR5 / LPDDR5", "en": "DDR5 / LPDDR5" } }
+  ],
+  "ram_channels": [
+    { "id": "single", "label": { "es": "Single Channel (1 módulo)", "en": "Single Channel (1 module)" } },
+    { "id": "dual", "label": { "es": "Dual Channel (2 módulos)", "en": "Dual Channel (2 modules)" } },
+    { "id": "soldered", "label": { "es": "Soldada / no lo sé", "en": "Soldered / not sure" } }
+  ],
+  "storage": [
+    { "id": "hdd", "label": { "es": "HDD mecánico", "en": "Mechanical HDD" } },
+    { "id": "ssd-sata", "label": { "es": "SSD SATA", "en": "SATA SSD" } },
+    { "id": "nvme", "label": { "es": "SSD M.2 NVMe", "en": "M.2 NVMe SSD" } }
+  ],
+  "uptime_no_maintenance": [
+    { "id": "lt1", "label": { "es": "Menos de 1 año", "en": "Less than 1 year" } },
+    { "id": "1to3", "label": { "es": "1 a 3 años", "en": "1 to 3 years" } },
+    { "id": "gt3", "label": { "es": "Más de 3 años", "en": "More than 3 years" } }
+  ],
+  "linux_bases": [
+    { "id": "debian", "label": { "es": "Debian / Ubuntu (apt)", "en": "Debian / Ubuntu (apt)" } },
+    { "id": "arch", "label": { "es": "Arch (pacman)", "en": "Arch (pacman)" } },
+    { "id": "fedora", "label": { "es": "Fedora (dnf)", "en": "Fedora (dnf)" } },
+    { "id": "void", "label": { "es": "Void (xbps)", "en": "Void (xbps)" } },
+    { "id": "posix", "label": { "es": "Universal POSIX (~/.config)", "en": "Universal POSIX (~/.config)" } }
+  ],
+  "desktop_envs": [
+    { "id": "xfce", "label": { "es": "XFCE", "en": "XFCE" } },
+    { "id": "lxqt", "label": { "es": "LXQt", "en": "LXQt" } },
+    { "id": "lxde", "label": { "es": "LXDE", "en": "LXDE" } },
+    { "id": "kde", "label": { "es": "KDE Plasma", "en": "KDE Plasma" } },
+    { "id": "gnome", "label": { "es": "GNOME", "en": "GNOME" } },
+    { "id": "cinnamon", "label": { "es": "Cinnamon", "en": "Cinnamon" } },
+    { "id": "mate", "label": { "es": "MATE", "en": "MATE" } },
+    { "id": "openbox", "label": { "es": "Openbox", "en": "Openbox" } },
+    { "id": "i3", "label": { "es": "i3", "en": "i3" } },
+    { "id": "hyprland", "label": { "es": "Hyprland", "en": "Hyprland" } },
+    { "id": "sway", "label": { "es": "Sway", "en": "Sway" } }
+  ],
+  "distros": [
+    { "name": "Debian", "base": "debian", "des": ["gnome", "xfce", "kde", "lxqt", "mate", "cinnamon"] },
+    { "name": "Ubuntu", "base": "debian", "des": ["gnome"] },
+    { "name": "Kubuntu", "base": "debian", "des": ["kde"] },
+    { "name": "Xubuntu", "base": "debian", "des": ["xfce"] },
+    { "name": "Lubuntu", "base": "debian", "des": ["lxqt"] },
+    { "name": "Ubuntu MATE", "base": "debian", "des": ["mate"] },
+    { "name": "Linux Mint", "base": "debian", "des": ["cinnamon", "xfce", "mate"] },
+    { "name": "LMDE", "base": "debian", "des": ["cinnamon"] },
+    { "name": "MX Linux", "base": "debian", "des": ["xfce", "kde"] },
+    { "name": "antiX", "base": "debian", "des": ["openbox"] },
+    { "name": "Pop!_OS", "base": "debian", "des": ["gnome"] },
+    { "name": "Zorin OS", "base": "debian", "des": ["gnome"] },
+    { "name": "Arch Linux", "base": "arch", "des": [] },
+    { "name": "EndeavourOS", "base": "arch", "des": ["xfce", "kde", "gnome", "i3", "hyprland"] },
+    { "name": "Manjaro", "base": "arch", "des": ["xfce", "kde", "gnome"] },
+    { "name": "CachyOS", "base": "arch", "des": ["kde", "xfce", "gnome", "i3", "hyprland"] },
+    { "name": "Garuda", "base": "arch", "des": ["kde"] },
+    { "name": "Fedora", "base": "fedora", "des": ["gnome", "kde", "xfce", "lxqt", "cinnamon", "mate"] },
+    { "name": "Nobara", "base": "fedora", "des": ["kde", "gnome"] },
+    { "name": "Void Linux", "base": "void", "des": ["xfce", "lxqt", "mate", "cinnamon", "openbox", "i3", "sway"] }
+  ],
+  "macos": {
+    "chips": [
+      { "id": "apple-m1", "label": { "es": "Apple M1 (Apple Silicon)", "en": "Apple M1 (Apple Silicon)" } },
+      { "id": "apple-m2", "label": { "es": "Apple M2", "en": "Apple M2" } },
+      { "id": "apple-m3", "label": { "es": "Apple M3", "en": "Apple M3" } },
+      { "id": "apple-m4", "label": { "es": "Apple M4", "en": "Apple M4" } },
+      { "id": "intel", "label": { "es": "Intel", "en": "Intel" } }
+    ],
+    "unified_memory": [
+      { "id": "8", "label": { "es": "8 GB", "en": "8 GB" } },
+      { "id": "16", "label": { "es": "16 GB", "en": "16 GB" } },
+      { "id": "24", "label": { "es": "24 GB", "en": "24 GB" } },
+      { "id": "32", "label": { "es": "32 GB", "en": "32 GB" } },
+      { "id": "64+", "label": { "es": "64 GB +", "en": "64 GB +" } }
+    ],
+    "versions": [
+      { "id": "ventura", "label": { "es": "macOS 13 Ventura", "en": "macOS 13 Ventura" } },
+      { "id": "sonoma", "label": { "es": "macOS 14 Sonoma", "en": "macOS 14 Sonoma" } },
+      { "id": "sequoia", "label": { "es": "macOS 15 Sequoia", "en": "macOS 15 Sequoia" } },
+      { "id": "tahoe", "label": { "es": "macOS 26 Tahoe", "en": "macOS 26 Tahoe" } },
+      { "id": "newer", "label": { "es": "Más reciente", "en": "Newer" } }
+    ],
+    "uptime": [
+      { "id": "lt1", "label": { "es": "Menos de 1 año", "en": "Less than 1 year" } },
+      { "id": "1to3", "label": { "es": "1 a 3 años", "en": "1 to 3 years" } },
+      { "id": "gt3", "label": { "es": "Más de 3 años", "en": "More than 3 years" } }
+    ]
+  }
+}
