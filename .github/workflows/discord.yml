@@ -16,19 +16,25 @@ jobs:
           COMMIT_ID: ${{ github.sha }}
           AUTHOR_NAME: ${{ github.event.head_commit.author.name }}
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import os, json, urllib.request
+
+          webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+          if not webhook:
+              raise ValueError("Falta el secret DISCORD_WEBHOOK en Settings > Secrets and variables > Actions")
 
           msg = os.environ["COMMIT_MSG"].strip()
           lines = msg.split("\n", 1)
           title = lines[0]
           details = lines[1].strip() if len(lines) > 1 else ""
           short_sha = os.environ["COMMIT_ID"][:7]
+          commit_url = os.environ["COMMIT_URL"]
+          author = os.environ["AUTHOR_NAME"]
 
           description = f"**{title}**"
           if details:
               description += f"\n\n{details}"
-          description += f"\n\n[`{short_sha}`]({os.environ[\"COMMIT_URL\"]}) • Autor: **{os.environ[\"AUTHOR_NAME\"]}**"
+          description += f"\n\n[`{short_sha}`]({commit_url}) • Autor: **{author}**"
 
           payload = {
               "username": "FastNeat GitHub",
@@ -42,9 +48,9 @@ jobs:
           }
 
           req = urllib.request.Request(
-              os.environ["DISCORD_WEBHOOK"],
+              webhook,
               data=json.dumps(payload).encode("utf-8"),
               headers={"Content-Type": "application/json", "User-Agent": "FastNeat-GitHub-Action"}
           )
           urllib.request.urlopen(req)
-          '
+          EOF
