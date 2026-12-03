@@ -1,0 +1,50 @@
+name: Notificar cambios en Discord
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar embed completo a Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          COMMIT_ID: ${{ github.sha }}
+          AUTHOR_NAME: ${{ github.event.head_commit.author.name }}
+        run: |
+          python3 -c '
+          import os, json, urllib.request
+
+          msg = os.environ["COMMIT_MSG"].strip()
+          lines = msg.split("\n", 1)
+          title = lines[0]
+          details = lines[1].strip() if len(lines) > 1 else ""
+          short_sha = os.environ["COMMIT_ID"][:7]
+
+          description = f"**{title}**"
+          if details:
+              description += f"\n\n{details}"
+          description += f"\n\n[`{short_sha}`]({os.environ[\"COMMIT_URL\"]}) • Autor: **{os.environ[\"AUTHOR_NAME\"]}**"
+
+          payload = {
+              "username": "FastNeat GitHub",
+              "avatar_url": "https://robaina0.github.io/FastNeat/assets/logo/fastneat-icon-color-2048.png",
+              "embeds": [{
+                  "title": "Nueva actualización en FastNeat",
+                  "url": "https://robaina0.github.io/FastNeat/",
+                  "description": description[:4000],
+                  "color": 2450155
+              }]
+          }
+
+          req = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json", "User-Agent": "FastNeat-GitHub-Action"}
+          )
+          urllib.request.urlopen(req)
+          '
