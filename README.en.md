@@ -1,50 +1,83 @@
-[Español](README.md) | [English](README.en.md)
+<div align="center">
+  <img src="assets/logo/fastneat-inverse-2048.png" alt="FastNeat Logo" width="260" />
 
-# FastNeat (FN)
+  <h1>FastNeat (FN)</h1>
+  <p><strong>A minimalist, offline-first, open-source web platform for system optimization, hardware diagnostics, and lightweight ricing.</strong></p>
 
-![Status](https://img.shields.io/badge/Status-Phase%201%20Live-2563eb?style=flat-square)
-![License](https://img.shields.io/github/license/Robaina0/FastNeat?label=License&color=1f2937&style=flat-square)
-![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-111827?style=flat-square)
-[![Discord](https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/9Vyuh9DbAf)
-[![GitHub Pages](https://img.shields.io/website?url=https%3A%2F%2Frobaina0.github.io%2FFastNeat%2F&label=Live%20Site&up_message=Online&up_color=16a34a&style=flat-square)](https://robaina0.github.io/FastNeat/)
+  <p>
+    <a href="https://robaina0.github.io/FastNeat/"><img src="https://img.shields.io/badge/Web-Live-2563EB?style=flat-square&logo=githubpages&logoColor=white" alt="Live Web" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/Architecture-Static%20%2B%20PWA-0F172A?style=flat-square" alt="Architecture" />
+    <img src="https://img.shields.io/badge/Status-Phase%201%20Complete-3B82F6?style=flat-square" alt="Status" />
+  </p>
 
-A minimalist, ultra-fast, installable web platform (PWA) focused on **real software optimization**, **lightweight aesthetic ricing**, **hardware diagnostics**, and **low-footprint software** for Windows, Linux, and macOS.
-
-🌐 **Live Web:** https://robaina0.github.io/FastNeat/  
-💬 **Discord Community:** https://discord.gg/9Vyuh9DbAf
+  <p>
+    <a href="README.md">Leer en Español</a> •
+    <a href="https://robaina0.github.io/FastNeat/">Visit Platform</a>
+  </p>
+</div>
 
 ---
 
-## Core Principles
+## About the Project
 
-* **No hype or fake numbers:** Real, measurable impact only—no magic promises of doubling your FPS.
-* **Honest about hardware limits:** No script fixes insufficient RAM, dried thermal paste, or a mechanical hard drive.
-* **Always reversible:** Every tweak includes a *Before & After* breakdown, manual GUI steps, and a rollback script (`undo`).
-* **Zero closed binaries:** Third-party opaque executables (`.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm`, `.dmg`, `.pkg`) are strictly prohibited. Everything is provided as auditable plain-text scripts (`.bat`, `.ps1`, `.sh`) or direct links to official open-source repositories.
-* **Dark-first & Offline-ready (PWA):** Installable as a local app to browse guides and generate scripts offline right after a fresh OS install.
+**FastNeat** gathers verified technical guides, reversible optimization scripts, hardware diagnostics, a placebo tweak translator (*smoke-tweaks*), and lightweight software recommendations for **Windows** (XP through 11), **Linux** (distributions, bases, and desktop environments), and **macOS**.
 
-## Supported Platforms
+Built with zero visual bloat, native dark mode, and **100% offline** support via a Service Worker and local caching.
 
-* **Windows:** Windows 11, Windows 10 (including LTSC/IoT), Windows 8/8.1, Windows 7, and Windows XP.
-* **Linux:** Debian/Ubuntu (`apt`), Arch (`pacman`), Void (`xbps`), Fedora (`dnf`), and universal POSIX bases across XFCE, LXQt, KDE Plasma, GNOME/Cinnamon, and Window Managers (i3, Openbox, Hyprland, Sway).
-* **macOS:** Apple Silicon (M1–M4) and Intel.
+---
 
-## Project Structure
+## Full Repository Structure
 
 ```text
 FastNeat/
-├── index.html          # Main application (Tweaks Builder, Hardware, Rescue, Software, Hype Translator)
-├── valoraciones.html   # Honest community feedback and issue reporting
-├── editor-fichas.html  # Local visual tool to generate error-free JSON cards
-├── config.js           # Centralized configuration (links, Discord, sponsorship, Worker)
-├── manifest.json       # PWA manifest
-├── sw.js               # Service Worker for offline caching
-├── worker.js           # Optional Cloudflare Worker backend (JSON-grounded AI assistant)
-├── assets/logo/        # FastNeat visual assets
-├── css/                # Minimalist stylesheets
-├── js/                 # Modular client-side logic
-└── data/               # Verified JSON datasets grouped by OS and thematic blocks
+├── .github/
+│   └── workflows/
+│       └── discord.yml          # Automated full-message Discord commit notifications
+├── assets/
+│   └── logo/                    # Visual identity, logos, and PWA icons (180, 192, 512px, favicon)
+├── data/                        # Structured database (21 JSON files)
+│   ├── schema.json              # Schema and structure validation
+│   ├── profile-options.json     # Hardware and usage profiles
+│   ├── blocks.json              # Thematic optimization blocks
+│   ├── kits.json                # Complete kits and extreme profiles
+│   ├── linux-bases.json         # Linux bases and distributions
+│   ├── i18n.json                # Bilingual dictionary (ES / EN)
+│   ├── fichas.windows-modern.json
+│   ├── fichas.windows-legacy.json
+│   ├── fichas.macos.json
+│   ├── fichas.linux.json
+│   ├── backup.json              # Backup and restore point guides
+│   ├── hardware.json            # Component diagnostics and upgrades
+│   ├── rescue.json              # System recovery and rescue guides
+│   ├── laptop-brands.json       # Laptop vendor quirks and notes
+│   ├── software.json            # Lightweight, low-footprint software
+│   ├── drivers.json             # Clean driver management
+│   ├── bios.json                # Firmware and UEFI/BIOS settings
+│   ├── smoke-translator.json    # Placebo tweak detector and explainer
+│   ├── benchmark.json           # 1% lows and frametime benchmarking
+│   ├── changelog.json           # Platform version history
+│   └── reviews.json             # Technical reviews and notes
+├── .gitignore                   # Version control exclusions
+├── config.js                    # Centralized links and monetization configuration
+├── LICENSE                      # MIT License
+├── manifest.json                # Progressive Web App (PWA) manifest
+├── README.en.md                 # English documentation
+├── README.md                    # Main Spanish documentation
+├── robots.txt                   # Search engine indexing directives
+├── sitemap.xml                  # Site map for SEO
+└── sw.js                        # Service Worker for offline support and caching
 ```
+
+---
+
+## Development Roadmap
+
+* **Phase 1 (Completed):** Base architecture, 21 JSON data files, visual identity, PWA icons, `manifest.json`, offline Service Worker (`sw.js`), SEO (`robots.txt`, `sitemap.xml`), and full-transparency commit notifications to **FN Community** on Discord.
+* **Phase 2 (Upcoming):** Minimalist web UI (HTML/CSS/JS), card rendering engine, hardware profile selector, *before/after* comparison views, and dynamic bilingual switching.
+
+---
+
 ## License
 
-Distributed under the [MIT](LICENSE) license.
+Distributed under the **MIT License**. You are free to use, study, modify, and share the code and project structure while preserving the original copyright notice.
