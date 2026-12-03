@@ -6,14 +6,16 @@
 
   <p>
     <a href="https://robaina0.github.io/FastNeat/"><img src="https://img.shields.io/badge/Web-Live-2563EB?style=flat-square&logo=githubpages&logoColor=white" alt="Live Web" /></a>
+    <a href="https://discord.gg/9Vyuh9DbAf"><img src="https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord FN Community" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Architecture-Static%20%2B%20PWA-0F172A?style=flat-square" alt="Architecture" />
-    <img src="https://img.shields.io/badge/Status-Phase%201%20Complete-3B82F6?style=flat-square" alt="Status" />
+    <a href="manifest.json"><img src="https://img.shields.io/badge/Architecture-Static%20%2B%20PWA-0F172A?style=flat-square" alt="Architecture" /></a>
+    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Status-Phase%201%20Complete-3B82F6?style=flat-square" alt="Status" /></a>
   </p>
 
   <p>
     <a href="README.md">Leer en Español</a> •
-    <a href="https://robaina0.github.io/FastNeat/">Visit Platform</a>
+    <a href="https://robaina0.github.io/FastNeat/">Visit Platform</a> •
+    <a href="https://discord.gg/9Vyuh9DbAf">Join FN Community (Discord)</a>
   </p>
 </div>
 
@@ -73,11 +75,11 @@ FastNeat/
 
 ## Development Roadmap
 
-* **Phase 1 (Completed):** Base architecture, 21 JSON data files, visual identity, PWA icons, `manifest.json`, offline Service Worker (`sw.js`), SEO (`robots.txt`, `sitemap.xml`), and full-transparency commit notifications to **FN Community** on Discord.
+* **Phase 1 (Completed):** Base architecture, 21 JSON data files in [`data/`](data/), visual identity in [`assets/logo/`](assets/logo/), PWA icons, [`manifest.json`](manifest.json), offline Service Worker ([`sw.js`](sw.js)), SEO ([`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml)), and full-transparency commit notifications ([`.github/workflows/discord.yml`](.github/workflows/discord.yml)) to **FN Community** on Discord.
 * **Phase 2 (Upcoming):** Minimalist web UI (HTML/CSS/JS), card rendering engine, hardware profile selector, *before/after* comparison views, and dynamic bilingual switching.
 
 ---
 
 ## License
 
-Distributed under the **MIT License**. You are free to use, study, modify, and share the code and project structure while preserving the original copyright notice.
+Distributed under the [**MIT License**](LICENSE). You are free to use, study, modify, and share the code and project structure while preserving the original copyright notice.

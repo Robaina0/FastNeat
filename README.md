@@ -6,14 +6,16 @@
 
   <p>
     <a href="https://robaina0.github.io/FastNeat/"><img src="https://img.shields.io/badge/Web-En%20Línea-2563EB?style=flat-square&logo=githubpages&logoColor=white" alt="Web en línea" /></a>
+    <a href="https://discord.gg/9Vyuh9DbAf"><img src="https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord FN Community" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-10B981?style=flat-square" alt="Licencia MIT" /></a>
-    <img src="https://img.shields.io/badge/Arquitectura-Estática%20%2B%20PWA-0F172A?style=flat-square" alt="Arquitectura" />
-    <img src="https://img.shields.io/badge/Estado-Fase%201%20Completada-3B82F6?style=flat-square" alt="Estado" />
+    <a href="manifest.json"><img src="https://img.shields.io/badge/Arquitectura-Estática%20%2B%20PWA-0F172A?style=flat-square" alt="Arquitectura" /></a>
+    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Estado-Fase%201%20Completada-3B82F6?style=flat-square" alt="Estado" /></a>
   </p>
 
   <p>
     <a href="README.en.md">Read in English</a> •
-    <a href="https://robaina0.github.io/FastNeat/">Visitar Plataforma</a>
+    <a href="https://robaina0.github.io/FastNeat/">Visitar Plataforma</a> •
+    <a href="https://discord.gg/9Vyuh9DbAf">Unirse a FN Community (Discord)</a>
   </p>
 </div>
 
@@ -73,11 +75,11 @@ FastNeat/
 
 ## Estado de desarrollo
 
-* **Fase 1 (Completada):** Arquitectura base, 21 archivos de datos JSON, identidad visual, íconos PWA, `manifest.json`, Service Worker offline (`sw.js`), SEO (`robots.txt`, `sitemap.xml`) y automatización de transparencia hacia **FN Community** en Discord.
+* **Fase 1 (Completada):** Arquitectura base, 21 archivos de datos JSON en [`data/`](data/), identidad visual en [`assets/logo/`](assets/logo/), íconos PWA, [`manifest.json`](manifest.json), Service Worker offline ([`sw.js`](sw.js)), SEO ([`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml)) y automatización de transparencia ([`.github/workflows/discord.yml`](.github/workflows/discord.yml)) hacia **FN Community** en Discord.
 * **Fase 2 (En preparación):** Interfaz web minimalista (HTML/CSS/JS), motor de renderizado de fichas, selector de perfil de hardware, comparador *antes/después* y soporte bilingüe dinámico.
 
 ---
 
 ## Licencia
 
-Distribuido bajo la **Licencia MIT**. Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
+Distribuido bajo la [**Licencia MIT**](LICENSE). Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
