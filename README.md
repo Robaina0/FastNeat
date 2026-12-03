@@ -1,7 +1,11 @@
 [Español](README.md) | [English](README.en.md)
 
 # FastNeat (FN)
-
+![Estado](https://img.shields.io/badge/Estado-Fase%201%20Activa-2563eb?style=flat-square)
+![Licencia](https://img.shields.io/github/license/Robaina0/FastNeat?label=Licencia&color=1f2937&style=flat-square)
+![Sistemas](https://img.shields.io/badge/Sistemas-Windows%20%7C%20Linux%20%7C%20macOS-111827?style=flat-square)
+[![Discord](https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/9Vyuh9DbAf)
+[![GitHub Pages](https://img.shields.io/website?url=https%3A%2F%2Frobaina0.github.io%2FFastNeat%2F&label=Web%20en%20vivo&up_message=Online&up_color=16a34a&style=flat-square)](https://robaina0.github.io/FastNeat/)
 Plataforma web minimalista, ultrarrápida e instalable (PWA) enfocada en **optimización real de software**, **estética ligera (ricing)**, **diagnóstico de hardware** y **software de bajo consumo** para Windows, Linux y macOS.
 
 🌐 **Web en vivo:** https://robaina0.github.io/FastNeat/  
