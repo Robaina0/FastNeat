@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robaina0.github.io/FastNeat/sitemap.xml
