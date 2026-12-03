@@ -1,0 +1,20 @@
+name: 💨 Reportar ajuste placebo (Smoke-Tweak)
+description: Sugerí un ajuste falso o mito de internet para agregarlo y desmentirlo en smoke-translator.json.
+title: "[Smoke-Tweak]: "
+labels: ["smoke-tweak"]
+body:
+  - type: input
+    id: nombre-tweak
+    attributes:
+      label: Nombre del ajuste o mito
+      placeholder: Ej. Activar todos los núcleos en msconfig para ganar FPS
+    validations:
+      required: true
+
+  - type: textarea
+    id: explicacion
+    attributes:
+      label: ¿Qué promete y por qué no sirve (o empeora el sistema)?
+      placeholder: Ej. Promete más rendimiento, pero en realidad limita núcleos al depurar el arranque...
+    validations:
+      required: true

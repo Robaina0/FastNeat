@@ -1,0 +1,37 @@
+name: 🐛 Reportar un error (Bug)
+description: Avisá si un script falla, hay un dato incorrecto en una ficha o algo no carga bien en la web.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema operativo o sección afectada
+      options:
+        - Web / Interfaz / PWA Offline
+        - Windows (XP a 11)
+        - Linux (Distros / DEs)
+        - macOS
+        - Hardware / Diagnóstico / Software ligero
+    validations:
+      required: true
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: ¿Qué pasó?
+      description: Explicá el error de forma clara y directa.
+      placeholder: Ej. Al ejecutar el script de energía en Windows 11 tira acceso denegado...
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Entrar a la sección...
+        2. Copiar o ejecutar...
+        3. Ver el error...
+    validations:
+      required: false

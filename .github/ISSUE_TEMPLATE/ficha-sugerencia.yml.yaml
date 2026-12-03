@@ -1,0 +1,33 @@
+name: ⚡ Sugerir ficha, tweak o software ligero
+description: Proponé una optimización real y reversible, un programa liviano o una mejora de hardware.
+title: "[Sugerencia]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoría
+      options:
+        - Ficha de optimización (Windows / Linux / macOS)
+        - Software ligero (alternativa de bajo consumo)
+        - Hardware / Notebook / BIOS
+        - Mejora visual o funcional de la web
+    validations:
+      required: true
+
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Detalle técnico de la propuesta
+      description: Indicá qué hace exactamente, por qué sirve y cómo se revierte si aplica.
+      placeholder: Ej. Agregar SumatraPDF como alternativa ligera para lectura de PDF en Windows...
+    validations:
+      required: true
+
+  - type: input
+    id: fuente
+    attributes:
+      label: Enlace oficial o documentación (opcional)
+      placeholder: https://...
+    validations:
+      required: false
