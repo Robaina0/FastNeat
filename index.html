@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastNeat — Optimiza, personaliza y diagnostica sin humo</title>
+  <meta name="description" content="Guías, scripts y diagnóstico para Windows, Linux y macOS. Todo en texto plano, reversible y sin promesas falsas.">
+  <meta name="theme-color" content="#09090B">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/logo/favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="./">
+        <img src="./assets/logo/fastneat-inverse-2048.png" alt="" width="32" height="32">
+        <span>FastNeat</span>
+      </a>
+
+      <div class="search">
+        <label class="visually-hidden" for="global-search" data-i18n="search.label">Buscar en FastNeat</label>
+        <input id="global-search" type="search" autocomplete="off"
+               placeholder="Buscar fichas, software, trucos o hardware…"
+               data-i18n-attr="placeholder:search.placeholder">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <span id="net-status" class="net is-online" role="status">
+          <span class="net-dot"></span><span class="net-text">En línea</span>
+        </span>
+        <div class="seg" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a id="link-discord" class="top-link" href="#" hidden><span>FN Community</span></a>
+        <a id="link-github" class="top-link" href="#" hidden><span>GitHub</span></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones" data-i18n-attr="aria-label:nav.label">
+      <div class="container">
+        <a href="#builder" data-nav="builder" data-i18n="nav.builder">Constructor de Ajustes y Estética</a>
+        <a href="#hardware" data-nav="hardware" data-i18n="nav.hardware">Diagnóstico de Hardware, Batería y Temperaturas</a>
+        <a href="#inspection" data-nav="inspection" data-i18n="nav.inspection">Inspección del Sistema, Utilidades y Rescate</a>
+        <a href="#software" data-nav="software" data-i18n="nav.software">Software Ligero, Laptops y Drivers Limpios</a>
+        <a href="#post" data-nav="post" data-i18n="nav.post">Post-Instalación, BIOS, Traductor de Humo y Benchmark</a>
+        <a href="#reviews" data-nav="reviews" data-i18n="nav.reviews">Opiniones Sinceras / Reportar Problemas</a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="app-error" class="app-error container" role="alert" hidden></div>
+  <noscript><div class="app-error container">FastNeat necesita JavaScript / FastNeat needs JavaScript.</div></noscript>
+
+  <main id="main" class="container">
+
+    <section id="builder" class="view" data-view="builder" aria-labelledby="h-builder">
+      <div class="hero">
+        <h1 data-i18n="header.title">¿Qué quieres hacer hoy?</h1>
+        <p class="lead" data-i18n="header.desc">Guías y scripts legibles para que tu equipo rinda mejor y se vea mejor. Siempre reversibles, sin humo.</p>
+        <div id="goal-options" class="goals" role="group" aria-label="Objetivo" data-i18n-attr="aria-label:form.goal"></div>
+        <ul class="ribbon">
+          <li><strong data-i18n="ribbon.1.title">Cero números inventados</strong><span data-i18n="ribbon.1.text">Indicamos impacto real medible, nunca promesas mágicas de duplicar FPS.</span></li>
+          <li><strong data-i18n="ribbon.2.title">Lo físico se dice de frente</strong><span data-i18n="ribbon.2.text">Ningún script arregla falta de RAM, pasta seca o un disco mecánico.</span></li>
+          <li><strong data-i18n="ribbon.3.title">Siempre reversible</strong><span data-i18n="ribbon.3.text">Cada ajuste incluye su método y script para volver atrás.</span></li>
+          <li><strong data-i18n="ribbon.4.title">Cero basura</strong><span data-i18n="ribbon.4.text">Sin binarios opacos de terceros: todo en texto plano legible (.bat, .ps1, .sh) o enlaces a repositorios abiertos oficiales para auditar antes de ejecutar.</span></li>
+        </ul>
+      </div>
+      <h2 id="h-builder" class="view-title" data-i18n="nav.builder">Constructor de Ajustes y Estética</h2>
+      <div id="mount-profile"></div>
+      <div id="mount-backup"></div>
+      <div id="mount-kits"></div>
+      <div id="mount-fichas"></div>
+      <div id="mount-selbar"></div>
+    </section>
+
+    <section id="hardware" class="view" data-view="hardware" aria-labelledby="h-hardware" hidden>
+      <h2 id="h-hardware" class="view-title" data-i18n="hw.title">Diagnóstico de Hardware, Batería y Temperaturas</h2>
+      <div id="mount-hardware"></div>
+    </section>
+
+    <section id="inspection" class="view" data-view="inspection" aria-labelledby="h-inspection" hidden>
+      <h2 id="h-inspection" class="view-title" data-i18n="insp.title">Inspección del Sistema, Utilidades y Botiquín de Rescate</h2>
+      <div id="mount-rescue"></div>
+    </section>
+
+    <section id="software" class="view" data-view="software" aria-labelledby="h-software" hidden>
+      <h2 id="h-software" class="view-title" data-i18n="soft.title">Software Ligero, Control por Marca de Laptop y Drivers Limpios</h2>
+      <div id="mount-software"></div>
+      <div id="mount-laptops"></div>
+      <div id="mount-drivers"></div>
+    </section>
+
+    <section id="post" class="view" data-view="post" aria-labelledby="h-post" hidden>
+      <h2 id="h-post" class="view-title" data-i18n="post.title">Post-Instalación, BIOS, Traductor de Humo y Benchmark Casero</h2>
+      <div id="mount-checklist"></div>
+      <div id="mount-bios"></div>
+      <div id="mount-smoke"></div>
+      <div id="mount-benchmark"></div>
+    </section>
+
+    <section id="reviews" class="view" data-view="reviews" aria-labelledby="h-reviews" hidden>
+      <h2 id="h-reviews" class="view-title" data-i18n="nav.reviews">Opiniones Sinceras / Reportar Problemas</h2>
+      <div id="mount-reviews"></div>
+      <div id="mount-changelog"></div>
+      <div id="mount-support"></div>
+      <div id="mount-ai" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 data-i18n="footer.contact.title">Contacto, comunidad y apoyo</h2>
+          <p data-i18n="footer.contact.text">FastNeat está hecho por un aficionado a la tecnología para compartir guías probadas y ayudar a la comunidad sin anuncios basura. Si quieres sugerir algún ajuste, reportar un error o charlar sobre configuraciones, únete a FastNeat (FN Community) en Discord, pásate por GitHub o deja tu opinión sincera en la sección de valoraciones. Y si las guías te sirvieron para dejar tu equipo más rápido o más lindo, puedes invitarme un café.</p>
+          <div id="fn-sponsor-slot" class="sponsor" hidden></div>
+        </div>
+        <ul class="footer-links">
+          <li><a id="f-discord" href="#" data-i18n="footer.link.discord" hidden>Discord</a></li>
+          <li><a id="f-github" href="#" data-i18n="footer.link.github" hidden>GitHub</a></li>
+          <li><a id="f-issues" href="#" data-i18n="footer.link.issues" hidden>Reportar error</a></li>
+          <li><a id="f-reviews" href="#reviews" data-i18n="footer.link.reviews">Valoraciones</a></li>
+          <li><a id="f-email" href="#" data-i18n="footer.link.email" hidden>Correo</a></li>
+          <li><a id="f-coffee" href="#" data-i18n="footer.link.coffee" hidden>Invítame un café</a></li>
+          <li><a id="f-license" href="#" data-i18n="footer.link.license" hidden>Licencia MIT</a></li>
+          <li><a id="f-readme" href="#" data-i18n="footer.link.readme" hidden>README</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.opensource">Código abierto (MIT). Sin telemetría ni analítica; tus ajustes se guardan solo en tu navegador.</span>
+        · <span data-i18n="footer.noads">Cero publicidad invasiva: sin pop-ups ni AdSense.</span>
+        · <span id="f-version"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
