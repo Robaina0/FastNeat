@@ -1,9 +1,21 @@
-const CACHE_NAME = 'fastneat-v1';
+const CACHE_NAME = 'fastneat-v2';
 
 const PRECACHE_ASSETS = [
   './',
+  './index.html',
+  './valoraciones.html',
   './manifest.json',
   './config.js',
+  './css/styles.css',
+  './js/i18n.js',
+  './js/data.js',
+  './js/app.js',
+  './js/profile.js',
+  './js/linux-tokens.js',
+  './js/render-fichas.js',
+  './js/search.js',
+  './js/render-info.js',
+  './js/support.js',
   './assets/logo/fastneat-inverse-2048.png',
   './assets/logo/fastneat-color-2048.png',
   './assets/logo/fastneat-icon-color-2048.png',
@@ -38,7 +50,9 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) => Promise.all(
+        PRECACHE_ASSETS.map((url) => cache.add(url).catch(() => null))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -59,28 +73,35 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isDataOrDoc =
-    url.pathname.endsWith('.json') ||
-    url.pathname.endsWith('.html') ||
+  const networkFirst =
+    event.request.mode === 'navigate' ||
+    /\.(json|html|js|css)$/.test(url.pathname) ||
     url.pathname.endsWith('/');
 
-  if (isDataOrDoc) {
+  if (networkFirst) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() =>
+          caches.match(event.request, { ignoreSearch: true })
+            .then((cached) => cached || caches.match('./index.html'))
+        )
     );
   } else {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
         return fetch(event.request).then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return response;
         });
       })

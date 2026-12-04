@@ -35,7 +35,7 @@
     /* ---------- Comunidad / apoyo ---------- */
     discord: {
       name: "FastNeat (FN Community)",
-      invite: "https://discord.gg/9Vyuh9DbAf](https://discord.gg/9Vyuh9DbAf"                    // >>> EDITAR <<< ej. "https://discord.gg/xxxxxxx". Vacío = botón oculto
+      invite: "https://discord.gg/9Vyuh9DbAf"                    // >>> EDITAR <<< ej. "https://discord.gg/xxxxxxx". Vacío = botón oculto
     },
     buyMeACoffee: "https://www.buymeacoffee.com/Robaina0", // >>> EDITAR <<< tu usuario real (sin cripto)
 
