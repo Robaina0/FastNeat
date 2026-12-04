@@ -9,7 +9,7 @@
     <a href="https://discord.gg/9Vyuh9DbAf"><img src="https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord FN Community" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License" /></a>
     <a href="manifest.json"><img src="https://img.shields.io/badge/Architecture-Static%20%2B%20PWA-0F172A?style=flat-square" alt="Architecture" /></a>
-    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Status-Phase%201%20Complete-3B82F6?style=flat-square" alt="Status" /></a>
+    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Status-Phase%202%20In%20Progress-3B82F6?style=flat-square" alt="Status" /></a>
   </p>
 
   <p>
@@ -23,9 +23,9 @@
 
 ## About the Project
 
-**FastNeat** gathers verified technical guides, reversible optimization scripts, hardware diagnostics, a placebo tweak translator (*smoke-tweaks*), and lightweight software recommendations for **Windows** (XP through 11), **Linux** (distributions, bases, and desktop environments), and **macOS**.
+**FastNeat** gathers verified technical guides, reversible optimization script generation (`.ps1`, `.bat`, `.reg`, `.sh`), hardware diagnostics, a placebo tweak translator (*smoke-tweaks*), and lightweight software recommendations for **Windows** (XP through 11), **Linux** (distributions, bases, and desktop environments), and **macOS**.
 
-Built with zero visual bloat, native dark mode, and **100% offline** support via a Service Worker and local caching.
+Built with zero external dependencies, native dark mode, and **offline-first** support via a Service Worker and local caching.
 
 ---
 
@@ -34,10 +34,13 @@ Built with zero visual bloat, native dark mode, and **100% offline** support via
 ```text
 FastNeat/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/          # Bug report, tweak suggestion, and smoke-tweak templates
 │   └── workflows/
 │       └── discord.yml          # Automated full-message Discord commit notifications
 ├── assets/
 │   └── logo/                    # Visual identity, logos, and PWA icons (180, 192, 512px, favicon)
+├── css/
+│   └── styles.css               # Minimalist, responsive, print-ready stylesheet
 ├── data/                        # Structured database (21 JSON files)
 │   ├── schema.json              # Schema and structure validation
 │   ├── profile-options.json     # Hardware and usage profiles
@@ -60,8 +63,20 @@ FastNeat/
 │   ├── benchmark.json           # 1% lows and frametime benchmarking
 │   ├── changelog.json           # Platform version history
 │   └── reviews.json             # Technical reviews and notes
+├── js/                          # Modular Vanilla JavaScript (zero frameworks)
+│   ├── app.js                   # Boot, global state, navigation, and safe DOM helpers
+│   ├── data.js                  # JSON data loader and cache
+│   ├── i18n.js                  # Dynamic bilingual switching (ES / EN)
+│   ├── profile.js               # Hardware profile selector and optional autodetection
+│   ├── linux-tokens.js          # Package token resolution by Linux base
+│   ├── render-fichas.js         # Tweak filtering, Before/After cards, and script generator
+│   ├── search.js                # Instant global search
+│   ├── render-info.js           # Diagnostics, rescue, software, benchmark, and guide views
+│   └── support.js               # Voluntary support, affiliate disclosures, and sponsorship slot
 ├── .gitignore                   # Version control exclusions
 ├── config.js                    # Centralized links and monetization configuration
+├── index.html                   # Main application entry point
+├── valoraciones.html            # Dedicated reviews and user experience page
 ├── LICENSE                      # MIT License
 ├── manifest.json                # Progressive Web App (PWA) manifest
 ├── README.en.md                 # English documentation
@@ -69,17 +84,15 @@ FastNeat/
 ├── robots.txt                   # Search engine indexing directives
 ├── sitemap.xml                  # Site map for SEO
 └── sw.js                        # Service Worker for offline support and caching
-```
+Development Roadmap
+Phase 1 (Completed): Base architecture, 21 JSON data files in data/, visual identity in assets/logo/, PWA icons, manifest.json, offline Service Worker (sw.js), issue templates, and commit notifications to FN Community on Discord.
 
----
+Phase 2 (In Progress): Minimalist web UI (index.html, css/styles.css), hardware profile selector with optional autodetection, card filtering engine and reversible script generator (.ps1, .bat, .reg, .sh), global search, and diagnostic/reference modules.
 
-## Development Roadmap
+Community & Support
+Community & feedback: Join the official FN Community on Discord or open an issue using the repository templates.
 
-* **Phase 1 (Completed):** Base architecture, 21 JSON data files in [`data/`](data/), visual identity in [`assets/logo/`](assets/logo/), PWA icons, [`manifest.json`](manifest.json), offline Service Worker ([`sw.js`](sw.js)), SEO ([`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml)), and full-transparency commit notifications ([`.github/workflows/discord.yml`](.github/workflows/discord.yml)) to **FN Community** on Discord.
-* **Phase 2 (Upcoming):** Minimalist web UI (HTML/CSS/JS), card rendering engine, hardware profile selector, *before/after* comparison views, and dynamic bilingual switching.
+Voluntary support: If you find the project useful, you can support it via Buy Me a Coffee.
 
----
-
-## License
-
-Distributed under the [**MIT License**](LICENSE). You are free to use, study, modify, and share the code and project structure while preserving the original copyright notice.
+License
+Distributed under the MIT License. You are free to use, study, modify, and share the code and project structure while preserving the original copyright notice.

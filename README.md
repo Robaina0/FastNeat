@@ -9,7 +9,7 @@
     <a href="https://discord.gg/9Vyuh9DbAf"><img src="https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord FN Community" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-10B981?style=flat-square" alt="Licencia MIT" /></a>
     <a href="manifest.json"><img src="https://img.shields.io/badge/Arquitectura-Estática%20%2B%20PWA-0F172A?style=flat-square" alt="Arquitectura" /></a>
-    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Estado-Fase%201%20Completada-3B82F6?style=flat-square" alt="Estado" /></a>
+    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Estado-Fase%202%20en%20curso-3B82F6?style=flat-square" alt="Estado" /></a>
   </p>
 
   <p>
@@ -23,9 +23,9 @@
 
 ## Acerca del proyecto
 
-**FastNeat** reúne guías técnicas verificadas, scripts de optimización reversibles, diagnóstico de hardware, traductor de ajustes *placebo* (*smoke-tweaks*) y recomendaciones de software ligero para **Windows** (XP a 11), **Linux** (distribuciones, bases y entornos de escritorio) y **macOS**.
+**FastNeat** reúne guías técnicas verificadas, generación de scripts de optimización reversibles (`.ps1`, `.bat`, `.reg`, `.sh`), diagnóstico de hardware, traductor de ajustes *placebo* (*smoke-tweaks*) y recomendaciones de software ligero para **Windows** (XP a 11), **Linux** (distribuciones, bases y entornos de escritorio) y **macOS**.
 
-Diseñado bajo una filosofía de cero relleno visual, modo oscuro nativo y funcionamiento **100% offline** mediante Service Worker y caché local.
+Diseñado sin dependencias externas, con tema oscuro nativo y funcionamiento **offline-first** mediante Service Worker y caché local.
 
 ---
 
@@ -34,10 +34,13 @@ Diseñado bajo una filosofía de cero relleno visual, modo oscuro nativo y funci
 ```text
 FastNeat/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/          # Plantillas de reporte de bugs, fichas y smoke-tweaks
 │   └── workflows/
 │       └── discord.yml          # Notificaciones completas de commits hacia Discord
 ├── assets/
 │   └── logo/                    # Identidad visual, isotipos e íconos PWA (180, 192, 512px, favicon)
+├── css/
+│   └── styles.css               # Hoja de estilos minimalista, responsive y lista para impresión
 ├── data/                        # Base de datos estructurada (21 archivos JSON)
 │   ├── schema.json              # Esquema y validación de estructura
 │   ├── profile-options.json     # Perfiles de equipo y uso
@@ -60,8 +63,20 @@ FastNeat/
 │   ├── benchmark.json           # Medición de 1% lows y frametimes
 │   ├── changelog.json           # Historial de versiones de la plataforma
 │   └── reviews.json             # Valoraciones y notas técnicas
+├── js/                          # Lógica modular en JavaScript puro (sin frameworks)
+│   ├── app.js                   # Arranque, estado global, navegación y utilidades DOM seguras
+│   ├── data.js                  # Carga y caché de los JSON de datos
+│   ├── i18n.js                  # Cambio dinámico de idioma (ES / EN)
+│   ├── profile.js               # Selector de perfil de hardware y autodetección opcional
+│   ├── linux-tokens.js          # Resolución de tokens de paquetes por base Linux
+│   ├── render-fichas.js         # Filtrado de fichas, vistas Antes/Después y generador de scripts
+│   ├── search.js                # Buscador global instantáneo
+│   ├── render-info.js           # Secciones de diagnóstico, rescate, software, benchmark y guías
+│   └── support.js               # Bloque de apoyo voluntario, afiliados y patrocinio
 ├── .gitignore                   # Exclusiones de control de versiones
 ├── config.js                    # Configuración centralizada de enlaces y monetización
+├── index.html                   # Interfaz principal de la aplicación
+├── valoraciones.html            # Página dedicada a valoraciones y experiencias
 ├── LICENSE                      # Licencia MIT
 ├── manifest.json                # Manifiesto de aplicación web progresiva (PWA)
 ├── README.en.md                 # Documentación en inglés
@@ -69,17 +84,15 @@ FastNeat/
 ├── robots.txt                   # Directivas de indexación para buscadores
 ├── sitemap.xml                  # Mapa del sitio para SEO
 └── sw.js                        # Service Worker para soporte y caché offline
-```
+Estado de desarrollo
+Fase 1 (Completada): Arquitectura base, 21 archivos de datos JSON en data/, identidad visual en assets/logo/, íconos PWA, manifest.json, Service Worker offline (sw.js), plantillas de Issues y notificaciones de commits hacia FN Community en Discord.
 
----
+Fase 2 (En curso): Interfaz web minimalista (index.html, css/styles.css), selector de perfil de equipo con autodetección opcional, motor de filtrado y generador de scripts reversibles (.ps1, .bat, .reg, .sh), buscador global y módulos de diagnóstico e información.
 
-## Estado de desarrollo
+Apoyo y comunidad
+Comunidad y soporte: Uníte al servidor oficial FN Community en Discord o abrí un issue usando las plantillas del repositorio.
 
-* **Fase 1 (Completada):** Arquitectura base, 21 archivos de datos JSON en [`data/`](data/), identidad visual en [`assets/logo/`](assets/logo/), íconos PWA, [`manifest.json`](manifest.json), Service Worker offline ([`sw.js`](sw.js)), SEO ([`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml)) y automatización de transparencia ([`.github/workflows/discord.yml`](.github/workflows/discord.yml)) hacia **FN Community** en Discord.
-* **Fase 2 (En preparación):** Interfaz web minimalista (HTML/CSS/JS), motor de renderizado de fichas, selector de perfil de hardware, comparador *antes/después* y soporte bilingüe dinámico.
+Apoyo voluntario: Si el proyecto te resulta útil, podés invitar un café en Buy Me a Coffee.
 
----
-
-## Licencia
-
-Distribuido bajo la [**Licencia MIT**](LICENSE). Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
+Licencia
+Distribuido bajo la Licencia MIT. Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
