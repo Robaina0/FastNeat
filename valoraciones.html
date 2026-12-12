@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valoraciones — FastNeat</title>
+  <meta name="description" content="Opiniones sinceras y reportes de problemas de la comunidad de FastNeat. Sin humo: lo que funcionó y lo que no.">
+  <meta name="theme-color" content="#09090B">
+  <meta name="color-scheme" content="dark"><!-- fn-seo-head:start -->
+  <link rel="canonical" href="https://robaina0.github.io/FastNeat/valoraciones.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastNeat">
+  <meta property="og:title" content="Valoraciones — FastNeat">
+  <meta property="og:description" content="Opiniones sinceras y reportes de problemas de la comunidad de FastNeat. Sin humo: lo que funcionó y lo que no.">
+  <meta property="og:url" content="https://robaina0.github.io/FastNeat/valoraciones.html">
+  <meta property="og:image" content="https://robaina0.github.io/FastNeat/assets/logo/fastneat-inverse-2048.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Valoraciones — FastNeat">
+  <meta name="twitter:description" content="Opiniones sinceras y reportes de problemas de la comunidad de FastNeat. Sin humo: lo que funcionó y lo que no.">
+<!-- fn-seo-head:end -->
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/logo/favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body data-page="reviews" data-default-view="reviews">
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo/fastneat-inverse-2048.png" alt="" width="32" height="32">
+        <span>FastNeat</span>
+      </a>
+      <div class="spacer"></div>
+      <div class="header-actions">
+        <span id="net-status" class="net is-online" role="status">
+          <span class="net-dot"></span><span class="net-text">En línea</span>
+        </span>
+        <div class="seg" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a id="link-discord" class="top-link" href="#" hidden><span>FN Community</span></a>
+        <a id="link-github" class="top-link" href="#" hidden><span>GitHub</span></a>
+        <a id="vp-back" class="top-link" href="./index.html"><span>← Volver al inicio</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="app-error" class="app-error container" role="alert" hidden></div>
+  <noscript><div class="app-error container">FastNeat necesita JavaScript / FastNeat needs JavaScript.</div></noscript>
+
+  <main id="main" class="container">
+    <section id="reviews" class="view" data-view="reviews" aria-labelledby="h-reviews">
+      <h1 id="h-reviews" class="view-title" data-i18n="nav.reviews">Opiniones Sinceras / Reportar Problemas</h1>
+      <div id="mount-reviews"></div>
+      <div id="mount-support"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div id="fn-sponsor-slot" class="sponsor" hidden></div>
+        </div>
+        <ul class="footer-links">
+          <li><a id="f-discord" href="#" data-i18n="footer.link.discord" hidden>Discord</a></li>
+          <li><a id="f-github" href="#" data-i18n="footer.link.github" hidden>GitHub</a></li>
+          <li><a id="f-issues" href="#" data-i18n="footer.link.issues" hidden>Reportar error</a></li>
+          <li><a id="f-email" href="#" data-i18n="footer.link.email" hidden>Correo</a></li>
+          <li><a id="f-coffee" href="#" data-i18n="footer.link.coffee" hidden>Invítame un café</a></li>
+          <li><a id="f-license" href="#" data-i18n="footer.link.license" hidden>Licencia MIT</a></li>
+          <li><a id="f-readme" href="#" data-i18n="footer.link.readme" hidden>README</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.opensource">Código abierto (MIT). Sin telemetría ni analítica; tus ajustes se guardan solo en tu navegador.</span>
+        · <span data-i18n="footer.noads">Cero publicidad invasiva: sin pop-ups ni AdSense.</span>
+        · <span id="f-version"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

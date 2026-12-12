@@ -56,51 +56,51 @@
     },
     {
       "id": "regedit-ping-0",
-      "keywords": { "es": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle"], "en": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle"] },
-      "claim": { "es": "Un truco de Regedit/TCP Optimizer deja el ping en 0", "en": "A Regedit/TCP Optimizer trick drops ping to 0" },
-      "verdict": "smoke",
-      "explanation": { "es": "Humo. El ping depende de la distancia y la ruta hasta el servidor. Nagle/TcpAckFrequency casi no afectan a los juegos modernos, que usan UDP.", "en": "Smoke. Ping depends on distance and route to the server. Nagle/TcpAckFrequency barely affect modern games, which use UDP." },
-      "alternative": { "es": "Alternativa real: Ethernet en vez de Wi-Fi, reiniciar el router, elegir el servidor más cercano y revisar bufferbloat.", "en": "Real alternative: Ethernet instead of Wi-Fi, reboot the router, pick the nearest server and check bufferbloat." }
+      "keywords": { "es": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle", "algoritmo de nagle"], "en": ["ping 0", "regedit ping", "tcpackfrequency", "tcpnodelay", "nagle", "nagle algorithm"] },
+      "claim": { "es": "Desactivar Nagle (TcpAckFrequency / TCPNoDelay) o tocar Regedit deja el ping en 0", "en": "Disabling Nagle (TcpAckFrequency / TCPNoDelay) or Regedit tweaks drop ping to 0" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. El ping depende de la distancia y la ruta física; Nagle solo afectaba juegos antiguos basados en TCP y casi todos los competitivos actuales usan UDP.", "en": "Partial. Ping depends on distance and physical route; Nagle only affected older TCP-based games while nearly all modern competitive games use UDP." },
+      "alternative": { "es": "Alternativa real: cable Ethernet en vez de Wi-Fi, elegir el servidor más cercano y revisar el Bufferbloat de tu red.", "en": "Real alternative: Ethernet cable instead of Wi-Fi, pick the nearest server and check your network Bufferbloat." }
     },
     {
       "id": "disable-defender",
-      "keywords": { "es": ["desactivar defender", "windows defender fps"], "en": ["disable defender", "defender fps"] },
-      "claim": { "es": "Desactivar Windows Defender sube los FPS", "en": "Disabling Windows Defender raises FPS" },
+      "keywords": { "es": ["desactivar defender", "windows defender fps", "antivirus fps"], "en": ["disable defender", "defender fps", "antivirus fps"] },
+      "claim": { "es": "Desactivar Windows Defender por completo dispara los FPS", "en": "Completely disabling Windows Defender skyrockets FPS" },
       "verdict": "partial",
-      "explanation": { "es": "Parcial y arriesgado: el ahorro es pequeño y quedas sin protección. Defender puede causar tirones al escanear.", "en": "Partial and risky: the saving is small and you lose protection. Defender can cause stutter while scanning." },
-      "alternative": { "es": "Alternativa real: añade exclusiones solo para tu carpeta de juegos y programa los escaneos fuera de tu horario.", "en": "Real alternative: add exclusions only for your games folder and schedule scans outside your hours." }
+      "explanation": { "es": "Parcial y arriesgado: en equipos modernos con SSD y CPU multinúcleo su impacto al jugar es mínimo, y apagarlo te deja expuesto si descargas mods o utilidades.", "en": "Partial and risky: on modern machines with SSD and multi-core CPUs its gaming impact is minimal, and turning it off exposes you when downloading mods or tools." },
+      "alternative": { "es": "Alternativa real: mantener Defender activo y añadir exclusiones solo para tus carpetas de juegos y lanzadores (Steam, Modrinth, Prism).", "en": "Real alternative: keep Defender active and add exclusions only for your game and launcher folders (Steam, Modrinth, Prism)." }
     },
     {
       "id": "ram-cleaners",
-      "keywords": { "es": ["limpiador de ram", "emptystandbylist", "liberar ram"], "en": ["ram cleaner", "emptystandbylist", "free ram"] },
-      "claim": { "es": "Un «limpiador de RAM» libera memoria y acelera", "en": "A «RAM cleaner» frees memory and speeds up" },
-      "verdict": "smoke",
-      "explanation": { "es": "Humo. Vacía la caché (memoria en espera) que Windows usa para abrir cosas más rápido; luego todo se recarga más lento.", "en": "Smoke. It empties the cache (standby memory) Windows uses to open things faster; then everything reloads slower." },
-      "alternative": { "es": "Alternativa real: cerrar programas que no uses y, si falta RAM, ampliarla.", "en": "Real alternative: close programs you do not use and, if RAM is short, add more." }
+      "keywords": { "es": ["limpiador de ram", "emptystandbylist", "liberar ram", "islc", "mem reduct", "cleanmem"], "en": ["ram cleaner", "emptystandbylist", "free ram", "islc", "mem reduct", "cleanmem"] },
+      "claim": { "es": "Programas limpiadores de RAM (ISLC, Mem Reduct, CleanMem) dan más FPS", "en": "RAM cleaner programs (ISLC, Mem Reduct, CleanMem) give more FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Vaciar la Standby List obliga a Windows a volver a leer datos desde el disco generando micro-tirones; solo ayuda en equipos con muy poca RAM o bugs específicos de caché.", "en": "Partial. Flushing the Standby List forces Windows to re-read data from disk causing micro-stutters; it only helps on very low-RAM PCs or specific Windows cache bugs." },
+      "alternative": { "es": "Alternativa real: cerrar navegadores y apps de fondo antes de jugar, revisar procesos reales en el Administrador de tareas y ampliar la RAM física si falta.", "en": "Real alternative: close browsers and background apps before playing, check real processes in Task Manager and add physical RAM if short." }
     },
     {
       "id": "defrag-ssd",
-      "keywords": { "es": ["desfragmentar ssd", "defrag ssd"], "en": ["defrag ssd", "defragment ssd"] },
-      "claim": { "es": "Desfragmentar el SSD lo hace más rápido", "en": "Defragmenting the SSD makes it faster" },
+      "keywords": { "es": ["desfragmentar ssd", "defrag ssd", "trim ssd"], "en": ["defrag ssd", "defragment ssd", "trim ssd"] },
+      "claim": { "es": "Desfragmentar un SSD hace que cargue más rápido", "en": "Defragmenting an SSD makes it load faster" },
       "verdict": "smoke",
-      "explanation": { "es": "Humo y dañino: no hay beneficio y añade escrituras. Un SSD necesita TRIM, no desfragmentación.", "en": "Smoke and harmful: no benefit and it adds writes. An SSD needs TRIM, not defragmentation." },
-      "alternative": { "es": "Alternativa real: dejar que Windows optimice (TRIM) y mantener el SSD por debajo del 80 % de uso.", "en": "Real alternative: let Windows optimize (TRIM) and keep the SSD under 80 % full." }
+      "explanation": { "es": "Humo y dañino: los SSD acceden a cualquier celda a la misma velocidad; desfragmentarlos no aporta mejora y gasta ciclos de escritura innecesarios.", "en": "Smoke and harmful: SSDs access any cell at the same speed; defragmenting adds no benefit and wastes write cycles." },
+      "alternative": { "es": "Alternativa real: usar «Optimizar unidades» solo para ejecutar TRIM y mantener entre un 15 % y 20 % de espacio libre en el SSD.", "en": "Real alternative: use 'Optimize Drives' only to run TRIM and keep 15% to 20% free space on the SSD." }
     },
     {
       "id": "network-throttling",
-      "keywords": { "es": ["networkthrottlingindex", "systemresponsiveness"], "en": ["networkthrottlingindex", "systemresponsiveness"] },
-      "claim": { "es": "Cambiar NetworkThrottlingIndex/SystemResponsiveness mejora juegos y red", "en": "Changing NetworkThrottlingIndex/SystemResponsiveness improves games and network" },
+      "keywords": { "es": ["networkthrottlingindex", "systemresponsiveness", "valores magicos reg", "archivo reg"], "en": ["networkthrottlingindex", "systemresponsiveness", "magic reg values", "reg file"] },
+      "claim": { "es": "Importar archivos .reg con NetworkThrottlingIndex y SystemResponsiveness duplica el rendimiento", "en": "Importing .reg files with NetworkThrottlingIndex and SystemResponsiveness doubles performance" },
       "verdict": "smoke",
-      "explanation": { "es": "Dudoso: no hay mediciones independientes sólidas de una mejora general; estos valores gobiernan el planificador multimedia, no los juegos.", "en": "Doubtful: there are no solid independent measurements of a general gain; these values govern the multimedia scheduler, not games." },
-      "alternative": { "es": "Alternativa real: mide con CapFrameX/PresentMon; si no hay diferencia, no lo apliques.", "en": "Real alternative: measure with CapFrameX/PresentMon; if there is no difference, do not apply it." }
+      "explanation": { "es": "Humo. La mayoría son claves heredadas de Windows Vista/7 que Windows 10 y 11 ignoran o gestionan dinámicamente, sin impacto real en juegos actuales.", "en": "Smoke. Most are legacy keys from Windows Vista/7 that Windows 10 and 11 ignore or manage dynamically, with no real gain in modern games." },
+      "alternative": { "es": "Alternativa real: aplicar solo ajustes documentados y reversibles desde Configuración de Windows o herramientas auditadas.", "en": "Real alternative: apply only documented, reversible tweaks from Windows Settings or audited tools." }
     },
     {
       "id": "debloat-scripts",
-      "keywords": { "es": ["debloat", "script debloat", "windows lite"], "en": ["debloat", "debloat script", "windows lite"] },
-      "claim": { "es": "Un script «debloat» deja Windows ultraligero", "en": "A «debloat» script makes Windows ultralight" },
+      "keywords": { "es": ["debloat", "script debloat", "windows lite", "iso lite", "iso modificada"], "en": ["debloat", "debloat script", "windows lite", "lite iso", "custom iso"] },
+      "claim": { "es": "Instalar una ISO «Lite» modificada o un script masivo es obligatorio para que Windows rinda", "en": "Installing a modded 'Lite' ISO or mass debloat script is mandatory for Windows performance" },
       "verdict": "partial",
-      "explanation": { "es": "Parcial y riesgoso: quitar componentes en masa puede romper actualizaciones, la Tienda o Defender, y a veces no se puede revertir.", "en": "Partial and risky: removing components in bulk can break updates, the Store or Defender, and sometimes cannot be reverted." },
-      "alternative": { "es": "Alternativa real: aplicar ajustes individuales con su método de reversión (ver fichas) y crear un punto de restauración.", "en": "Real alternative: apply individual tweaks with their undo method (see fichas) and create a restore point." }
+      "explanation": { "es": "Parcial y riesgoso: muchas ISOs recortadas rompen Windows Update, Microsoft Store o sistemas anti-cheat (Vanguard, Faceit, EAC) y no permiten auditar qué se alteró.", "en": "Partial and risky: many stripped ISOs break Windows Update, Microsoft Store or anti-cheat systems (Vanguard, Faceit, EAC) and prevent auditing what was changed." },
+      "alternative": { "es": "Alternativa real: usar una ISO oficial de Microsoft (o Windows IoT Enterprise LTSC) y limpiar lo innecesario con herramientas abiertas como WinUtil.", "en": "Real alternative: use an official Microsoft ISO (or Windows IoT Enterprise LTSC) and trim extras with open tools like WinUtil." }
     },
     {
       "id": "linux-drop-caches",
@@ -120,19 +120,291 @@
     },
     {
       "id": "linux-mitigations-off",
-      "keywords": { "es": ["mitigations=off", "desactivar mitigaciones", "spectre meltdown"], "en": ["mitigations=off", "disable mitigations", "spectre meltdown"] },
-      "claim": { "es": "mitigations=off sube el rendimiento", "en": "mitigations=off raises performance" },
+      "keywords": { "es": ["mitigations=off", "desactivar mitigaciones", "spectre", "meltdown", "inspectre"], "en": ["mitigations=off", "disable mitigations", "spectre", "meltdown", "inspectre"] },
+      "claim": { "es": "Desactivar mitigaciones de CPU (Spectre / Meltdown con InSpectre o mitigations=off) dispara los FPS", "en": "Disabling CPU mitigations (Spectre / Meltdown via InSpectre or mitigations=off) skyrockets FPS" },
       "verdict": "real-cost",
-      "explanation": { "es": "Real pero con costo: puede dar ganancias en cargas con muchas llamadas al sistema y en CPU antiguas, a cambio de quitar protecciones contra ataques de CPU. Solo para equipos aislados.", "en": "Real but with a cost: it can give gains in syscall-heavy loads and on older CPUs, in exchange for removing protections against CPU attacks. Only for isolated machines." },
-      "alternative": { "es": "Alternativa real: déjalo por defecto en equipos con datos personales o navegación normal.", "en": "Real alternative: leave defaults on machines with personal data or normal browsing." }
+      "explanation": { "es": "Real pero con costo: en CPUs modernas vienen aceleradas por hardware y en juegos el impacto suele ser nulo o marginal; solo se nota en CPUs muy viejas a cambio de dejar el equipo vulnerable.", "en": "Real but with a cost: on modern CPUs they are hardware-accelerated and gaming impact is usually negligible; noticeable only on very old CPUs in exchange for leaving the PC vulnerable." },
+      "alternative": { "es": "Alternativa real: mantener las mitigaciones activas en equipos conectados a internet y reducir procesos innecesarios en segundo plano.", "en": "Real alternative: keep mitigations enabled on internet-connected machines and reduce unnecessary background processes." }
     },
     {
       "id": "disable-hpet",
-      "keywords": { "es": ["hpet", "desactivar hpet"], "en": ["hpet", "disable hpet"] },
-      "claim": { "es": "Desactivar HPET reduce la latencia", "en": "Disabling HPET reduces latency" },
+      "keywords": { "es": ["hpet", "desactivar hpet", "tsc"], "en": ["hpet", "disable hpet", "tsc"] },
+      "claim": { "es": "Desactivar HPET en Windows o BIOS siempre baja la latencia", "en": "Disabling HPET in Windows or BIOS always lowers latency" },
       "verdict": "partial",
-      "explanation": { "es": "Parcial: en equipos modernos casi no cambia nada y puede afectar a la estabilidad del reloj según la plataforma.", "en": "Partial: on modern machines it changes almost nothing and can affect clock stability depending on the platform." },
-      "alternative": { "es": "Alternativa real: actualiza BIOS solo si resuelve un problema concreto y mide con 1 % Low.", "en": "Real alternative: update BIOS only if it fixes a specific issue and measure with 1 % Low." }
+      "explanation": { "es": "Parcial: Windows moderno ya usa por defecto el contador TSC de la CPU y solo recurre a HPET en casos puntuales; forzar su desactivación a ciegas puede desincronizar mediciones o causar tirones.", "en": "Partial: modern Windows already defaults to the CPU TSC counter and only uses HPET in specific cases; blindly disabling it can desync timers or cause stutters." },
+      "alternative": { "es": "Alternativa real: dejar la configuración de reloj por defecto en BIOS y Windows, y medir antes y después con LatencyMon si tienes latencia DPC alta.", "en": "Real alternative: leave default clock settings in BIOS and Windows, and measure before/after with LatencyMon if you have high DPC latency." }
+    },
+    {
+      "id": "free-ram-80",
+      "keywords": { "es": ["80% ram libre", "ram libre", "ram vacia", "porcentaje de ram"], "en": ["80% free ram", "free ram", "empty ram", "ram percentage"] },
+      "claim": { "es": "Tener 80 % de RAM libre hace que la PC vaya más rápido", "en": "Having 80% free RAM makes the PC run faster" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Windows y Linux usan la RAM libre como caché de archivos para abrir programas al instante y la liberan automáticamente cuando un juego la pide; tener RAM vacía es desperdiciar memoria.", "en": "Smoke. Windows and Linux use free RAM as file cache to open apps instantly and release it automatically when a game asks for it; empty RAM is wasted memory." },
+      "alternative": { "es": "Alternativa real: vigilar la «Memoria confirmada» y los fallos de página duros en el Monitor de recursos en lugar del porcentaje de RAM usada.", "en": "Real alternative: watch 'Committed Memory' and hard page faults in Resource Monitor instead of used RAM percentage." }
+    },
+    {
+      "id": "disable-sysmain",
+      "keywords": { "es": ["sysmain", "superfetch", "desactivar sysmain"], "en": ["sysmain", "superfetch", "disable sysmain"] },
+      "claim": { "es": "Desactivar SysMain (Superfetch) siempre mejora el rendimiento", "en": "Disabling SysMain (Superfetch) always improves performance" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. En discos mecánicos (HDD) viejos suele saturar el disco al 100 % y ralentizar el sistema, por lo que ahí sí conviene apagarlo; en un SSD moderno apenas consume recursos y precarga tus apps frecuentes.", "en": "Partial. On old mechanical HDDs it often pins disk usage at 100% and slows the system, so turning it off helps there; on a modern SSD it barely uses resources and preloads frequent apps." },
+      "alternative": { "es": "Alternativa real: desactivar SysMain solo si sigues usando un HDD como disco principal; si tienes SSD, dejarlo en automático.", "en": "Real alternative: disable SysMain only if you still use an HDD as your main drive; if you have an SSD, leave it on Automatic." }
+    },
+    {
+      "id": "realtime-priority",
+      "keywords": { "es": ["prioridad tiempo real", "tiempo real", "realtime priority", "prioridad alta"], "en": ["realtime priority", "real time priority", "high priority"] },
+      "claim": { "es": "Poner los juegos en prioridad «Tiempo real» da más FPS", "en": "Setting games to 'Realtime' priority gives more FPS" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo y riesgoso. Esa prioridad coloca el juego por encima de procesos críticos del sistema, entrada de ratón/teclado y audio, pudiendo congelar la PC sin ganar rendimiento real.", "en": "Smoke and risky. That priority places the game above critical system processes, mouse/keyboard input and audio, potentially freezing the PC with no real performance gain." },
+      "alternative": { "es": "Alternativa real: dejar la prioridad en Normal (o Alta como máximo en juegos muy dependientes de CPU) y cerrar aplicaciones pesadas de fondo.", "en": "Real alternative: leave priority on Normal (or High at most in very CPU-bound games) and close heavy background apps." }
+    },
+    {
+      "id": "split-svchost",
+      "keywords": { "es": ["svchost", "svchost.exe", "separar svchost", "svchostsplitthresholdinkb"], "en": ["svchost", "svchost.exe", "split svchost", "svchostsplitthresholdinkb"] },
+      "claim": { "es": "Separar o tocar los procesos svchost.exe libera rendimiento", "en": "Splitting or tweaking svchost.exe processes frees up performance" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. svchost.exe es solo un contenedor de servicios de Windows; desde Windows 10 cada servicio corre aislado por estabilidad y modificar su agrupación puede romper funciones de red, audio o actualizaciones.", "en": "Smoke. svchost.exe is just a Windows service host; since Windows 10 services run isolated for stability and altering grouping can break networking, audio or updates." },
+      "alternative": { "es": "Alternativa real: deshabilitar únicamente servicios concretos que no uses (como cola de impresión si no tienes impresora) desde services.msc.", "en": "Real alternative: disable only specific services you do not use (such as Print Spooler if you have no printer) via services.msc." }
+    },
+    {
+      "id": "unpark-cpu",
+      "keywords": { "es": ["unpark cpu", "parkcontrol", "desaparcar nucleos", "core parking"], "en": ["unpark cpu", "parkcontrol", "core parking", "unpark cores"] },
+      "claim": { "es": "«Unpark CPU» (desaparcar núcleos con ParkControl) sube los FPS", "en": "'Unpark CPU' (unparking cores with ParkControl) boosts FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. El aparcamiento de núcleos ahorra energía en reposo y Windows los reactiva en microsegundos bajo carga; solo marca diferencia en procesadores antiguos o planes mal configurados.", "en": "Partial. Core parking saves idle power and Windows wakes cores in microseconds under load; it only makes a difference on older CPUs or misconfigured power plans." },
+      "alternative": { "es": "Alternativa real: usar el plan Equilibrado de Windows y actualizar los drivers del chipset (Intel o AMD) para que el planificador gestione bien los estados de reposo.", "en": "Real alternative: use the Windows Balanced power plan and update chipset drivers (Intel or AMD) so the scheduler manages idle states properly." }
+    },
+    {
+      "id": "high-performance-power-plan",
+      "keywords": { "es": ["maximo rendimiento", "plan de energia", "alto rendimiento", "equilibrado"], "en": ["high performance power plan", "ultimate performance", "power plan", "balanced"] },
+      "claim": { "es": "El plan de energía «Máximo rendimiento» da más FPS que «Equilibrado»", "en": "The 'High/Ultimate Performance' power plan gives more FPS than 'Balanced'" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. En procesadores modernos (Intel 10.ª gen en adelante y AMD Ryzen), ambos planes alcanzan las mismas frecuencias turbo bajo carga; «Máximo rendimiento» solo mantiene relojes altos en reposo, subiendo temperatura y consumo.", "en": "Smoke. On modern CPUs (Intel 10th gen+ and AMD Ryzen), both plans reach the same turbo clocks under load; 'High Performance' only keeps clocks high at idle, raising heat and power draw." },
+      "alternative": { "es": "Alternativa real: dejar el plan Equilibrado en Windows y activar el Modo de juego para priorizar recursos cuando abres un título.", "en": "Real alternative: leave Windows on the Balanced plan and enable Game Mode to prioritize resources when launching a game." }
+    },
+    {
+      "id": "useallavailablecores",
+      "keywords": { "es": ["useallavailablecores", "-useallavailablecores", "parametros de lanzamiento"], "en": ["useallavailablecores", "-useallavailablecores", "launch options"] },
+      "claim": { "es": "Añadir -USEALLAVAILABLECORES en parámetros de lanzamiento fuerza todos los núcleos", "en": "Adding -USEALLAVAILABLECORES in launch options forces all CPU cores" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Ese comando solo funcionaba en motores antiguos como Unreal Engine 3 o versiones viejas de UE4; los juegos actuales ya gestionan todos los hilos de forma nativa y lo ignoran.", "en": "Partial. That flag only worked in older engines like Unreal Engine 3 or early UE4; modern games manage all threads natively and ignore it." },
+      "alternative": { "es": "Alternativa real: verificar en el Administrador de tareas que se detecten todos tus núcleos e hilos, y revisar en BIOS que SMT o Hyper-Threading esté activado.", "en": "Real alternative: verify in Task Manager that all cores and threads are detected, and check in BIOS that SMT or Hyper-Threading is enabled." }
+    },
+    {
+      "id": "nvidia-prefer-max-perf",
+      "keywords": { "es": ["preferir rendimiento maximo", "nvidia energia", "panel nvidia", "relojes en reposo"], "en": ["prefer maximum performance", "nvidia power management", "nvidia control panel"] },
+      "claim": { "es": "Poner el control de energía de NVIDIA en «Preferir rendimiento máximo» global da más FPS", "en": "Setting NVIDIA power management to 'Prefer maximum performance' globally gives more FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Dejarlo en modo global impide que la gráfica baje sus relojes en el escritorio o viendo videos, disparando temperaturas en reposo sin sumar FPS en juegos (donde la GPU ya sube al máximo sola).", "en": "Partial. Setting it globally stops the GPU from downclocking on the desktop or watching videos, spiking idle temps without adding FPS in games (where the GPU already boosts on its own)." },
+      "alternative": { "es": "Alternativa real: dejarlo en «Normal» en configuración global y activarlo únicamente en el perfil individual de juegos competitivos específicos.", "en": "Real alternative: leave it on 'Normal' globally and enable it only in the per-program profile of specific competitive games." }
+    },
+    {
+      "id": "nvidia-low-latency-ultra",
+      "keywords": { "es": ["modo de baja latencia", "baja latencia ultra", "low latency mode ultra", "reflex"], "en": ["low latency mode ultra", "ultra low latency", "nvidia reflex"] },
+      "claim": { "es": "Poner «Modo de baja latencia» en Ultra en NVIDIA mejora siempre el input lag", "en": "Setting NVIDIA 'Low Latency Mode' to Ultra always improves input lag" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Solo ayuda cuando la GPU va al 99 % de uso; si el cuello de botella es la CPU, forzar Ultra puede bajar los FPS máximos y provocar tirones, además de que los juegos modernos ya incluyen Reflex o Anti-Lag.", "en": "Partial. It only helps when the GPU is at 99% usage; if CPU-bound, forcing Ultra can lower max FPS and cause stutters, plus modern games already include native Reflex or Anti-Lag." },
+      "alternative": { "es": "Alternativa real: activar NVIDIA Reflex o AMD Anti-Lag dentro de las opciones del propio juego y dejar el panel global en «Activado» para títulos viejos.", "en": "Real alternative: enable NVIDIA Reflex or AMD Anti-Lag inside the game's own settings and leave the global panel on 'On' for older titles." }
+    },
+    {
+      "id": "modded-gpu-drivers",
+      "keywords": { "es": ["drivers modificados", "drivers recortados", "nvcleanstall", "ddu"], "en": ["modded gpu drivers", "stripped drivers", "nvcleanstall", "ddu"] },
+      "claim": { "es": "Los drivers gráficos «modificados» o recortados por terceros dan más FPS", "en": "Third-party 'modded' or stripped GPU drivers give more FPS" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Quitar componentes opcionales solo ahorra espacio en disco y algún proceso de fondo, pero el motor DirectX/Vulkan es idéntico; además pierden firma digital y pueden traer malware.", "en": "Smoke. Removing optional components only saves disk space and a background process, while the DirectX/Vulkan renderer is identical; modded packages also lose digital signatures and risk malware." },
+      "alternative": { "es": "Alternativa real: instalar el driver oficial limpio con NVCleanstall (marcando solo el controlador gráfico y PhysX si hace falta) y usar DDU en modo seguro al cambiar de GPU o corregir fallos.", "en": "Real alternative: install a clean official driver with NVCleanstall (selecting only display driver and PhysX if needed) and use DDU in Safe Mode when swapping GPUs or fixing errors." }
+    },
+    {
+      "id": "hags-gpu-scheduling",
+      "keywords": { "es": ["hags", "programacion de gpu acelerada por hardware", "gpu scheduling"], "en": ["hags", "hardware accelerated gpu scheduling", "gpu scheduling"] },
+      "claim": { "es": "Activar HAGS (Programación de GPU acelerada por hardware) siempre sube los FPS", "en": "Enabling HAGS (Hardware-Accelerated GPU Scheduling) always increases FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Es obligatorio para usar Frame Generation, pero en gráficas con poca VRAM (4 GB o 6 GB) o juegos exigentes de memoria puede provocar stuttering o pérdida de rendimiento.", "en": "Partial. It is required for Frame Generation, but on low-VRAM GPUs (4 GB or 6 GB) or memory-heavy games it can cause stuttering or performance loss." },
+      "alternative": { "es": "Alternativa real: activarlo si usas Frame Generation o tienes una GPU con 8 GB o más de VRAM; desactivarlo si notas tirones por falta de memoria de video.", "en": "Real alternative: enable it if you use Frame Generation or have an 8 GB+ VRAM GPU; disable it if you notice stutters from VRAM pressure." }
+    },
+    {
+      "id": "disable-fullscreen-optimizations",
+      "keywords": { "es": ["optimizaciones de pantalla completa", "fullscreen optimizations", "flip model"], "en": ["fullscreen optimizations", "disable fullscreen optimizations", "flip model"] },
+      "claim": { "es": "Desactivar «Optimizaciones de pantalla completa» en todos los juegos baja la latencia", "en": "Disabling 'Fullscreen Optimizations' on all games lowers latency" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. En Windows 10 y 11 modernos, el modo Flip Model iguala prácticamente la latencia de pantalla completa exclusiva con Alt+Tab instantáneo y soporte VRR/Auto HDR; desactivarlo lo rompe en DX12.", "en": "Partial. On modern Windows 10 and 11, Flip Model practically matches exclusive fullscreen latency with instant Alt+Tab and VRR/Auto HDR support; disabling it breaks this in DX12." },
+      "alternative": { "es": "Alternativa real: dejarlo activado por defecto y desmarcarlo solo en juegos antiguos DirectX 9 o DirectX 11 donde compruebes que mejora el frametime.", "en": "Real alternative: leave it enabled by default and uncheck it only on older DirectX 9 or DirectX 11 games where you verify better frametimes." }
+    },
+    {
+      "id": "unlimited-shader-cache",
+      "keywords": { "es": ["shader cache", "cache de sombreadores", "shader cache ilimitado"], "en": ["shader cache", "unlimited shader cache"] },
+      "claim": { "es": "Subir la caché de sombreadores (Shader Cache) a «Ilimitado» aumenta los FPS", "en": "Setting Shader Cache size to 'Unlimited' increases FPS" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. No sube los FPS máximos ni medios; solo evita que Windows borre shaders ya compilados cuando alternas entre muchos juegos pesados, reduciendo tirones por recompilación.", "en": "Partial. It does not raise max or average FPS; it only prevents Windows from deleting compiled shaders when switching between many heavy games, reducing shader compilation stutter." },
+      "alternative": { "es": "Alternativa real: fijar la caché en 10 GB en el panel de la GPU si tienes espacio libre en el SSD y juegas a varios títulos distintos.", "en": "Real alternative: set shader cache to 10 GB in your GPU panel if you have free SSD space and play multiple heavy titles." }
+    },
+    {
+      "id": "registry-cleaners",
+      "keywords": { "es": ["limpiador de registro", "ccleaner", "wise registry cleaner", "limpiar registro"], "en": ["registry cleaner", "ccleaner", "wise registry cleaner", "clean registry"] },
+      "claim": { "es": "Usar limpiadores de registro (CCleaner, Wise Registry Cleaner) acelera Windows", "en": "Using registry cleaners (CCleaner, Wise Registry Cleaner) speeds up Windows" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. El registro es una base de datos indexada donde claves huérfanas ocupan kilobytes y no se leen si nadie las llama; limpiarlas no acelera el sistema y suele romper dependencias.", "en": "Smoke. The registry is an indexed database where orphaned keys take kilobytes and are never read unless called; cleaning them does not speed up Windows and often breaks app dependencies." },
+      "alternative": { "es": "Alternativa real: no pasar limpiadores de registro y desinstalar software correctamente con Bulk Crap Uninstaller o Geek Uninstaller si dejan residuos.", "en": "Real alternative: skip registry cleaners and uninstall software cleanly with Bulk Crap Uninstaller or Geek Uninstaller when apps leave leftovers." }
+    },
+    {
+      "id": "fps-boost-bat-packs",
+      "keywords": { "es": ["fps boost pack", "pack de fps", "archivos bat", "bat fps"], "en": ["fps boost pack", "bat files", "fps batch script"] },
+      "claim": { "es": "Los «FPS Boost Packs» de YouTube o Discord con decenas de .bat anónimos duplican el rendimiento", "en": "YouTube or Discord 'FPS Boost Packs' with dozens of anonymous .bat files double performance" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo y peligroso. Mezclan comandos obsoletos copiados entre sí, rompen servicios útiles (Windows Update, Defender, Xbox Live, Bluetooth) y con frecuencia esconden scripts ofuscados o malware.", "en": "Smoke and dangerous. They mix copy-pasted obsolete commands, break useful services (Windows Update, Defender, Xbox Live, Bluetooth) and frequently hide obfuscated scripts or malware." },
+      "alternative": { "es": "Alternativa real: revisar cada línea antes de ejecutar cualquier script o usar herramientas abiertas y auditadas como WinUtil de Chris Titus Tech.", "en": "Real alternative: inspect every line before running any script or use open, audited tools like Chris Titus Tech's WinUtil." }
+    },
+    {
+      "id": "disable-thumbnails-icon-cache",
+      "keywords": { "es": ["desactivar miniaturas", "cache de iconos", "miniaturas explorador"], "en": ["disable thumbnails", "icon cache", "explorer thumbnails"] },
+      "claim": { "es": "Desactivar miniaturas y caché de iconos acelera la PC", "en": "Disabling thumbnails and icon cache speeds up the PC" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Solo elimina las vistas previas de imágenes y videos en el Explorador de archivos; tiene cero efecto en juegos o programas pesados y empeora el uso diario.", "en": "Smoke. It only removes image and video previews in File Explorer; it has zero effect on games or heavy apps and worsens daily usability." },
+      "alternative": { "es": "Alternativa real: mantener las miniaturas activas y evitar acumular miles de archivos sueltos en el Escritorio.", "en": "Real alternative: keep thumbnails enabled and avoid piling thousands of loose files on the Desktop." }
+    },
+    {
+      "id": "disable-windows-search-indexing",
+      "keywords": { "es": ["indexacion", "windows search", "desactivar indexacion", "everything"], "en": ["search indexing", "windows search", "disable indexing", "everything"] },
+      "claim": { "es": "Desactivar la indexación de búsqueda (Windows Search) acelera el SSD", "en": "Disabling search indexing (Windows Search) speeds up the SSD" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. En un disco duro mecánico (HDD) sí reduce lecturas constantes en segundo plano, pero en un SSD moderno apenas consume recursos una vez terminada y apagarla vuelve lentísima la búsqueda en Inicio.", "en": "Partial. On a mechanical HDD it reduces constant background reads, but on a modern SSD it barely uses resources once indexed and disabling it makes Start menu search sluggish." },
+      "alternative": { "es": "Alternativa real: dejarla activa en SSD excluyendo carpetas enormes de proyectos o temporales; en HDD, reemplazar la búsqueda nativa por Everything.", "en": "Real alternative: leave it enabled on SSDs while excluding huge project or temp folders; on HDDs, replace native search with Everything." }
+    },
+    {
+      "id": "daily-temp-cleanup",
+      "keywords": { "es": ["borrar temp", "carpeta temp", "%temp%", "archivos temporales"], "en": ["delete temp", "temp folder", "%temp%", "temporary files"] },
+      "claim": { "es": "Borrar la carpeta Temp todos los días mejora los FPS", "en": "Deleting the Temp folder every day improves FPS" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Los archivos temporales solo ocupan almacenamiento; mientras el SSD no esté prácticamente lleno (por encima del 90–95 %), tener gigabytes en Temp no resta rendimiento en juegos.", "en": "Smoke. Temporary files only take storage space; as long as the SSD is not nearly full (above 90–95%), having gigabytes in Temp does not hurt game performance." },
+      "alternative": { "es": "Alternativa real: usar el Sensor de almacenamiento de Windows o WizTree una vez al mes para liberar espacio real cuando la unidad pase del 80 % de ocupación.", "en": "Real alternative: use Windows Storage Sense or WizTree once a month to free real space when the drive goes past 80% capacity." }
+    },
+    {
+      "id": "netsh-flushdns-ping",
+      "keywords": { "es": ["flushdns", "ipconfig /flushdns", "netsh int tcp", "netsh"], "en": ["flushdns", "ipconfig /flushdns", "netsh int tcp", "netsh"] },
+      "claim": { "es": "Ejecutar netsh int tcp e ipconfig /flushdns baja el ping en partidas", "en": "Running netsh int tcp and ipconfig /flushdns lowers in-game ping" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Vaciar la caché DNS solo borra la resolución local de nombres de dominio; dentro de una partida los juegos usan IPs directas y tráfico UDP, donde la caché DNS no interviene.", "en": "Smoke. Flushing DNS cache only clears local domain name lookups; inside a match games use direct IPs and UDP traffic where DNS cache plays no role." },
+      "alternative": { "es": "Alternativa real: jugar conectado por cable Ethernet Cat 5e/Cat 6 en lugar de Wi-Fi, evitar descargas simultáneas y elegir el servidor regional más cercano.", "en": "Real alternative: play on a Cat 5e/Cat 6 Ethernet cable instead of Wi-Fi, avoid simultaneous downloads and pick the nearest regional server." }
+    },
+    {
+      "id": "dns-1111-in-game-ping",
+      "keywords": { "es": ["dns 1.1.1.1", "8.8.8.8", "cambiar dns ping", "cloudflare dns"], "en": ["dns 1.1.1.1", "8.8.8.8", "change dns ping", "cloudflare dns"] },
+      "claim": { "es": "Cambiar a DNS 1.1.1.1 o 8.8.8.8 reduce el ping dentro de los juegos", "en": "Switching to 1.1.1.1 or 8.8.8.8 DNS lowers in-game ping" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Un DNS rápido acelera la resolución al abrir páginas web o conectarte al lobby inicial, pero no modifica la ruta física ni los saltos de red por los que viajan tus paquetes en partida.", "en": "Smoke. A fast DNS speeds up lookups when opening websites or connecting to the lobby, but does not change the physical route or network hops your packets take in-match." },
+      "alternative": { "es": "Alternativa real: usar Cloudflare (1.1.1.1) o Google (8.8.8.8) para agilizar la navegación web, y cable Ethernet o un router con QoS/SQM para estabilizar el ping.", "en": "Real alternative: use Cloudflare (1.1.1.1) or Google (8.8.8.8) for snappier web browsing, and Ethernet cable or a router with QoS/SQM to stabilize ping." }
+    },
+    {
+      "id": "free-vpn-ping-booster",
+      "keywords": { "es": ["vpn gratis ping", "ping booster", "exitlag", "vpn baja ping"], "en": ["free vpn ping", "ping booster", "exitlag", "vpn lowers ping"] },
+      "claim": { "es": "Cualquier VPN gratis o «Ping Booster» genérico siempre baja la latencia", "en": "Any free VPN or generic 'Ping Booster' always lowers latency" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Una VPN convencional añade cifrado y un salto extra, lo que suele subir el ping; solo herramientas de enrutamiento dedicado (como ExitLag) ayudan si tu ISP tiene una ruta internacional congestionada.", "en": "Partial. A conventional VPN adds encryption and an extra hop, usually raising ping; only dedicated routing tools (like ExitLag) help when your ISP has a congested or poorly routed international path." },
+      "alternative": { "es": "Alternativa real: diagnosticar primero con PingPlotter o tracert si la pérdida ocurre en tu red local o en tu proveedor, y usar enrutamiento especializado solo si demuestra mejora real.", "en": "Real alternative: diagnose first with PingPlotter or tracert whether packet loss happens on your LAN or ISP, and use specialized routing only if it proves real improvement." }
+    },
+    {
+      "id": "qos-20-percent-gpedit",
+      "keywords": { "es": ["qos 20%", "reserva de ancho de banda", "gpedit qos", "ancho de banda reservado"], "en": ["qos 20%", "reservable bandwidth", "gpedit qos", "bandwidth limit"] },
+      "claim": { "es": "Cambiar la reserva de ancho de banda QoS en gpedit.msc del 20 % a 0 % da más internet", "en": "Changing QoS reservable bandwidth in gpedit.msc from 20% to 0% gives faster internet" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Ese 20 % solo se reserva en el momento exacto en que una aplicación solicita prioridad QoS explícita; el resto del tiempo el 100 % de tu ancho de banda ya está disponible.", "en": "Smoke. That 20% is only reserved at the exact moment an app explicitly requests QoS priority; the rest of the time 100% of your bandwidth is already available." },
+      "alternative": { "es": "Alternativa real: configurar SQM (Smart Queue Management) en el router para repartir el tráfico de forma equilibrada y evitar picos de latencia bajo carga.", "en": "Real alternative: configure SQM (Smart Queue Management) on your router to balance traffic fairly and prevent latency spikes under load." }
+    },
+    {
+      "id": "jumbo-frames-mtu-9000",
+      "keywords": { "es": ["jumbo frames", "mtu 9000", "mtu ping"], "en": ["jumbo frames", "mtu 9000", "mtu ping"] },
+      "claim": { "es": "Activar Jumbo Frames (MTU 9000) en la red de casa baja el ping", "en": "Enabling Jumbo Frames (MTU 9000) on a home network lowers ping" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Internet opera con un MTU estándar de 1500 bytes (o 1492 en PPPoE); forzar paquetes de 9000 bytes provoca fragmentación en el router, pérdida de paquetes y desconexiones.", "en": "Smoke. The internet runs on a standard 1500-byte MTU (or 1492 on PPPoE); forcing 9000-byte packets causes router fragmentation, packet loss and disconnects." },
+      "alternative": { "es": "Alternativa real: mantener el MTU en 1500 (o automático) y actualizar los drivers de red desde el fabricante del chip (Intel, Realtek, MediaTek).", "en": "Real alternative: keep MTU at 1500 (or automatic) and update network drivers directly from the chip vendor (Intel, Realtek, MediaTek)." }
+    },
+    {
+      "id": "mouse-8000hz-polling",
+      "keywords": { "es": ["8000 hz", "8khz", "polling rate", "tasa de sondeo"], "en": ["8000 hz", "8khz", "polling rate", "mouse polling"] },
+      "claim": { "es": "Subir el ratón a 8000 Hz de polling rate mejora la puntería en cualquier equipo", "en": "Setting a mouse to 8000 Hz polling rate improves aim on any PC" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Pasar de 1000 Hz (1 ms) a 8000 Hz (0.125 ms) ahorra menos de un milisegundo teórico, pero dispara el uso de CPU por interrupciones USB y causa tirones en muchos juegos y procesadores.", "en": "Partial. Going from 1000 Hz (1 ms) to 8000 Hz (0.125 ms) saves less than a theoretical millisecond, but spikes CPU USB interrupt load and causes stutters on many games and CPUs." },
+      "alternative": { "es": "Alternativa real: usar 1000 Hz (o 2000 Hz máximo en CPUs potentes y juegos modernos) y desactivar «Mejorar la precisión del puntero» en Windows.", "en": "Real alternative: use 1000 Hz (or 2000 Hz max on strong CPUs and modern games) and disable 'Enhance pointer precision' in Windows." }
+    },
+    {
+      "id": "hidusbf-usb-overclock",
+      "keywords": { "es": ["hidusbf", "overclock usb", "overclock raton", "1000hz hidusbf"], "en": ["hidusbf", "usb overclock", "mouse overclock"] },
+      "claim": { "es": "Usar drivers modificados (hidusbf) para overclockear puertos USB de ratones actuales", "en": "Using modded drivers (hidusbf) to overclock USB ports on modern mice" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Ese método era para ratones antiguos limitados a 125 Hz; cualquier ratón gaming actual ya negocia 1000 Hz o más de fábrica y usar drivers sin firmar genera conflictos con anti-cheats.", "en": "Smoke. That method was for old mice capped at 125 Hz; any modern gaming mouse already negotiates 1000 Hz+ out of the box and unsigned drivers conflict with anti-cheats." },
+      "alternative": { "es": "Alternativa real: ajustar la tasa de sondeo desde el software o memoria interna del ratón y conectarlo a un puerto USB directo de la placa base.", "en": "Real alternative: set the polling rate via the mouse's software or onboard memory and plug it into a direct motherboard USB port." }
+    },
+    {
+      "id": "high-dpi-16000-latency",
+      "keywords": { "es": ["16000 dpi", "32000 dpi", "dpi alto latencia", "sensor dpi"], "en": ["16000 dpi", "32000 dpi", "high dpi latency", "sensor dpi"] },
+      "claim": { "es": "Subir el DPI a 16 000 o 32 000 elimina el retraso del sensor", "en": "Cranking DPI to 16,000 or 32,000 eliminates sensor delay" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Por encima de 1600–3200 DPI muchos sensores aplican suavizado interno que añade retardo, además de volver inmanejable el cursor; la diferencia frente a 1600 DPI es imperceptible.", "en": "Partial. Above 1600–3200 DPI many sensors apply internal smoothing that adds delay while making the cursor uncontrollable; the latency difference over 1600 DPI is imperceptible." },
+      "alternative": { "es": "Alternativa real: usar entre 800 y 1600 DPI con la velocidad del puntero de Windows en 6/11 y ajustar la sensibilidad dentro del juego.", "en": "Real alternative: use 800 to 1600 DPI with Windows pointer speed at 6/11 and adjust sensitivity inside the game." }
+    },
+    {
+      "id": "disable-memory-compression",
+      "keywords": { "es": ["compresion de memoria", "disable-mmagent", "mmagent", "memory compression"], "en": ["memory compression", "disable-mmagent", "mmagent"] },
+      "claim": { "es": "Desactivar la compresión de memoria de Windows (Disable-MMAgent -mc) da más rendimiento", "en": "Disabling Windows memory compression (Disable-MMAgent -mc) gives more performance" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. La compresión nativa en RAM evita que Windows tenga que escribir datos en el disco cuando la memoria empieza a llenarse; apagarla provoca más lecturas y escrituras en el SSD bajo carga.", "en": "Smoke. Native RAM compression prevents Windows from paging data to disk when memory fills up; turning it off causes more SSD reads and writes under load." },
+      "alternative": { "es": "Alternativa real: dejar la compresión de memoria activada y reducir pestañas o aplicaciones abiertas en paralelo mientras juegas.", "en": "Real alternative: leave memory compression enabled and reduce open browser tabs or parallel apps while gaming." }
+    },
+    {
+      "id": "disable-uac-speed",
+      "keywords": { "es": ["desactivar uac", "control de cuentas de usuario", "uac rapido"], "en": ["disable uac", "user account control", "uac speed"] },
+      "claim": { "es": "Desactivar el UAC (Control de cuentas de usuario) hace que los programas abran más rápido", "en": "Disabling UAC (User Account Control) makes programs open faster" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. El UAC solo pide confirmación cuando una aplicación solicita privilegios de administrador; desactivarlo no acelera la carga de programas y permite cambios críticos sin aviso.", "en": "Smoke. UAC only prompts when an app requests administrator rights; disabling it does not speed up app launches and lets any malicious file make critical changes silently." },
+      "alternative": { "es": "Alternativa real: mantener el UAC en su nivel predeterminado.", "en": "Real alternative: keep UAC at its default level." }
+    },
+    {
+      "id": "black-wallpaper-no-animations",
+      "keywords": { "es": ["fondo negro", "quitar animaciones", "efectos visuales windows", "transparencias"], "en": ["black wallpaper", "disable animations", "windows visual effects", "transparency"] },
+      "claim": { "es": "Poner fondo negro sólido y quitar todas las animaciones de Windows da 30 FPS extra", "en": "Using a solid black wallpaper and disabling all Windows animations gives 30 extra FPS" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. En gráficas dedicadas o integradas modernas, el compositor de escritorio consume menos del 1 % de GPU y cede prioridad en juegos; quitar efectos solo aporta agilidad visual en equipos muy limitados.", "en": "Smoke. On modern dedicated or integrated GPUs, the desktop compositor uses under 1% GPU and yields priority in games; disabling effects only adds visual snappiness on very weak PCs." },
+      "alternative": { "es": "Alternativa real: ajustar los efectos visuales conservando el suavizado de fuentes y miniaturas de iconos si buscas rapidez visual, sin esperar ganancias mágicas de FPS.", "en": "Real alternative: adjust visual effects keeping font smoothing and icon thumbnails if you want a snappier UI, without expecting magic FPS gains." }
+    },
+    {
+      "id": "cheap-led-cooling-pads",
+      "keywords": { "es": ["base refrigeradora", "cooling pad", "base con luces", "temperaturas laptop"], "en": ["cooling pad", "laptop cooler", "led cooling pad", "laptop temps"] },
+      "claim": { "es": "Las bases refrigeradoras baratas con luces LED bajan 15 °C la laptop", "en": "Cheap LED laptop cooling pads drop temperatures by 15 °C" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Las bases económicas apenas mueven aire contra una carcasa cerrada y solo bajan unos 2–3 °C por elevar la parte trasera; solo las bases con sello de espuma presurizado logran 8–12 °C reales.", "en": "Partial. Budget pads barely push air against a closed bottom shell and only drop ~2–3 °C just from elevating the rear; only sealed foam pressure coolers achieve real 8–12 °C drops." },
+      "alternative": { "es": "Alternativa real: elevar la parte trasera de la laptop con un soporte simple, limpiar el polvo de los disipadores y renovar la pasta térmica (o usar Honeywell PTM7950) si hay thermal throttling.", "en": "Real alternative: elevate the rear of the laptop with a simple stand, clean dust from heatsinks and repaste (or use Honeywell PTM7950) if thermal throttling occurs." }
+    },
+    {
+      "id": "gaming-plugged-in-battery",
+      "keywords": { "es": ["jugar enchufado", "bateria laptop jugando", "limite 80%", "desgaste bateria"], "en": ["gaming plugged in", "laptop battery gaming", "80% charge limit", "battery wear"] },
+      "claim": { "es": "Jugar con la laptop enchufada arruina la batería de inmediato", "en": "Gaming with the laptop plugged in immediately ruins the battery" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. Las laptops actuales cortan la carga al llegar al tope y alimentan directamente la placa desde el cargador; jugar con batería recorta drásticamente la potencia de CPU/GPU y desgasta ciclos mucho más rápido.", "en": "Smoke. Modern laptops stop charging at the cap and power the motherboard straight from the adapter; gaming on battery severely throttles CPU/GPU power and wears charge cycles much faster." },
+      "alternative": { "es": "Alternativa real: jugar siempre conectado a la corriente y activar el límite de carga al 80 % en el software del fabricante si usas el equipo casi siempre enchufado.", "en": "Real alternative: always game plugged into AC power and enable the 80% charge limit in your manufacturer's utility if mostly used plugged in." }
+    },
+    {
+      "id": "linux-compile-from-source",
+      "keywords": { "es": ["compilar desde fuente", "gentoo", "compilar programas linux", "binarios linux"], "en": ["compile from source", "gentoo", "compile linux apps", "binary packages"] },
+      "claim": { "es": "Compilar todo desde el código fuente hace que los programas cotidianos vuelen en Linux", "en": "Compiling everything from source makes everyday apps fly on Linux" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. En navegadores, terminales o juegos vía Proton la ganancia frente a paquetes binarios modernos (Void, Arch, Fedora) suele ser imperceptible, a cambio de horas de compilación y alto desgaste de CPU/batería.", "en": "Partial. In browsers, terminals or games via Proton the gain over modern binary packages (Void, Arch, Fedora) is usually imperceptible, at the cost of hours of compiling and heavy CPU/battery wear." },
+      "alternative": { "es": "Alternativa real: usar una distribución binaria ligera (como Void Linux o Arch) con un entorno liviano (XFCE, Openbox, i3/Sway) y configurar zram para mejorar la respuesta con poca RAM.", "en": "Real alternative: use a lightweight binary distro (such as Void Linux or Arch) with a light environment (XFCE, Openbox, i3/Sway) and configure zram for better low-RAM responsiveness." }
+    },
+    {
+      "id": "macos-ram-cleaners",
+      "keywords": { "es": ["limpiador ram mac", "macos ram cleaner", "cleanmymac ram", "memoria macos"], "en": ["mac ram cleaner", "macos ram cleaner", "cleanmymac ram", "macos memory"] },
+      "claim": { "es": "Instalar «limpiadores de RAM» residentes en macOS acelera el Mac", "en": "Installing resident 'RAM cleaners' on macOS speeds up the Mac" },
+      "verdict": "smoke",
+      "explanation": { "es": "Humo. macOS gestiona la memoria con compresión agresiva y caché unificada; purgar la RAM vacía el caché de apps frecuentes y hace que el sistema tarde más en abrirlas después.", "en": "Smoke. macOS manages memory with aggressive compression and unified cache; purging RAM flushes cached frequent apps and makes the system slower to reopen them afterward." },
+      "alternative": { "es": "Alternativa real: revisar la «Presión de memoria» en el Monitor de Actividad y quitar procesos innecesarios en Ajustes del Sistema → General → Ítems de inicio.", "en": "Real alternative: check 'Memory Pressure' in Activity Monitor and remove unnecessary background items in System Settings → General → Login Items." }
+    },
+    {
+      "id": "macos-disable-spotlight",
+      "keywords": { "es": ["desactivar spotlight", "spotlight macos", "spotlight juegos"], "en": ["disable spotlight", "spotlight macos", "spotlight gaming"] },
+      "claim": { "es": "Desactivar Spotlight por completo en macOS mejora el rendimiento en juegos", "en": "Completely disabling Spotlight on macOS improves gaming performance" },
+      "verdict": "partial",
+      "explanation": { "es": "Parcial. Spotlight solo usa CPU unos minutos tras copiar muchos archivos o actualizar el sistema; una vez indexado el SSD su impacto es mínimo y desactivarlo te quita el lanzador más rápido del sistema.", "en": "Partial. Spotlight only uses CPU for a few minutes after copying many files or updating the OS; once the SSD is indexed its impact is minimal and disabling it removes the fastest system launcher." },
+      "alternative": { "es": "Alternativa real: dejar Spotlight activo y excluir únicamente discos externos o carpetas de proyectos pesados en la pestaña «Privacidad» de Spotlight.", "en": "Real alternative: leave Spotlight enabled and exclude only external drives or heavy project folders under Spotlight's 'Privacy' tab." }
     }
   ]
 }

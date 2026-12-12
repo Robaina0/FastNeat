@@ -1,4 +1,32 @@
-const CACHE_NAME = 'fastneat-v2';
+/* FastNeat — sw.js
+   Service Worker: la web completa funciona sin conexión.
+   - Precachea la app, los scripts, los logos y TODOS los JSON de data/.
+     La lista de JSON se lee de config.js (dataFiles): si agregas uno allí, se cachea solo.
+   - Código y datos (.html .js .css .json): "red primero" con 4 s de espera; si la red
+     tarda o falla, sirve la copia guardada. Así los cambios nuevos llegan en cuanto hay conexión.
+   - Imágenes y demás: "caché primero".
+   Al publicar cambios, sube el número de CACHE_NAME para que todos descarguen la versión nueva. */
+'use strict';
+
+const CACHE_NAME = 'fastneat-v3';
+const NETWORK_TIMEOUT_MS = 4000;
+
+let CFG = {};
+try {
+  importScripts('./config.js');
+  CFG = self.FN_CONFIG || {};
+} catch (e) {
+  CFG = {};
+}
+
+const DATA_PATH = CFG.dataPath || 'data/';
+const DATA_FILES = (CFG.dataFiles && CFG.dataFiles.length) ? CFG.dataFiles : [
+  'schema.json', 'profile-options.json', 'blocks.json', 'kits.json',
+  'fichas.windows-modern.json', 'fichas.windows-legacy.json', 'fichas.linux.json', 'fichas.macos.json',
+  'linux-bases.json', 'backup.json', 'hardware.json', 'rescue.json',
+  'laptop-brands.json', 'software.json', 'drivers.json', 'bios.json',
+  'smoke-translator.json', 'benchmark.json', 'changelog.json', 'i18n.json', 'reviews.json'
+];
 
 const PRECACHE_ASSETS = [
   './',
@@ -23,29 +51,8 @@ const PRECACHE_ASSETS = [
   './assets/logo/favicon.ico',
   './assets/logo/apple-touch-icon.png',
   './assets/logo/icon-192.png',
-  './assets/logo/icon-512.png',
-  './data/schema.json',
-  './data/profile-options.json',
-  './data/blocks.json',
-  './data/kits.json',
-  './data/linux-bases.json',
-  './data/i18n.json',
-  './data/fichas.windows-modern.json',
-  './data/fichas.windows-legacy.json',
-  './data/fichas.macos.json',
-  './data/fichas.linux.json',
-  './data/backup.json',
-  './data/hardware.json',
-  './data/rescue.json',
-  './data/laptop-brands.json',
-  './data/software.json',
-  './data/drivers.json',
-  './data/bios.json',
-  './data/smoke-translator.json',
-  './data/benchmark.json',
-  './data/changelog.json',
-  './data/reviews.json'
-];
+  './assets/logo/icon-512.png'
+].concat(DATA_FILES.map((f) => './' + DATA_PATH + f));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -67,44 +74,65 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function cachedOrIndex(request) {
+  return caches.match(request, { ignoreSearch: true }).then((cached) => {
+    if (cached) return cached;
+    return request.mode === 'navigate' ? caches.match('./index.html') : undefined;
+  });
+}
+
+function networkFirst(request) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (response) => {
+      if (settled) return;
+      settled = true;
+      resolve(response || Response.error());
+    };
+
+    const timer = setTimeout(() => {
+      cachedOrIndex(request).then((cached) => { if (cached) finish(cached); });
+    }, NETWORK_TIMEOUT_MS);
+
+    fetch(request)
+      .then((response) => {
+        clearTimeout(timer);
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        finish(response);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        cachedOrIndex(request).then(finish);
+      });
+  });
+}
+
+function cacheFirst(request) {
+  return caches.match(request).then((cached) => {
+    if (cached) return cached;
+    return fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    });
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  const networkFirst =
+  const isCodeOrData =
     event.request.mode === 'navigate' ||
     /\.(json|html|js|css)$/.test(url.pathname) ||
     url.pathname.endsWith('/');
 
-  if (networkFirst) {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(event.request, { ignoreSearch: true })
-            .then((cached) => cached || caches.match('./index.html'))
-        )
-    );
-  } else {
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(event.request).then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        });
-      })
-    );
-  }
+  event.respondWith(isCodeOrData ? networkFirst(event.request) : cacheFirst(event.request));
 });

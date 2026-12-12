@@ -210,7 +210,10 @@
   function route(first) {
     var h = (location.hash || '').replace(/^#/, '');
     if (VIEWS.indexOf(h) >= 0) show(h, !first);
-    else if (!currentView) show('builder', false);
+    else if (!currentView) {
+      var dv = (document.body && document.body.getAttribute('data-default-view')) || 'builder';
+      show(VIEWS.indexOf(dv) >= 0 ? dv : 'builder', false);
+    }
   }
 
   FN.showView = function (v) {
@@ -300,7 +303,11 @@
   }
 
   /* ---------- Módulos ---------- */
-  var MODULE_LIST = ['profile', 'linux-tokens', 'render-fichas', 'search', 'render-info', 'support'];
+  /* Páginas extra (p. ej. valoraciones.html) declaran <body data-page="reviews"> y cargan solo lo que necesitan. */
+  var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
+  var MODULE_LIST = PAGE === 'reviews'
+    ? ['search', 'support']
+    : ['profile', 'linux-tokens', 'render-fichas', 'search', 'render-info', 'support'];
   FN.modules = {};
   FN.register = function (name, mod) { FN.modules[name] = mod; };
 
