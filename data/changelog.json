@@ -1,6 +1,23 @@
 {
   "entries": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-12",
+      "type": "release",
+      "changes": {
+        "es": [
+          "Fase 2 completada: interfaz web minimalista, selector de perfil con autodetección opcional, filtrado de las 60 fichas y generador de scripts reversibles (.ps1, .bat, .reg, .sh).",
+          "Buscador global instantáneo (search.js), secciones completas de diagnóstico, rescate, software ligero, drivers, BIOS y benchmark (render-info.js), página dedicada de valoraciones (valoraciones.html) y bloque de apoyo comunitario (support.js).",
+          "Traductor de Humo ampliado a 50 mitos analizados con alternativas reales y generador SEO estático (build-seo.js) con actualización de sitemap.xml y Service Worker offline."
+        ],
+        "en": [
+          "Phase 2 completed: minimalist web UI, hardware profile selector with optional autodetection, filtering across all 60 fichas, and reversible script generator (.ps1, .bat, .reg, .sh).",
+          "Instant global search (search.js), full diagnostic, rescue, lightweight software, drivers, BIOS, and benchmark views (render-info.js), dedicated reviews page (valoraciones.html), and community support section (support.js).",
+          "Smoke Translator expanded to 50 analyzed myths with real alternatives and static SEO generator (build-seo.js) updating sitemap.xml and the offline Service Worker."
+        ]
+      }
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-03",
       "type": "initial",
