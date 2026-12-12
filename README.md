@@ -9,7 +9,7 @@
     <a href="https://discord.gg/9Vyuh9DbAf"><img src="https://img.shields.io/badge/Discord-FN%20Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord FN Community" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-10B981?style=flat-square" alt="Licencia MIT" /></a>
     <a href="manifest.json"><img src="https://img.shields.io/badge/Arquitectura-Estática%20%2B%20PWA-0F172A?style=flat-square" alt="Arquitectura" /></a>
-    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Estado-Fase%202%20en%20curso-3B82F6?style=flat-square" alt="Estado" /></a>
+    <a href="data/changelog.json"><img src="https://img.shields.io/badge/Estado-Fase%202%20Completada-10B981?style=flat-square" alt="Estado" /></a>
   </p>
 
   <p>
@@ -23,9 +23,9 @@
 
 ## Acerca del proyecto
 
-**FastNeat** reúne guías técnicas verificadas, generación de scripts de optimización reversibles (`.ps1`, `.bat`, `.reg`, `.sh`), diagnóstico de hardware, traductor de ajustes *placebo* (*smoke-tweaks*) y recomendaciones de software ligero para **Windows** (XP a 11), **Linux** (distribuciones, bases y entornos de escritorio) y **macOS**.
+**FastNeat** reúne **60 guías técnicas verificadas**, generación de scripts de optimización reversibles (`.ps1`, `.bat`, `.reg`, `.sh`), diagnóstico de hardware, un traductor con **50 mitos analizados** (*smoke-tweaks*) y recomendaciones de software ligero para **Windows** (XP a 11), **Linux** (distribuciones, bases y entornos de escritorio) y **macOS**.
 
-Diseñado sin dependencias externas, con tema oscuro nativo y funcionamiento **offline-first** mediante Service Worker y caché local.
+Diseñado sin dependencias externas, con tema oscuro nativo y funcionamiento **offline-first** mediante Service Worker y caché local (`sw.js`).
 
 ---
 
@@ -59,7 +59,7 @@ FastNeat/
 │   ├── software.json            # Alternativas ligeras y de bajo consumo
 │   ├── drivers.json             # Gestión limpia de controladores
 │   ├── bios.json                # Ajustes de firmware y UEFI/BIOS
-│   ├── smoke-translator.json    # Detector y explicador de tweaks placebo
+│   ├── smoke-translator.json    # Detector y explicador de 50 tweaks placebo
 │   ├── benchmark.json           # Medición de 1% lows y frametimes
 │   ├── changelog.json           # Historial de versiones de la plataforma
 │   └── reviews.json             # Valoraciones y notas técnicas
@@ -74,6 +74,7 @@ FastNeat/
 │   ├── render-info.js           # Secciones de diagnóstico, rescate, software, benchmark y guías
 │   └── support.js               # Bloque de apoyo voluntario, afiliados y patrocinio
 ├── .gitignore                   # Exclusiones de control de versiones
+├── build-seo.js                 # Generador estático de metadatos SEO, JSON-LD y sitemap.xml
 ├── config.js                    # Configuración centralizada de enlaces y monetización
 ├── index.html                   # Interfaz principal de la aplicación
 ├── valoraciones.html            # Página dedicada a valoraciones y experiencias
@@ -82,17 +83,39 @@ FastNeat/
 ├── README.en.md                 # Documentación en inglés
 ├── README.md                    # Documentación principal en español
 ├── robots.txt                   # Directivas de indexación para buscadores
-├── sitemap.xml                  # Mapa del sitio para SEO
+├── sitemap.xml                  # Mapa del sitio para SEO (12 URLs)
 └── sw.js                        # Service Worker para soporte y caché offline
-Estado de desarrollo
-Fase 1 (Completada): Arquitectura base, 21 archivos de datos JSON en data/, identidad visual en assets/logo/, íconos PWA, manifest.json, Service Worker offline (sw.js), plantillas de Issues y notificaciones de commits hacia FN Community en Discord.
+```
 
-Fase 2 (En curso): Interfaz web minimalista (index.html, css/styles.css), selector de perfil de equipo con autodetección opcional, motor de filtrado y generador de scripts reversibles (.ps1, .bat, .reg, .sh), buscador global y módulos de diagnóstico e información.
+---
 
-Apoyo y comunidad
-Comunidad y soporte: Uníte al servidor oficial FN Community en Discord o abrí un issue usando las plantillas del repositorio.
+## Mantenimiento y SEO
 
-Apoyo voluntario: Si el proyecto te resulta útil, podés invitar un café en Buy Me a Coffee.
+El proyecto es 100% estático y no requiere compilación para ejecutarse en el navegador. Sin embargo, cada vez que se agreguen o modifiquen fichas o entradas en `data/`, ejecutá el generador SEO con Node.js antes de hacer push:
 
-Licencia
-Distribuido bajo la Licencia MIT. Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
+```bash
+node build-seo.js
+```
+
+Esto actualiza automáticamente los bloques de metadatos Open Graph, los datos estructurados JSON-LD, las vistas `<noscript>` en `index.html` y `valoraciones.html`, y regenera `sitemap.xml` y `robots.txt`.
+
+---
+
+## Estado de desarrollo
+
+* **Fase 1 (Completada):** Arquitectura base, 21 archivos de datos JSON en `data/`, identidad visual en `assets/logo/`, íconos PWA, `manifest.json`, Service Worker offline (`sw.js`), plantillas de Issues y notificaciones de commits hacia FN Community en Discord.
+* **Fase 2 (Completada):** Interfaz web minimalista (`index.html`, `css/styles.css`), selector de perfil de equipo con autodetección opcional, motor de filtrado y generador de scripts reversibles (`.ps1`, `.bat`, `.reg`, `.sh`), buscador global instantáneo (`js/search.js`), vistas completas de diagnóstico e información (`js/render-info.js`), bloque de apoyo (`js/support.js`) y página de valoraciones (`valoraciones.html`).
+* **Fase 3 (En curso):** Optimización SEO estática automatizada (`build-seo.js`), indexación en buscadores e integración opcional de backend ligero en Cloudflare Workers para chat y valoraciones en vivo.
+
+---
+
+## Apoyo y comunidad
+
+* **Comunidad y soporte:** Uníte al servidor oficial [FN Community en Discord](https://discord.gg/9Vyuh9DbAf) o abrí un issue usando las plantillas del repositorio.
+* **Apoyo voluntario:** Si el proyecto te resulta útil, podés invitar un café en [Buy Me a Coffee](https://buymeacoffee.com/robaina).
+
+---
+
+## Licencia
+
+Distribuido bajo la **Licencia MIT**. Podés usar, estudiar, modificar y compartir libremente el código y la estructura del proyecto manteniendo el aviso de autoría original.
