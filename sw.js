@@ -1,15 +1,6 @@
 /* FastNeat — sw.js
-   Service Worker: la web completa funciona sin conexión.
-   - Precachea la app, los scripts, los logos y TODOS los JSON de data/.
-     La lista de JSON se lee de config.js (dataFiles): si agregas uno allí, se cachea solo.
-   - Código y datos (.html .js .css .json): "red primero" con 4 s de espera; si la red
-     tarda o falla, sirve la copia guardada. Así los cambios nuevos llegan en cuanto hay conexión.
-   - Imágenes y demás: "caché primero".
-   Al publicar cambios, sube el número de CACHE_NAME para que todos descarguen la versión nueva. */
+   Service Worker: la web completa funciona sin conexión y actualiza limpio en GitHub Pages. */
 'use strict';
-
-const CACHE_NAME = 'fastneat-v3';
-const NETWORK_TIMEOUT_MS = 4000;
 
 let CFG = {};
 try {
@@ -18,6 +9,9 @@ try {
 } catch (e) {
   CFG = {};
 }
+
+const CACHE_NAME = 'fastneat-v4-' + (CFG.version || '0.1.0');
+const NETWORK_TIMEOUT_MS = 2500;
 
 const DATA_PATH = CFG.dataPath || 'data/';
 const DATA_FILES = (CFG.dataFiles && CFG.dataFiles.length) ? CFG.dataFiles : [
@@ -44,10 +38,7 @@ const PRECACHE_ASSETS = [
   './js/search.js',
   './js/render-info.js',
   './js/support.js',
-  './assets/logo/fastneat-inverse-2048.png',
-  './assets/logo/fastneat-color-2048.png',
-  './assets/logo/fastneat-icon-color-2048.png',
-  './assets/logo/fastneat-mono-2048.png',
+  './assets/logo/fastneat-inverse-64.png',
   './assets/logo/favicon.ico',
   './assets/logo/apple-touch-icon.png',
   './assets/logo/icon-192.png',
@@ -58,7 +49,11 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => Promise.all(
-        PRECACHE_ASSETS.map((url) => cache.add(url).catch(() => null))
+        PRECACHE_ASSETS.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((res) => (res && res.ok && !res.redirected ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
       ))
       .then(() => self.skipWaiting())
   );
@@ -74,14 +69,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function cachedOrIndex(request) {
-  return caches.match(request, { ignoreSearch: true }).then((cached) => {
+function cacheKeyFor(request, url) {
+  if (request.mode === 'navigate') return url.origin + url.pathname;
+  return request;
+}
+
+function cachedOrIndex(request, cacheKey) {
+  return caches.match(cacheKey, { ignoreSearch: true }).then((cached) => {
     if (cached) return cached;
-    return request.mode === 'navigate' ? caches.match('./index.html') : undefined;
+    if (request.mode !== 'navigate') return undefined;
+    return caches.match('./index.html').then((idx) => idx || caches.match('./'));
   });
 }
 
-function networkFirst(request) {
+function networkFirst(event, request, url) {
+  const cacheKey = cacheKeyFor(request, url);
+  const netReq = request.mode === 'navigate'
+    ? request
+    : new Request(request, { cache: 'no-cache' });
+
   return new Promise((resolve) => {
     let settled = false;
     const finish = (response) => {
@@ -91,35 +97,47 @@ function networkFirst(request) {
     };
 
     const timer = setTimeout(() => {
-      cachedOrIndex(request).then((cached) => { if (cached) finish(cached); });
+      cachedOrIndex(request, cacheKey).then((cached) => {
+        if (cached) finish(cached);
+      });
     }, NETWORK_TIMEOUT_MS);
 
-    fetch(request)
+    fetch(netReq)
       .then((response) => {
         clearTimeout(timer);
-        if (response.ok) {
+        if (response && response.ok && !response.redirected) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          const putP = caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+          if (event.waitUntil) event.waitUntil(putP);
+          finish(response);
+          return;
+        }
+        if (response && response.status >= 500) {
+          cachedOrIndex(request, cacheKey).then((cached) => finish(cached || response));
+          return;
         }
         finish(response);
       })
       .catch(() => {
         clearTimeout(timer);
-        cachedOrIndex(request).then(finish);
+        cachedOrIndex(request, cacheKey).then(finish);
       });
   });
 }
 
-function cacheFirst(request) {
+function cacheFirst(event, request) {
   return caches.match(request).then((cached) => {
     if (cached) return cached;
-    return fetch(request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-      }
-      return response;
-    });
+    return fetch(request)
+      .then((response) => {
+        if (response && response.ok && !response.redirected) {
+          const copy = response.clone();
+          const putP = caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (event.waitUntil) event.waitUntil(putP);
+        }
+        return response;
+      })
+      .catch(() => Response.error());
   });
 }
 
@@ -131,8 +149,12 @@ self.addEventListener('fetch', (event) => {
 
   const isCodeOrData =
     event.request.mode === 'navigate' ||
-    /\.(json|html|js|css)$/.test(url.pathname) ||
+    /\.(json|html|js|css)$/i.test(url.pathname) ||
     url.pathname.endsWith('/');
 
-  event.respondWith(isCodeOrData ? networkFirst(event.request) : cacheFirst(event.request));
+  event.respondWith(
+    isCodeOrData
+      ? networkFirst(event, event.request, url)
+      : cacheFirst(event, event.request)
+  );
 });

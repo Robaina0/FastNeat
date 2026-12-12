@@ -2,7 +2,7 @@
    Etapa C · Tanda 1. Dibuja las secciones de solo lectura a partir de los JSON:
      #mount-hardware   ← hardware.json        (calculadora de cuello de botella, objetivos, compra segura, desgaste, batería)
      #mount-rescue     ← rescue.json          (inspección, utilidades portables, botiquín)
-     #mount-software   ← software.json        (tabla filtrable + consejos de navegador)
+     #mount-software   ← software.json        (tabla filtrable por SO/categoría + consejos de navegador)
      #mount-laptops    ← laptop-brands.json   (software de fábrica por marca)
      #mount-drivers    ← drivers.json
      #mount-checklist  ← checklist post-formateo (se guarda solo en el navegador)
@@ -64,11 +64,18 @@
       'ri.rescue.after': 'Después de instalar paquetes',
       'ri.tool.site': 'Sitio oficial',
       'ri.sw.all': 'Todas',
+      'soft.os.label': 'Filtrar por sistema operativo',
+      'soft.os.all': 'Todos',
+      'soft.os.short.windows': 'Win',
+      'soft.os.short.linux': 'Linux',
+      'soft.os.short.macos': 'macOS',
+      'soft.link.guide': 'Guía oficial',
+      'ri.sw.ublock.link': 'Repositorio oficial de uBlock Origin',
       'ri.sw.col.name': 'Nombre', 'ri.sw.col.cat': 'Categoría', 'ri.sw.col.lic': 'Licencia',
       'ri.sw.col.compat': 'En tu sistema', 'ri.sw.col.links': 'Enlaces',
       'ri.sw.lic.open': 'Código abierto', 'ri.sw.lic.freeware-closed': 'Gratis, código cerrado',
       'ri.sw.site': 'Sitio', 'ri.sw.repo': 'Código', 'ri.sw.linux': 'Alternativas en Linux:',
-      'ri.sw.empty': 'No hay software en esta categoría.',
+      'ri.sw.empty': 'No hay software para esta combinación de sistema y categoría.',
       'ri.laptop.pick': 'Elige tu marca',
       'ri.laptop.hint': 'Selecciona la marca de tu laptop para ver qué software de fábrica sobra y con qué reemplazarlo.',
       'ri.laptop.factory': 'Software de fábrica', 'ri.laptop.replace': 'Reemplazos ligeros',
@@ -80,7 +87,7 @@
       'ri.drv.nvidia': 'NVIDIA propietario por distribución', 'ri.drv.revert': 'Volver atrás',
       'ri.drv.macos': 'En macOS los drivers gráficos vienen con el sistema y se actualizan con macOS: no hay nada que instalar aparte.',
       'ri.chk.hint': 'Tus marcas se guardan solo en este navegador.', 'ri.chk.go': 'Ir',
-      'ri.bios.what': 'Qué hace', 'ri.bios.how': 'Cómo', 'ri.bios.warn': 'Ojo',
+      'ri.bios.what': 'Qué hace', 'ri.bios.how': 'Cómo', 'ri.bios.warn': 'Precaución',
       'ri.smoke.count': '{n} trucos',
       'ri.smoke.report': 'Reportar un truco para analizar',
       'ri.bench.glossary': 'Glosario', 'ri.bench.protocol': 'Protocolo', 'ri.bench.tools': 'Herramientas',
@@ -127,11 +134,18 @@
       'ri.rescue.after': 'After installing packages',
       'ri.tool.site': 'Official site',
       'ri.sw.all': 'All',
+      'soft.os.label': 'Filter by operating system',
+      'soft.os.all': 'All',
+      'soft.os.short.windows': 'Win',
+      'soft.os.short.linux': 'Linux',
+      'soft.os.short.macos': 'macOS',
+      'soft.link.guide': 'Official guide',
+      'ri.sw.ublock.link': 'Official uBlock Origin repository',
       'ri.sw.col.name': 'Name', 'ri.sw.col.cat': 'Category', 'ri.sw.col.lic': 'License',
       'ri.sw.col.compat': 'On your system', 'ri.sw.col.links': 'Links',
       'ri.sw.lic.open': 'Open source', 'ri.sw.lic.freeware-closed': 'Free, closed source',
       'ri.sw.site': 'Site', 'ri.sw.repo': 'Source', 'ri.sw.linux': 'Linux alternatives:',
-      'ri.sw.empty': 'There is no software in this category.',
+      'ri.sw.empty': 'There is no software for this OS and category combination.',
       'ri.laptop.pick': 'Choose your brand',
       'ri.laptop.hint': 'Pick your laptop brand to see which factory software is dead weight and what replaces it.',
       'ri.laptop.factory': 'Factory software', 'ri.laptop.replace': 'Lightweight replacements',
@@ -143,7 +157,7 @@
       'ri.drv.nvidia': 'Proprietary NVIDIA per distribution', 'ri.drv.revert': 'Going back',
       'ri.drv.macos': 'On macOS graphics drivers ship with the system and update with macOS: there is nothing to install separately.',
       'ri.chk.hint': 'Your ticks are saved only in this browser.', 'ri.chk.go': 'Go',
-      'ri.bios.what': 'What it does', 'ri.bios.how': 'How', 'ri.bios.warn': 'Careful',
+      'ri.bios.what': 'What it does', 'ri.bios.how': 'How', 'ri.bios.warn': 'Caution',
       'ri.smoke.count': '{n} tricks',
       'ri.smoke.report': 'Report a trick to analyze',
       'ri.bench.glossary': 'Glossary', 'ri.bench.protocol': 'Protocol', 'ri.bench.tools': 'Tools',
@@ -180,6 +194,20 @@
     return v === 'ri.os.' + k ? k : v;
   }
 
+  function osIcon(os) {
+    return (typeof FN.osIcon === 'function' && os) ? FN.osIcon(os) : null;
+  }
+
+  function osBadge(os, label) {
+    var ico = osIcon(os);
+    return U.el('span', { class: 'badge' }, ico, ico ? ' ' : null, label);
+  }
+
+  function osHeading(os, label) {
+    var ico = osIcon(os);
+    return U.el('h4', { class: 'os-heading' }, ico, ico ? ' ' : null, label);
+  }
+
   function famOrder() {
     var cur = osFam();
     return [cur].concat(['windows', 'linux', 'macos'].filter(function (f) { return f !== cur; }));
@@ -204,14 +232,21 @@
     return U.el('div', { class: 'section-block' }, U.el('h3', { text: title }), kids);
   }
 
-  function tabBar(items, current, onPick) {
-    return U.el('div', { class: 'tabs', role: 'group' }, items.map(function (it) {
-      var on = it.id === current;
-      return U.el('button', {
-        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
-        text: it.label, onclick: function () { onPick(it.id); }
-      });
-    }));
+  function syncTabs(wrap, currentId, attrName) {
+    Array.prototype.forEach.call(wrap.children, function (btn) {
+      var on = btn.getAttribute(attrName) === currentId;
+      btn.className = 'pill' + (on ? ' is-active' : '');
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function keepAnchor(el, fn) {
+    var top = el && el.getBoundingClientRect ? el.getBoundingClientRect().top : null;
+    fn();
+    if (top !== null && el && el.parentNode) {
+      var diff = el.getBoundingClientRect().top - top;
+      if (Math.abs(diff) > 1) window.scrollBy(0, diff);
+    }
   }
 
   function code(cmd, shell) {
@@ -248,7 +283,7 @@
 
   function toolList(arr) {
     return U.el('div', { class: 'grid cols-2' }, (arr || []).map(function (x) {
-      var title = x.url
+      var title = x.url && U.safeUrl(x.url)
         ? U.el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', text: x.name })
         : U.el('span', { text: x.name });
       return U.el('div', { class: 'card' },
@@ -286,10 +321,11 @@
       var target = null;
       U.$$('[data-info-id]').forEach(function (n) { if (!target && n.getAttribute('data-info-id') === key) target = n; });
       if (!target) return;
-      if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (target.scrollIntoView) target.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' });
       target.classList.add('is-selected');
       setTimeout(function () { target.classList.remove('is-selected'); }, 2600);
-    }, 220);
+    }, 60);
   }
 
   /* ====================================================================
@@ -312,7 +348,7 @@
     var gb = ramToGb(s.ramCapacity);
     var map = { cpu: s.cpuClass, ram: gb ? String(gb) : '', channel: s.ramChannel, storage: s.storage };
     Object.keys(map).forEach(function (k) {
-      if (!calcTouched[k] && map[k]) calc[k] = String(map[k]);
+      if (!calcTouched[k]) calc[k] = map[k] ? String(map[k]) : '';
     });
   }
 
@@ -509,18 +545,22 @@
       })),
       elCalcOut));
 
-    /* --- Objetivos --- */
+    /* --- Objetivos (sin reconstruir #mount-hardware ni saltar el scroll) --- */
     elGoalBody = U.el('div', { class: 'stack' });
-    m.appendChild(section(t('hw.goal.title'),
-      U.el('div', { class: 'pills' }, (hw.goals || []).map(function (g) {
-        var on = g.id === goalId;
-        return U.el('button', {
-          type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on), text: L(g.label),
-          dataset: { infoId: 'hardware:' + g.id },
-          onclick: function () { goalId = g.id; renderHardware(); }
-        });
-      })),
-      U.el('div', { class: 'card stack' }, elGoalBody)));
+    var goalPills = U.el('div', { class: 'pills', role: 'group', 'aria-label': t('hw.goal.title') }, (hw.goals || []).map(function (g) {
+      var on = g.id === goalId;
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on), text: L(g.label),
+        dataset: { infoId: 'hardware:' + g.id },
+        onclick: function () {
+          if (goalId === g.id) return;
+          goalId = g.id;
+          syncTabs(goalPills, 'hardware:' + goalId, 'data-info-id');
+          keepAnchor(goalPills, renderGoalBody);
+        }
+      });
+    }));
+    m.appendChild(section(t('hw.goal.title'), goalPills, U.el('div', { class: 'card stack' }, elGoalBody)));
 
     /* --- Checklist de compra segura --- */
     if ((hw.safe_purchase_checklist || []).length) {
@@ -545,7 +585,7 @@
         if (uv.warning) uvKids.push(U.el('div', { class: 'notice danger' }, U.el('p', { text: L(uv.warning) })));
         Object.keys(uv).forEach(function (k) {
           if (k === 'warning' || !Array.isArray(uv[k])) return;
-          uvKids.push(U.el('h4', { text: osLabel(k) }));
+          uvKids.push(osHeading(k, osLabel(k)));
           uvKids.push(toolList(uv[k]));
         });
         m.appendChild(section(t('hw.undervolt.title'), uvKids));
@@ -561,7 +601,7 @@
       m.appendChild(section(t('hw.battery.title'),
         cmds.map(function (c) {
           return U.el('div', { class: 'entry' },
-            U.el('div', { class: 'badges' }, U.el('span', { class: 'badge', text: osLabel(c.os) })),
+            U.el('div', { class: 'badges' }, osBadge(c.os, osLabel(c.os))),
             c.desc ? U.el('p', { text: L(c.desc) }) : null,
             code(c.cmd, c.shell));
         }),
@@ -586,65 +626,102 @@
     if (!r) { m.appendChild(noData('rescue.json')); return; }
     if (!rescueTab) rescueTab = osFam();
 
-    m.appendChild(tabBar(famTabs(), rescueTab, function (id) { rescueTab = id; renderRescue(); }));
+    var body = U.el('div', { class: 'stack' });
+    var osTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('nav.inspection') }, famTabs().map(function (it) {
+      var on = it.id === rescueTab;
+      var ico = osIcon(it.id);
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+        dataset: { tab: it.id },
+        onclick: function () {
+          if (rescueTab === it.id) return;
+          rescueTab = it.id;
+          syncTabs(osTabs, rescueTab, 'data-tab');
+          keepAnchor(osTabs, fillBody);
+        }
+      }, ico, ico ? ' ' : null, it.label);
+    }));
 
-    /* Inspección nativa */
-    var ins = (r.inspection || {})[rescueTab] || {};
-    var native = [];
-    if (rescueTab === 'windows') {
-      if ((ins.gui || []).length) {
-        native.push(U.el('h4', { text: t('ri.rescue.gui') }));
-        native.push(U.el('div', { class: 'card' }, textList(ins.gui)));
+    function fillBody() {
+      U.clear(body);
+      var ins = (r.inspection || {})[rescueTab] || {};
+      var native = [];
+      if (rescueTab === 'windows') {
+        if ((ins.gui || []).length) {
+          native.push(U.el('h4', { text: t('ri.rescue.gui') }));
+          native.push(U.el('div', { class: 'card' }, textList(ins.gui)));
+        }
+        native.push(U.el('h4', { text: t('ri.rescue.cmds') }));
+        native.push(cmdList(ins.commands));
+      } else if (rescueTab === 'linux') {
+        native.push(U.el('h4', { text: t('ri.rescue.universal') }));
+        native.push(cmdList(ins.universal));
+        var bases = Object.keys(ins.by_base || {});
+        if (bases.length) {
+          var cur = (rescueBase && bases.indexOf(rescueBase) >= 0) ? rescueBase
+            : (bases.indexOf(FN.state.linuxBase) >= 0 ? FN.state.linuxBase : bases[0]);
+          rescueBase = cur;
+          var baseCmds = U.el('div', { class: 'stack' }, cmdList(ins.by_base[cur]));
+          var baseTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('ri.rescue.base') }, bases.map(function (x) {
+            var on = x === cur;
+            return U.el('button', {
+              type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+              dataset: { base: x }, text: x,
+              onclick: function () {
+                if (rescueBase === x) return;
+                rescueBase = x;
+                syncTabs(baseTabs, x, 'data-base');
+                keepAnchor(baseTabs, function () {
+                  U.clear(baseCmds);
+                  baseCmds.appendChild(cmdList(ins.by_base[x]));
+                });
+              }
+            });
+          }));
+          native.push(U.el('h4', { text: t('ri.rescue.base') }), baseTabs, baseCmds);
+        }
+        if ((ins.after_install || []).length) {
+          native.push(U.el('h4', { text: t('ri.rescue.after') }));
+          native.push(cmdList(ins.after_install));
+        }
+      } else {
+        native.push(cmdList(ins.commands));
       }
-      native.push(U.el('h4', { text: t('ri.rescue.cmds') }));
-      native.push(cmdList(ins.commands));
-    } else if (rescueTab === 'linux') {
-      native.push(U.el('h4', { text: t('ri.rescue.universal') }));
-      native.push(cmdList(ins.universal));
-      var bases = Object.keys(ins.by_base || {});
-      if (bases.length) {
-        var cur = (rescueBase && bases.indexOf(rescueBase) >= 0) ? rescueBase
-          : (bases.indexOf(FN.state.linuxBase) >= 0 ? FN.state.linuxBase : bases[0]);
-        native.push(U.el('h4', { text: t('ri.rescue.base') }));
-        native.push(tabBar(bases.map(function (x) { return { id: x, label: x }; }), cur, function (id) { rescueBase = id; renderRescue(); }));
-        native.push(cmdList(ins.by_base[cur]));
-      }
-      if ((ins.after_install || []).length) {
-        native.push(U.el('h4', { text: t('ri.rescue.after') }));
-        native.push(cmdList(ins.after_install));
-      }
-    } else {
-      native.push(cmdList(ins.commands));
-    }
-    m.appendChild(section(t('insp.native'), native));
+      body.appendChild(section(t('insp.native'), native));
 
-    /* Utilidades portables */
-    var pu = r.portable_utilities || {};
-    if ((pu[rescueTab] || []).length) {
-      m.appendChild(section(t('insp.portable'),
-        toolList(pu[rescueTab]),
-        pu[rescueTab + '_note'] ? U.el('p', { class: 'muted', text: L(pu[rescueTab + '_note']) }) : null));
+      var pu = r.portable_utilities || {};
+      if ((pu[rescueTab] || []).length) {
+        body.appendChild(section(t('insp.portable'),
+          toolList(pu[rescueTab]),
+          pu[rescueTab + '_note'] ? U.el('p', { class: 'muted', text: L(pu[rescueTab + '_note']) }) : null));
+      }
+
+      var fa = (r.first_aid || {})[rescueTab] || [];
+      if (fa.length) {
+        body.appendChild(section(t('insp.firstaid'), fa.map(function (x) {
+          return U.el('div', { class: 'card stack' },
+            U.el('h4', { text: L(x.title) }), richText(x.steps), cmdList(x.commands));
+        })));
+      }
     }
 
-    /* Botiquín */
-    var fa = (r.first_aid || {})[rescueTab] || [];
-    if (fa.length) {
-      m.appendChild(section(t('insp.firstaid'), fa.map(function (x) {
-        return U.el('div', { class: 'card stack' },
-          U.el('h4', { text: L(x.title) }),
-          richText(x.steps),
-          cmdList(x.commands));
-      })));
-    }
+    m.appendChild(osTabs);
+    m.appendChild(body);
+    fillBody();
   }
 
   /* ====================================================================
      SOFTWARE
      ==================================================================== */
+  var swOs = 'all';
   var swCat = 'all';
   var swFocus = null;
+  var OS_SHORT = { windows: 'soft.os.short.windows', linux: 'soft.os.short.linux', macos: 'soft.os.short.macos' };
 
   function compatKey() {
+    if (swOs !== 'all' && swOs !== osFam()) {
+      return swOs === 'windows' ? 'windows-11' : swOs;
+    }
     var o = FN.state.os || '';
     if (o === 'windows-10-ltsc') return 'windows-10';
     if (o === 'windows-8') return 'windows-8-1';
@@ -663,32 +740,93 @@
 
     if (d.disclaimer) m.appendChild(U.el('div', { class: 'notice' }, U.el('p', { text: L(d.disclaimer) })));
 
+    var osList = [{ id: 'all', label: t('soft.os.all') }].concat(famTabs());
     var pills = [{ id: 'all', label: t('ri.sw.all') }].concat(cats.map(function (c) { return { id: c.id, label: L(c.label) }; }));
-    m.appendChild(section(t('soft.table'),
-      tabBar(pills, swCat, function (id) { swCat = id; swFocus = null; renderSoftware(); }),
-      buildSoftwareTable(d, legend, cats)));
+    var tableWrap = U.el('div', { class: 'stack' }, buildSoftwareTable(d, legend, cats));
+
+    var osTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('soft.os.label') }, osList.map(function (it) {
+      var on = it.id === swOs;
+      var ico = it.id !== 'all' ? osIcon(it.id) : null;
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+        dataset: { os: it.id },
+        onclick: function () {
+          if (swOs === it.id && !swFocus) return;
+          swOs = it.id;
+          swFocus = null;
+          syncTabs(osTabs, swOs, 'data-os');
+          keepAnchor(osTabs, function () {
+            U.clear(tableWrap);
+            tableWrap.appendChild(buildSoftwareTable(d, legend, cats));
+          });
+        }
+      }, ico, ico ? ' ' : null, it.label);
+    }));
+
+    var catTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('soft.table') }, pills.map(function (it) {
+      var on = it.id === swCat;
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+        dataset: { cat: it.id }, text: it.label,
+        onclick: function () {
+          if (swCat === it.id && !swFocus) return;
+          swCat = it.id;
+          swFocus = null;
+          syncTabs(catTabs, swCat, 'data-cat');
+          keepAnchor(catTabs, function () {
+            U.clear(tableWrap);
+            tableWrap.appendChild(buildSoftwareTable(d, legend, cats));
+          });
+        }
+      });
+    }));
+
+    m.appendChild(section(t('soft.table'), osTabs, catTabs, tableWrap));
 
     /* Consejos de navegador */
     var bt = d.browser_tips;
     if (bt) {
       var tips = (bt.memory || []).map(function (x) {
-        return U.el('div', { class: 'card' }, U.el('h4', { text: x.browser }), U.el('p', { text: L(x.tip) }));
+        return U.el('div', { class: 'card' }, U.el('h4', { text: L(x.browser) }), U.el('p', { text: L(x.tip) }));
       });
       var ub = bt.ublock ? U.el('div', { class: 'card' },
         U.el('p', { text: L(bt.ublock) }),
-        bt.ublock_url ? U.el('p', null, U.el('a', { href: bt.ublock_url, target: '_blank', rel: 'noopener noreferrer', text: bt.ublock_url })) : null) : null;
+        bt.ublock_url && U.safeUrl(bt.ublock_url) ? U.el('p', null, U.el('a', { href: bt.ublock_url, target: '_blank', rel: 'noopener noreferrer', text: t('ri.sw.ublock.link') })) : null) : null;
       m.appendChild(section(t('soft.browser'), U.el('div', { class: 'grid cols-2' }, tips), ub));
     }
   }
 
   function buildSoftwareTable(d, legend, cats) {
     var key = compatKey();
-    var items = (d.items || []).filter(function (x) { return swCat === 'all' || x.category === swCat; });
-    items.sort(function (a, b) {
-      if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
-      return String(a.name).localeCompare(String(b.name));
+    var allItems = d.items || [];
+    var items = allItems.filter(function (x) {
+      var catOk = swCat === 'all' || x.category === swCat;
+      var osOk = swOs === 'all' || !Array.isArray(x.os) || x.os.indexOf(swOs) >= 0;
+      return catOk && osOk;
     });
-    if (!items.length) return U.el('div', { class: 'empty', text: t('ri.sw.empty') });
+    var catOrder = {};
+    cats.forEach(function (c, i) { catOrder[c.id] = i; });
+    var idxOrder = {};
+    allItems.forEach(function (x, i) { idxOrder[x.id] = i; });
+
+    /* Respeta el orden de categorías y el orden del JSON (destacados primero dentro de su categoría) */
+    items.sort(function (a, b) {
+      var ca = catOrder[a.category] !== undefined ? catOrder[a.category] : 999;
+      var cb = catOrder[b.category] !== undefined ? catOrder[b.category] : 999;
+      if (ca !== cb) return ca - cb;
+      if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
+      return (idxOrder[a.id] || 0) - (idxOrder[b.id] || 0);
+    });
+
+    var activeCat = swCat === 'all' ? null : find(cats, swCat);
+    var catNote = activeCat && activeCat.note
+      ? U.el('div', { class: 'notice' }, U.el('p', { text: L(activeCat.note) }))
+      : null;
+
+    if (!items.length) {
+      var empty = U.el('div', { class: 'empty', text: t('ri.sw.empty') });
+      return catNote ? U.el('div', { class: 'stack' }, catNote, empty) : empty;
+    }
 
     var head = U.el('tr', null, ['ri.sw.col.name', 'ri.sw.col.cat', 'ri.sw.col.lic', 'ri.sw.col.compat', 'ri.sw.col.links'].map(function (k) {
       return U.el('th', { scope: 'col', text: t(k) });
@@ -701,25 +839,38 @@
         return k + ': ' + L(legend[x.compat[k]] || x.compat[k]);
       }).join(' · ');
       var alt = (x.linux_alternatives || []).length ? t('ri.sw.linux') + ' ' + x.linux_alternatives.join(', ') : '';
+      var osBadges = (swOs === 'all' && Array.isArray(x.os) && x.os.length)
+        ? U.el('div', { class: 'badges', style: 'margin-top:.35rem' }, x.os.map(function (o) {
+            return osBadge(o, t(OS_SHORT[o] || ('ri.os.' + o)));
+          }))
+        : null;
+      var links = [
+        x.url && U.safeUrl(x.url) ? U.el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', text: t('ri.sw.site') }) : null,
+        x.guideUrl && U.safeUrl(x.guideUrl) ? U.el('a', { href: x.guideUrl, target: '_blank', rel: 'noopener noreferrer', text: t('soft.link.guide') }) : null,
+        x.repo && U.safeUrl(x.repo) ? U.el('a', { href: x.repo, target: '_blank', rel: 'noopener noreferrer', text: t('ri.sw.repo') }) : null
+      ].filter(Boolean);
+
       var tr = U.el('tr', { dataset: { infoId: 'software:' + x.id } },
         U.el('td', null,
           U.el('strong', { text: x.name }),
+          x.featured ? ' ' : null,
           x.featured ? U.el('span', { class: 'badge', text: t('soft.featured') }) : null,
+          x.affiliate ? ' ' : null,
           x.affiliate ? U.el('span', { class: 'badge affiliate', text: (CFG.affiliates || {}).label || '[Afiliado]' }) : null,
           x.note ? U.el('div', { class: 'muted', text: L(x.note) }) : null,
+          osBadges,
           alt ? U.el('div', { class: 'faint', text: alt }) : null),
         U.el('td', { text: cat ? L(cat.label) : x.category }),
         U.el('td', { text: t('ri.sw.lic.' + x.license) === 'ri.sw.lic.' + x.license ? x.license : t('ri.sw.lic.' + x.license) }),
         U.el('td', null, U.el('span', { class: 'badge compat-' + val, title: all, text: L(legend[val] || val) })),
-        U.el('td', null, U.el('div', { class: 'row' },
-          x.url ? U.el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', text: t('ri.sw.site') }) : null,
-          x.repo ? U.el('a', { href: x.repo, target: '_blank', rel: 'noopener noreferrer', text: t('ri.sw.repo') }) : null)));
+        U.el('td', null, links.length ? U.el('div', { class: 'row' }, links) : U.el('span', { class: 'muted', text: '—' })));
       if (swFocus === x.id) tr.classList.add('is-selected');
       return tr;
     });
 
-    return U.el('div', { class: 'table-wrap' },
+    var tableBox = U.el('div', { class: 'table-wrap' },
       U.el('table', null, U.el('thead', null, head), U.el('tbody', null, rows)));
+    return catNote ? U.el('div', { class: 'stack' }, catNote, tableBox) : tableBox;
   }
 
   /* ====================================================================
@@ -735,40 +886,54 @@
     if (!d) { m.appendChild(noData('laptop-brands.json')); return; }
     var brands = d.brands || [];
     var cur = find(brands, lapBrand) || find(brands, FN.state.brand);
+    var detailWrap = U.el('div', { class: 'stack' });
+
+    function drawBrand(b) {
+      U.clear(detailWrap);
+      if (!b) {
+        detailWrap.appendChild(U.el('p', { class: 'muted', text: t('ri.laptop.hint') }));
+        return;
+      }
+      var card = [U.el('h4', { text: b.label })];
+      if ((b.factory_software || []).length) {
+        card.push(U.el('p', { class: 'muted', text: t('ri.laptop.factory') }));
+        card.push(U.el('div', { class: 'badges' }, b.factory_software.map(function (s) { return U.el('span', { class: 'badge', text: s }); })));
+      }
+      if ((b.replacements || []).length) {
+        card.push(U.el('h4', { text: t('ri.laptop.replace') }));
+        card.push(toolList(b.replacements.map(function (x) { return { name: x.name, url: x.url, use: x.desc }; })));
+      }
+      if ((b.linux_alternatives || []).length) {
+        card.push(U.el('h4', { text: t('ri.laptop.linux') }));
+        card.push(toolList(b.linux_alternatives.map(function (x) { return { name: x.name, url: x.url, use: x.desc }; })));
+      }
+      if (b.note) card.push(U.el('div', { class: 'notice' }, U.el('p', { text: L(b.note) })));
+      if (b.uninstall_hint) {
+        card.push(U.el('p', { class: 'muted', text: t('ri.laptop.uninstall') }));
+        card.push(code(b.uninstall_hint, 'cmd'));
+      }
+      detailWrap.appendChild(U.el('div', { class: 'card stack' }, card));
+    }
+
+    var brandPills = U.el('div', { class: 'pills', role: 'group', 'aria-label': t('ri.laptop.pick') }, brands.map(function (b) {
+      var on = cur && cur.id === b.id;
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(!!on),
+        dataset: { brand: b.id }, text: b.label,
+        onclick: function () {
+          if (cur && cur.id === b.id && lapBrand === b.id) return;
+          lapBrand = b.id;
+          cur = b;
+          syncTabs(brandPills, b.id, 'data-brand');
+          keepAnchor(brandPills, function () { drawBrand(b); });
+        }
+      });
+    }));
 
     var kids = [];
     if (d.intro) kids.push(U.el('p', { text: L(d.intro) }));
-    kids.push(U.el('div', { class: 'pills' }, brands.map(function (b) {
-      var on = cur && cur.id === b.id;
-      return U.el('button', {
-        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(!!on), text: b.label,
-        onclick: function () { lapBrand = b.id; renderLaptops(); }
-      });
-    })));
-
-    if (!cur) {
-      kids.push(U.el('p', { class: 'muted', text: t('ri.laptop.hint') }));
-    } else {
-      var card = [U.el('h4', { text: cur.label })];
-      if ((cur.factory_software || []).length) {
-        card.push(U.el('p', { class: 'muted', text: t('ri.laptop.factory') }));
-        card.push(U.el('div', { class: 'badges' }, cur.factory_software.map(function (s) { return U.el('span', { class: 'badge', text: s }); })));
-      }
-      if ((cur.replacements || []).length) {
-        card.push(U.el('h4', { text: t('ri.laptop.replace') }));
-        card.push(toolList(cur.replacements.map(function (x) { return { name: x.name, url: x.url, use: x.desc }; })));
-      }
-      if ((cur.linux_alternatives || []).length) {
-        card.push(U.el('h4', { text: t('ri.laptop.linux') }));
-        card.push(toolList(cur.linux_alternatives.map(function (x) { return { name: x.name, url: x.url, use: x.desc }; })));
-      }
-      if (cur.note) card.push(U.el('div', { class: 'notice' }, U.el('p', { text: L(cur.note) })));
-      if (cur.uninstall_hint) {
-        card.push(U.el('p', { class: 'muted', text: t('ri.laptop.uninstall') }));
-        card.push(code(cur.uninstall_hint, 'cmd'));
-      }
-      kids.push(U.el('div', { class: 'card stack' }, card));
-    }
+    kids.push(brandPills, detailWrap);
+    drawBrand(cur);
 
     if (d.uninstall_generic) {
       kids.push(U.el('p', { class: 'muted', text: t('ri.laptop.generic') }));
@@ -791,51 +956,88 @@
     if (!d) { m.appendChild(noData('drivers.json')); return; }
     if (!drvTab) drvTab = osFam();
 
-    var kids = [tabBar(famTabs(), drvTab, function (id) { drvTab = id; renderDrivers(); })];
+    var drvBody = U.el('div', { class: 'stack' });
+    var osTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('soft.drivers') }, famTabs().map(function (it) {
+      var on = it.id === drvTab;
+      var ico = osIcon(it.id);
+      return U.el('button', {
+        type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+        dataset: { tab: it.id },
+        onclick: function () {
+          if (drvTab === it.id) return;
+          drvTab = it.id;
+          syncTabs(osTabs, drvTab, 'data-tab');
+          keepAnchor(osTabs, fillDrv);
+        }
+      }, ico, ico ? ' ' : null, it.label);
+    }));
 
-    if (drvTab === 'windows' && d.windows) {
-      var w = d.windows;
-      if (w.ddu) {
-        kids.push(U.el('div', { class: 'card' },
-          U.el('h4', { text: t('ri.drv.ddu') }),
-          U.el('p', null, U.el('a', { href: w.ddu.url, target: '_blank', rel: 'noopener noreferrer', text: w.ddu.name })),
-          w.ddu.note ? U.el('p', { class: 'muted', text: L(w.ddu.note) }) : null));
+    function fillDrv() {
+      U.clear(drvBody);
+      if (drvTab === 'windows' && d.windows) {
+        var w = d.windows;
+        if (w.ddu) {
+          drvBody.appendChild(U.el('div', { class: 'card' },
+            U.el('h4', { text: t('ri.drv.ddu') }),
+            U.el('p', null, U.el('a', { href: w.ddu.url, target: '_blank', rel: 'noopener noreferrer', text: w.ddu.name })),
+            w.ddu.note ? U.el('p', { class: 'muted', text: L(w.ddu.note) }) : null));
+        }
+        if ((w.steps || []).length) {
+          drvBody.appendChild(U.el('h4', { text: t('ri.drv.steps') }));
+          drvBody.appendChild(U.el('ol', { class: 'steps' }, w.steps.map(function (s) { return U.el('li', { text: L(s) }); })));
+        }
+        if ((w.safe_mode || []).length) {
+          drvBody.appendChild(U.el('h4', { text: t('ri.drv.safemode') }));
+          drvBody.appendChild(cmdList(w.safe_mode));
+        }
+        if (w.nvcleanstall) {
+          drvBody.appendChild(U.el('div', { class: 'card' },
+            U.el('h4', { text: t('ri.drv.nv') }),
+            U.el('p', null, U.el('a', { href: w.nvcleanstall.url, target: '_blank', rel: 'noopener noreferrer', text: w.nvcleanstall.name })),
+            w.nvcleanstall.note ? U.el('p', { class: 'muted', text: L(w.nvcleanstall.note) }) : null));
+        }
+        if (w.amd_note) drvBody.appendChild(U.el('div', { class: 'notice' }, U.el('p', { text: L(w.amd_note) })));
+      } else if (drvTab === 'linux' && d.linux) {
+        var lx = d.linux;
+        if (lx.decision) drvBody.appendChild(U.el('div', { class: 'notice' }, U.el('strong', { text: t('ri.drv.decision') }), U.el('p', { text: L(lx.decision) })));
+        if ((lx.check || []).length) {
+          drvBody.appendChild(U.el('h4', { text: t('ri.drv.check') }));
+          drvBody.appendChild(cmdList(lx.check));
+        }
+        var nb = Object.keys(lx.nvidia || {});
+        if (nb.length) {
+          var cur = (drvBase && nb.indexOf(drvBase) >= 0) ? drvBase : (nb.indexOf(FN.state.linuxBase) >= 0 ? FN.state.linuxBase : nb[0]);
+          drvBase = cur;
+          var nvidiaWrap = U.el('div', { class: 'stack' }, cmdList(lx.nvidia[cur]));
+          var baseTabs = U.el('div', { class: 'tabs', role: 'group', 'aria-label': t('ri.drv.nvidia') }, nb.map(function (x) {
+            var on = x === cur;
+            return U.el('button', {
+              type: 'button', class: 'pill' + (on ? ' is-active' : ''), 'aria-pressed': String(on),
+              dataset: { base: x }, text: x,
+              onclick: function () {
+                if (drvBase === x) return;
+                drvBase = x;
+                syncTabs(baseTabs, x, 'data-base');
+                keepAnchor(baseTabs, function () {
+                  U.clear(nvidiaWrap);
+                  nvidiaWrap.appendChild(cmdList(lx.nvidia[x]));
+                });
+              }
+            });
+          }));
+          drvBody.appendChild(U.el('h4', { text: t('ri.drv.nvidia') }));
+          drvBody.appendChild(baseTabs);
+          drvBody.appendChild(nvidiaWrap);
+        }
+        if (lx.secure_boot_note) drvBody.appendChild(U.el('div', { class: 'notice warn' }, U.el('p', { text: L(lx.secure_boot_note) })));
+        if (lx.revert) drvBody.appendChild(U.el('div', { class: 'card' }, U.el('h4', { text: t('ri.drv.revert') }), U.el('p', { text: L(lx.revert) })));
+      } else {
+        drvBody.appendChild(U.el('div', { class: 'notice' }, U.el('p', { text: t('ri.drv.macos') })));
       }
-      if ((w.steps || []).length) {
-        kids.push(U.el('h4', { text: t('ri.drv.steps') }));
-        kids.push(U.el('ol', { class: 'steps' }, w.steps.map(function (s) { return U.el('li', { text: L(s) }); })));
-      }
-      if ((w.safe_mode || []).length) {
-        kids.push(U.el('h4', { text: t('ri.drv.safemode') }));
-        kids.push(cmdList(w.safe_mode));
-      }
-      if (w.nvcleanstall) {
-        kids.push(U.el('div', { class: 'card' },
-          U.el('h4', { text: t('ri.drv.nv') }),
-          U.el('p', null, U.el('a', { href: w.nvcleanstall.url, target: '_blank', rel: 'noopener noreferrer', text: w.nvcleanstall.name })),
-          w.nvcleanstall.note ? U.el('p', { class: 'muted', text: L(w.nvcleanstall.note) }) : null));
-      }
-      if (w.amd_note) kids.push(U.el('div', { class: 'notice' }, U.el('p', { text: L(w.amd_note) })));
-    } else if (drvTab === 'linux' && d.linux) {
-      var lx = d.linux;
-      if (lx.decision) kids.push(U.el('div', { class: 'notice' }, U.el('strong', { text: t('ri.drv.decision') }), U.el('p', { text: L(lx.decision) })));
-      if ((lx.check || []).length) {
-        kids.push(U.el('h4', { text: t('ri.drv.check') }));
-        kids.push(cmdList(lx.check));
-      }
-      var nb = Object.keys(lx.nvidia || {});
-      if (nb.length) {
-        var cur = (drvBase && nb.indexOf(drvBase) >= 0) ? drvBase : (nb.indexOf(FN.state.linuxBase) >= 0 ? FN.state.linuxBase : nb[0]);
-        kids.push(U.el('h4', { text: t('ri.drv.nvidia') }));
-        kids.push(tabBar(nb.map(function (x) { return { id: x, label: x }; }), cur, function (id) { drvBase = id; renderDrivers(); }));
-        kids.push(cmdList(lx.nvidia[cur]));
-      }
-      if (lx.secure_boot_note) kids.push(U.el('div', { class: 'notice warn' }, U.el('p', { text: L(lx.secure_boot_note) })));
-      if (lx.revert) kids.push(U.el('div', { class: 'card' }, U.el('h4', { text: t('ri.drv.revert') }), U.el('p', { text: L(lx.revert) })));
-    } else {
-      kids.push(U.el('div', { class: 'notice' }, U.el('p', { text: t('ri.drv.macos') })));
     }
-    m.appendChild(section(t('soft.drivers'), kids));
+
+    fillDrv();
+    m.appendChild(section(t('soft.drivers'), osTabs, drvBody));
   }
 
   /* ====================================================================
@@ -999,7 +1201,7 @@
     var toolKids = [];
     famOrder().forEach(function (f) {
       if (!(tools[f] || []).length) return;
-      toolKids.push(U.el('h4', { text: osLabel(f) }));
+      toolKids.push(osHeading(f, osLabel(f)));
       toolKids.push(toolList(tools[f].map(function (x) {
         return { name: x.name, url: x.url, how: x.how, winget: x.winget, cmd: x.cmd, log_cmd: x.log_cmd, shell: f === 'windows' ? 'cmd' : 'bash' };
       })));
@@ -1083,7 +1285,7 @@
         safe('smoke', renderSmoke);
         FN.showView('post');
       } else if (type === 'software') {
-        swCat = 'all'; swFocus = id;
+        swOs = 'all'; swCat = 'all'; swFocus = id;
         safe('software', renderSoftware);
         FN.showView('software');
       } else if (type === 'hardware') {

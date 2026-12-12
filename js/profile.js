@@ -76,6 +76,10 @@
     return null;
   }
   function family(osId) { var e = osEntry(osId); return e ? e.family : 'windows'; }
+  function osIcon(osId) {
+    if (typeof FN.osIcon !== 'function' || !osId) return null;
+    return FN.osIcon(osId) || FN.osIcon(family(osId));
+  }
   function findDistro(name) {
     var n = String(name || '').trim().toLowerCase();
     if (!n) return null;
@@ -165,12 +169,11 @@
     controls = {};
     FIELDS.forEach(function (def) {
       var sel = U.el('select', { id: 'pf-' + def.key });
-      var wrap = U.el('div', { class: 'field' }, U.el('label', { for: 'pf-' + def.key, text: t(def.label) }), sel);
+      var wrap = U.el('div', { class: 'field' }, U.el('label', { 'for': 'pf-' + def.key, text: t(def.label) }), sel);
       sel.addEventListener('change', function () { onChange(def.key, sel.value); });
       controls[def.key] = { def: def, wrap: wrap, select: sel };
       fillOptions(controls[def.key]);
       grid.appendChild(wrap);
-      if (def.key === 'macChip') { /* el campo de distro va junto a Linux */ }
     });
 
     distroInput = U.el('input', {
@@ -181,7 +184,7 @@
     (po().distros || []).forEach(function (d) { dl.appendChild(U.el('option', { value: d.name })); });
     distroInput.addEventListener('change', onDistroChange);
     distroWrap = U.el('div', { class: 'field' },
-      U.el('label', { for: 'pf-distro', text: t('form.distro') }), distroInput, dl);
+      U.el('label', { 'for': 'pf-distro', text: t('form.distro') }), distroInput, dl);
     grid.insertBefore(distroWrap, controls.linuxBase.wrap);
     return grid;
   }
@@ -202,7 +205,7 @@
     });
     if (distroWrap) {
       distroWrap.hidden = fam !== 'linux';
-      if (s.distro) distroInput.value = s.distro;
+      if (document.activeElement !== distroInput) distroInput.value = s.distro || '';
     }
     if (machinesBox) machinesBox.hidden = path !== 'b';
   }
@@ -253,9 +256,9 @@
     if (distroInput) distroInput.value = clean.distro || '';
   }
 
-  function summary(m) {
+  function summaryRest(m) {
     var p = po();
-    var bits = [lab(p.os, m.state.os)];
+    var bits = [];
     if (m.state.device) bits.push(lab(p.device_types, m.state.device));
     if (m.state.ramCapacity) bits.push(lab(p.ram_capacity, m.state.ramCapacity));
     if (m.state.distro) bits.push(m.state.distro);
@@ -279,12 +282,18 @@
       listBox.appendChild(U.el('p', { class: 'muted', text: t('profiles.empty') }));
       return;
     }
+    var p = po();
     arr.forEach(function (m) {
       if (!m || !m.state) return;
+      var ico = osIcon(m.state.os);
+      var osName = lab(p.os, m.state.os);
+      var rest = summaryRest(m);
       listBox.appendChild(U.el('div', { class: 'card row' },
         U.el('div', { class: 'spacer' },
           U.el('strong', { text: m.name }),
-          U.el('div', { class: 'muted', text: summary(m) })),
+          U.el('div', { class: 'row', style: 'margin-top:.25rem' },
+            U.el('span', { class: 'badge' }, ico, ico ? ' ' : null, osName),
+            rest ? U.el('span', { class: 'muted', text: rest }) : null)),
         U.el('button', { type: 'button', class: 'btn btn-sm', text: t('profiles.load'), onclick: function () { applyProfile(m.state); } }),
         U.el('button', { type: 'button', class: 'btn btn-sm', text: t('profiles.export'), onclick: function () { exportMachine(m); } }),
         U.el('button', { type: 'button', class: 'btn btn-sm btn-danger', text: t('common.delete'), onclick: function () {
@@ -322,7 +331,7 @@
           id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           name: name, savedAt: new Date().toISOString(), state: state
         });
-        writeList(arr.slice(0, 50));
+        if (!writeList(arr.slice(0, 50))) { U.toast(t('profiles.storage.error')); return; }
         applyProfile(state);
         renderList();
         U.toast(t('profiles.imported'));
@@ -336,13 +345,13 @@
 
   function buildMachines() {
     nameInput = U.el('input', { type: 'text', id: 'pf-name', maxlength: '60', autocomplete: 'off' });
-    var fileInput = U.el('input', { type: 'file', accept: '.json,application/json', hidden: true });
+    var fileInput = U.el('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': t('profiles.import') });
     fileInput.addEventListener('change', function () { importFile(fileInput.files && fileInput.files[0]); fileInput.value = ''; });
     listBox = U.el('div', { class: 'stack' });
     machinesBox = U.el('div', { class: 'section-block' },
       U.el('h3', { text: t('profiles.title') }),
       U.el('div', { class: 'row' },
-        U.el('div', { class: 'field spacer' }, U.el('label', { for: 'pf-name', text: t('profiles.name') }), nameInput),
+        U.el('div', { class: 'field spacer' }, U.el('label', { 'for': 'pf-name', text: t('profiles.name') }), nameInput),
         U.el('button', { type: 'button', class: 'btn btn-primary', text: t('profiles.save'), onclick: saveCurrent }),
         U.el('button', { type: 'button', class: 'btn', text: t('profiles.import'), onclick: function () { fileInput.click(); } }),
         fileInput),
@@ -530,11 +539,20 @@
     U.clear(mount);
     if (!po().os) return;
 
+    var tabBtns = {};
     function tab(id, key) {
-      return U.el('button', {
+      var b = U.el('button', {
         type: 'button', class: 'pill', 'aria-pressed': String(path === id), title: t(key + '.desc'),
-        onclick: function () { path = id; render(); }
+        onclick: function () {
+          if (path === id) return;
+          path = id;
+          tabBtns.a.setAttribute('aria-pressed', String(path === 'a'));
+          tabBtns.b.setAttribute('aria-pressed', String(path === 'b'));
+          sync();
+        }
       }, t(key + '.title'));
+      tabBtns[id] = b;
+      return b;
     }
 
     var detectBtn = U.el('button', { type: 'button', class: 'btn', text: t('autodetect.button'),
@@ -542,7 +560,7 @@
 
     var card = U.el('div', { class: 'card stack' },
       U.el('div', { class: 'row' },
-        U.el('div', { class: 'pills', role: 'group' }, tab('a', 'path.a'), tab('b', 'path.b')),
+        U.el('div', { class: 'pills', role: 'group', 'aria-label': t('nav.builder') }, tab('a', 'path.a'), tab('b', 'path.b')),
         U.el('span', { class: 'spacer' }),
         detectBtn),
       buildDetectPanel(),

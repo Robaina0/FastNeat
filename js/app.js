@@ -1,10 +1,6 @@
 /* FastNeat — js/app.js
    Arranque, utilidades, estado, navegación, hero, pie, estado online/offline y Service Worker.
-   Carga automáticamente los módulos de js/ que existan (los de etapas B y C).
-   Contrato para módulos:  FN.register('nombre', { init: fn, render: fn })
-     init()   se llama una vez, con los datos ya cargados
-     render() se llama tras init y cada vez que cambia el idioma
-   Eventos: FN.on('state:change'|'lang:change'|'view:change'|'ready', cb) / FN.emit(...)  */
+   Carga módulos JS en paralelo y JSONs en dos fases (críticos de vista inicial + resto diferido). */
 (function () {
   'use strict';
   var FN = window.FN = window.FN || {};
@@ -17,6 +13,25 @@
   };
   FN.emit = function (name, detail) {
     document.dispatchEvent(new CustomEvent('fn:' + name, { detail: detail }));
+  };
+
+  /* ---------- Íconos de SO (sprite #ico-windows, #ico-linux, #ico-macos) ---------- */
+  FN.osIcon = function (os) {
+    var s = String(os || '').toLowerCase();
+    var id = s.indexOf('windows') === 0 ? 'ico-windows'
+      : (s.indexOf('linux') === 0 ? 'ico-linux'
+      : (s.indexOf('macos') === 0 ? 'ico-macos' : ''));
+    if (!id || !document.createElementNS) return null;
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'os-ico');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#' + id);
+    svg.appendChild(use);
+    return svg;
   };
 
   /* ---------- Utilidades ---------- */
@@ -129,19 +144,35 @@
     n.textContent = msg;
     n.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { n.hidden = true; }, 2400);
+    toastTimer = setTimeout(function () { n.hidden = true; }, 2600);
   };
 
-  /* ---------- Modal ---------- */
+  /* ---------- Modal con trampa de foco ---------- */
   FN.modal = (function () {
     var overlay = null, lastFocus = null;
+    var BG_SEL = '.site-header, #main, .site-footer';
+
+    function setBgHidden(hide) {
+      U.$$(BG_SEL).forEach(function (el) {
+        if (hide) {
+          el.setAttribute('aria-hidden', 'true');
+          if ('inert' in el) el.inert = true;
+        } else {
+          el.removeAttribute('aria-hidden');
+          if ('inert' in el) el.inert = false;
+        }
+      });
+    }
+
     function close() {
       if (!overlay) return;
       document.body.removeChild(overlay);
       overlay = null;
       document.body.style.overflow = '';
+      setBgHidden(false);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+
     function open(title, body) {
       close();
       lastFocus = document.activeElement;
@@ -154,10 +185,23 @@
       overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) close(); });
       document.body.appendChild(overlay);
       document.body.style.overflow = 'hidden';
+      setBgHidden(true);
       var first = overlay.querySelector('button');
       if (first) first.focus();
     }
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay) close(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!overlay) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') {
+        var focusables = overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
     return { open: open, close: close, isOpen: function () { return !!overlay; } };
   })();
 
@@ -191,11 +235,11 @@
     } catch (e) { /* sin parámetros */ }
   }
 
-  /* ---------- Navegación por secciones (hash #builder, #hardware, ...) ---------- */
+  /* ---------- Navegación por secciones (hash #builder, #hardware, ..., y #ficha-*) ---------- */
   var VIEWS = ['builder', 'hardware', 'inspection', 'software', 'post', 'reviews'];
   var currentView = null;
 
-  function show(view, scrollTop) {
+  function show(view, scrollTop, silent) {
     if (view === currentView) return;
     currentView = view;
     U.$$('.view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== view; });
@@ -204,21 +248,39 @@
       else a.removeAttribute('aria-current');
     });
     if (scrollTop) window.scrollTo(0, 0);
-    FN.emit('view:change', { view: view });
+    if (!silent) FN.emit('view:change', { view: view });
+  }
+
+  function revealHashFicha(h) {
+    if (!/^ficha-/.test(h)) return;
+    var id = h.slice(6);
+    var f = null;
+    FN.data.fichas().some(function (x) { if (x.id === id) { f = x; return true; } return false; });
+    if (!f) return;
+    if (f.os && f.os.length && f.os.indexOf(FN.state.os) < 0) FN.setState({ os: f.os[0] });
+    if (FN.fichasUI && FN.fichasUI.reveal) {
+      if (!FN.fichasUI.reveal(id)) {
+        FN.setState({ mode: 'ambos', kit: null, safeOnly: false });
+        FN.fichasUI.reveal(id);
+      }
+    }
   }
 
   function route(first) {
     var h = (location.hash || '').replace(/^#/, '');
-    if (VIEWS.indexOf(h) >= 0) show(h, !first);
-    else if (!currentView) {
+    if (VIEWS.indexOf(h) >= 0) show(h, !first, false);
+    else if (/^ficha-/.test(h)) {
+      show('builder', false, false);
+      if (!first) revealHashFicha(h);
+    } else if (!currentView) {
       var dv = (document.body && document.body.getAttribute('data-default-view')) || 'builder';
-      show(VIEWS.indexOf(dv) >= 0 ? dv : 'builder', false);
+      show(VIEWS.indexOf(dv) >= 0 ? dv : 'builder', false, false);
     }
   }
 
   FN.showView = function (v) {
     if (VIEWS.indexOf(v) < 0) return;
-    if (location.hash === '#' + v) show(v, true);
+    if (location.hash === '#' + v) show(v, true, false);
     else location.hash = v;
   };
   FN.currentView = function () { return currentView; };
@@ -229,6 +291,19 @@
     if (!box) return;
     var po = FN.data.get('profile-options');
     var modes = (po && po.modes) || [{ id: 'rendimiento' }, { id: 'estetica' }, { id: 'ambos' }];
+    var hasTranslations = t('header.opt.ambos.title') !== 'header.opt.ambos.title';
+
+    if (!hasTranslations && box.children.length === modes.length) {
+      modes.forEach(function (m, i) {
+        var btn = box.children[i];
+        var active = FN.state.mode === m.id;
+        btn.className = 'goal' + (active ? ' is-active' : '');
+        btn.setAttribute('aria-pressed', String(active));
+        btn.onclick = function () { FN.setState({ mode: m.id }); };
+      });
+      return;
+    }
+
     U.clear(box);
     modes.forEach(function (m) {
       var active = FN.state.mode === m.id;
@@ -303,11 +378,12 @@
   }
 
   /* ---------- Módulos ---------- */
-  /* Páginas extra (p. ej. valoraciones.html) declaran <body data-page="reviews"> y cargan solo lo que necesitan. */
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'main';
-  var MODULE_LIST = PAGE === 'reviews'
-    ? ['search', 'support']
-    : ['profile', 'linux-tokens', 'render-fichas', 'search', 'render-info', 'support'];
+  var MODULE_LIST = PAGE === '404'
+    ? []
+    : (PAGE === 'reviews'
+      ? ['search', 'support']
+      : ['profile', 'linux-tokens', 'render-fichas', 'search', 'render-info', 'support']);
   FN.modules = {};
   FN.register = function (name, mod) { FN.modules[name] = mod; };
 
@@ -323,9 +399,10 @@
   }
 
   function loadModules() {
-    return MODULE_LIST.reduce(function (p, name) {
-      return p.then(function () { return loadScript('./js/' + name + '.js'); });
-    }, Promise.resolve());
+    if (!MODULE_LIST.length) return Promise.resolve([]);
+    return Promise.all(MODULE_LIST.map(function (name) {
+      return loadScript('./js/' + name + '.js');
+    }));
   }
 
   function safeCall(name, fn) {
@@ -339,9 +416,35 @@
   /* ---------- Service Worker ---------- */
   function registerSW() {
     if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
-    navigator.serviceWorker.register('./sw.js').catch(function (e) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var notifiedUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || notifiedUpdate) return;
+      notifiedUpdate = true;
+      U.toast(t('sw.updated'));
+    });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      if (reg.waiting && hadController) U.toast(t('sw.ready'));
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            U.toast(t('sw.ready'));
+          }
+        });
+      });
+      if (reg.update) reg.update().catch(function () {});
+    }).catch(function (e) {
       if (window.console) console.warn('[FastNeat] Service Worker no registrado:', e);
     });
+  }
+
+  function fichaFileForOs(os) {
+    if (os === 'linux') return 'fichas.linux.json';
+    if (os && os.indexOf('macos') === 0) return 'fichas.macos.json';
+    if (os && /^windows-(xp|7|8)/.test(os)) return 'fichas.windows-legacy.json';
+    return 'fichas.windows-modern.json';
   }
 
   /* ---------- Arranque ---------- */
@@ -356,36 +459,97 @@
     });
     window.addEventListener('online', updateNet);
     window.addEventListener('offline', updateNet);
-    window.addEventListener('hashchange', function () { route(false); });
-    route(true);
+    if (PAGE === 'main') window.addEventListener('hashchange', function () { route(false); });
+
+    var initHash = (location.hash || '').replace(/^#/, '');
+    if (PAGE === 'main') {
+      if (VIEWS.indexOf(initHash) >= 0) show(initHash, false, true);
+      else {
+        var dv = (document.body && document.body.getAttribute('data-default-view')) || 'builder';
+        show(VIEWS.indexOf(dv) >= 0 ? dv : 'builder', false, true);
+      }
+    }
+
+    var urlP;
+    try { urlP = new URLSearchParams(location.search); } catch (e) { urlP = null; }
+    var up = CFG.urlParams || {};
+    var initOs = (urlP && urlP.get(up.os || 'os')) || FN.state.os;
+    var hasSel = !!(urlP && urlP.get(up.selection || 'sel'));
+    var skipDeferred = PAGE === 'reviews' || PAGE === '404';
+    var needAllNow = PAGE === 'main' &&
+      ((VIEWS.indexOf(initHash) >= 0 && initHash !== 'builder') || /^ficha-/.test(initHash) || hasSel);
+
+    var critical = PAGE === '404'
+      ? ['i18n.json']
+      : (PAGE === 'reviews'
+        ? ['i18n.json', 'reviews.json'].concat(FN.data.FICHA_FILES || [])
+        : (needAllNow ? (CFG.dataFiles || []) : [
+            'i18n.json', 'profile-options.json', 'blocks.json', 'kits.json',
+            'backup.json', 'linux-bases.json', fichaFileForOs(initOs)
+          ]));
+
+    var modsP = loadModules();
+    var critP = FN.data.loadAll(critical);
+    var i18nDone = FN.data.load('i18n.json').then(function (json) {
+      if (json) FN.i18n.setDict(json);
+      FN.i18n.apply();
+      updateNet();
+    });
 
     FN.on('lang:change', function () {
       syncLangButtons();
       updateNet();
       renderHero();
-      Object.keys(FN.modules).forEach(function (n) { safeCall(n, 'render'); });
+      MODULE_LIST.forEach(function (n) { safeCall(n, 'render'); });
     });
 
-    var all = FN.data.loadAll(CFG.dataFiles || []);
-    FN.data.load('i18n.json').then(function (json) {
-      if (json) FN.i18n.setDict(json);
-      FN.i18n.apply();
-      updateNet();
-      renderHero();
-    });
+    var restPromise = null;
+    function loadRest() {
+      if (needAllNow || skipDeferred) return Promise.resolve();
+      if (restPromise) return restPromise;
+      restPromise = FN.data.loadAll(CFG.dataFiles || []).then(function () {
+        reportErrors();
+        FN.data.validate();
+        FN.emit('data:all', {});
+        safeCall('render-info', 'render');
+        safeCall('support', 'render');
+        safeCall('search', 'render');
+      });
+      return restPromise;
+    }
+    FN.ensureAllData = loadRest;
 
-    return all.then(function () {
+    if (PAGE === 'main') {
+      FN.on('view:change', function (d) {
+        if (d && d.view !== 'builder') loadRest();
+      });
+      FN.on('state:change', function (d) {
+        if (d && d.patch && 'os' in d.patch) loadRest();
+      });
+    }
+
+    return Promise.all([critP, i18nDone, modsP]).then(function () {
       reportErrors();
-      applyParams();
-      renderHero();
-      FN.data.validate();
-      return loadModules();
-    }).then(function () {
-      Object.keys(FN.modules).forEach(function (n) { safeCall(n, 'init'); });
-      Object.keys(FN.modules).forEach(function (n) { safeCall(n, 'render'); });
-      route(true);
+      if (PAGE === 'main') {
+        applyParams();
+        renderHero();
+      }
+      if (needAllNow) FN.data.validate();
+
+      MODULE_LIST.forEach(function (n) { safeCall(n, 'init'); });
+      MODULE_LIST.forEach(function (n) {
+        if (PAGE === 'main' && !needAllNow && n === 'render-info') return;
+        safeCall(n, 'render');
+      });
+
+      if (PAGE === 'main' && /^ficha-/.test(initHash)) revealHashFicha(initHash);
       registerSW();
       FN.emit('ready', {});
+
+      if (PAGE === 'main' && !needAllNow) {
+        var sched = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
+        sched(function () { loadRest(); });
+      }
     });
   }
 

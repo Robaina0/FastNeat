@@ -341,13 +341,14 @@
     });
     return sortDisplay(out);
   }
-  function pruneForOs() {
-    var s = FN.state;
-    var keep = getSel().filter(function (id) {
-      var f = fichaById(id);
-      return f && osOk(f, s);
-    });
-    if (keep.length !== getSel().length) setSel(keep);
+  function pruneUnknown() {
+    var known = {};
+    FN.data.fichas().forEach(function (f) { known[f.id] = true; });
+    var keep = getSel().filter(function (id) { return known[id]; });
+    if (keep.length !== getSel().length) {
+      FN.state.selection = keep;
+      saveSel();
+    }
   }
 
   /* ======================================================================
@@ -427,8 +428,9 @@
      Generador .bat
      ====================================================================== */
   function psInvokeLine(id) {
-    return 'powershell -NoProfile -Command "$ErrorActionPreference=\'Stop\'; $t=[IO.File]::ReadAllText(\'%~f0\'); ' +
-      '$m=[regex]::Match($t,\'(?s)#FN-BEGIN:' + id + '\\r?\\n(.*?)\\r?\\n#FN-END:' + id + '\'); ' +
+    return 'powershell -NoProfile -Command "$ErrorActionPreference=\'Stop\'; $t=[IO.File]::ReadAllText($env:FN_SELF); ' +
+      '$m=[regex]::Match($t,\'(?s)#FN-BEGIN:' + id + '\\r?\\n(.*?)\\r?\\n#FN-END:' + id + '\\r?\\n?\'); ' +
+      'if (-not $m.Success) { throw \'Bloque no encontrado\' }; ' +
       'try { Invoke-Expression $m.Groups[1].Value; if ($LASTEXITCODE) { exit 1 } } ' +
       'catch { Write-Host $_.Exception.Message; exit 1 }"';
   }
@@ -442,13 +444,14 @@
     out.push('@echo off', 'setlocal');
     if (modern) out.push('chcp 65001 >nul');
     out.push('title FastNeat - ' + (mode === 'apply' ? 'aplicar' : 'revertir'));
+    out.push('set "FN_SELF=%~f0"');
     headerLines(list, mode).forEach(function (l) { out.push('rem ' + batText(l)); });
     if (needAdmin) {
       out.push('net session >nul 2>&1');
       if (modern) {
         out.push('if errorlevel 1 goto :fn_elevate', 'goto :fn_admin_ok', ':fn_elevate',
           'echo Se necesitan permisos de administrador. Solicitando...',
-          'powershell -NoProfile -Command "Start-Process -FilePath \'%~f0\' -Verb RunAs"',
+          'powershell -NoProfile -Command "Start-Process -FilePath $env:FN_SELF -Verb RunAs"',
           'exit /b 1', ':fn_admin_ok');
       } else {
         out.push('if errorlevel 1 goto :fn_noadmin', 'goto :fn_admin_ok', ':fn_noadmin',
@@ -529,6 +532,11 @@
       out.push(
         '$fnAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)',
         'if (-not $fnAdmin) {',
+        '  if (-not $MyInvocation.MyCommand.Path) {',
+        "    Write-Host 'Guarda este script como archivo .ps1 y ejecutalo como administrador.'",
+        "    Read-Host 'Pulsa Enter para cerrar'",
+        '    exit 1',
+        '  }',
         "  Write-Host 'Se necesitan permisos de administrador. Solicitando...'",
         "  Start-Process powershell -Verb RunAs -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File \"' + $MyInvocation.MyCommand.Path + '\"')",
         '  exit',
@@ -871,7 +879,8 @@
     kd.kits.forEach(function (k) {
       var active = s.kit === k.id;
       grid.appendChild(U.el('button', {
-        type: 'button', class: 'kit' + (active ? ' is-active' : '') + (k.id === 'extreme' ? ' is-extreme' : ''),
+        type: 'button', id: 'kit-' + k.id,
+        class: 'kit' + (active ? ' is-active' : '') + (k.id === 'extreme' ? ' is-extreme' : ''),
         'aria-pressed': String(active),
         onclick: function () { FN.setState({ kit: active ? null : k.id }); }
       },
@@ -888,7 +897,7 @@
       cb.checked = !!s.safeOnly;
       cb.addEventListener('change', function () { FN.setState({ safeOnly: cb.checked }); });
       box.appendChild(U.el('div', { class: 'card' },
-        U.el('label', { class: 'check', for: 'flt-safe' }, cb,
+        U.el('label', { class: 'check', 'for': 'flt-safe' }, cb,
           U.el('span', null, U.el('strong', { text: L(flt.label) }), U.el('br'),
             U.el('span', { class: 'muted', text: L(flt.note) })))));
     });
@@ -977,9 +986,9 @@
     }
     btn.addEventListener('click', function () { setExpanded(!expanded[f.id]); });
 
-    var card = U.el('article', { class: 'ficha' + (sel ? ' is-selected' : ''), id: 'ficha-' + f.id },
+    var card = U.el('article', { class: 'ficha risk-' + f.risk + (sel ? ' is-selected' : ''), id: 'ficha-' + f.id },
       U.el('div', { class: 'ficha-head' },
-        U.el('label', { class: 'check', title: t('rf.select') }, cb),
+        U.el('label', { class: 'check', 'for': 'sel-' + f.id, title: t('rf.select') }, cb),
         U.el('div', { class: 'grow' }, U.el('h3', { text: L(f.title) || f.id }), badges),
         btn),
       body);
@@ -1025,19 +1034,25 @@
       .filter(function (b) { return b.os_family === fam && byBlock[b.id]; })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     var known = {};
+    var frag = document.createDocumentFragment();
     blocks.forEach(function (b) {
       known[b.id] = true;
       var blk = U.el('section', { class: 'block' },
         U.el('div', { class: 'block-head' }, U.el('h3', { text: L(b.title) }), U.el('p', { text: L(b.summary) })));
-      byBlock[b.id].forEach(function (f) { blk.appendChild(buildCard(f)); });
-      sec.appendChild(blk);
+      var bf = document.createDocumentFragment();
+      byBlock[b.id].forEach(function (f) { bf.appendChild(buildCard(f)); });
+      blk.appendChild(bf);
+      frag.appendChild(blk);
     });
     Object.keys(byBlock).forEach(function (id) {
       if (known[id]) return;
       var blk = U.el('section', { class: 'block' }, U.el('div', { class: 'block-head' }, U.el('h3', { text: id })));
-      byBlock[id].forEach(function (f) { blk.appendChild(buildCard(f)); });
-      sec.appendChild(blk);
+      var bf = document.createDocumentFragment();
+      byBlock[id].forEach(function (f) { bf.appendChild(buildCard(f)); });
+      blk.appendChild(bf);
+      frag.appendChild(blk);
     });
+    sec.appendChild(frag);
     m.appendChild(sec);
   }
 
@@ -1103,14 +1118,14 @@
     var ackR = U.el('input', { type: 'checkbox', id: 'sc-ack-r' });
     var notes = U.el('div', { class: 'stack' });
     var howto = U.el('p', { class: 'muted' });
-    var pre = U.el('pre', { style: 'max-height:340px;overflow:auto' });
+    var pre = U.el('pre', { tabindex: '0', style: 'max-height:340px;overflow:auto' });
     var dlBtn = U.el('button', { type: 'button', class: 'btn btn-primary', text: t('rf.m.download') });
     var cpBtn = U.el('button', { type: 'button', class: 'btn', text: t('rf.m.copy') });
     var ackWrap = U.el('div', { class: 'stack' });
     var last = null;
 
-    if (needBackup) ackWrap.appendChild(U.el('label', { class: 'check', for: 'sc-ack-b' }, ackB, U.el('span', { text: t('rf.m.ack.backup') })));
-    if (needRisk) ackWrap.appendChild(U.el('label', { class: 'check', for: 'sc-ack-r' }, ackR, U.el('span', { text: t('rf.m.ack.risk') })));
+    if (needBackup) ackWrap.appendChild(U.el('label', { class: 'check', 'for': 'sc-ack-b' }, ackB, U.el('span', { text: t('rf.m.ack.backup') })));
+    if (needRisk) ackWrap.appendChild(U.el('label', { class: 'check', 'for': 'sc-ack-r' }, ackR, U.el('span', { text: t('rf.m.ack.risk') })));
     if (needBackup || needRisk) ackWrap.appendChild(U.el('p', { class: 'faint', text: t('rf.m.ack.needed') }));
 
     function ids3(arr) { return arr.join(', '); }
@@ -1171,8 +1186,8 @@
     FN.modal.open(t('rf.m.title', { n: list.length }), U.el('div', { class: 'stack' },
       listBox,
       U.el('div', { class: 'form-grid' },
-        U.el('div', { class: 'field' }, U.el('label', { for: 'sc-mode', text: t('rf.m.mode') }), modeSel),
-        U.el('div', { class: 'field' }, U.el('label', { for: 'sc-fmt', text: t('rf.m.format') }), fmtSel)),
+        U.el('div', { class: 'field' }, U.el('label', { 'for': 'sc-mode', text: t('rf.m.mode') }), modeSel),
+        U.el('div', { class: 'field' }, U.el('label', { 'for': 'sc-fmt', text: t('rf.m.format') }), fmtSel)),
       notes,
       ackWrap,
       howto,
@@ -1184,6 +1199,10 @@
   /* ======================================================================
      Orquestación
      ====================================================================== */
+  function allFichasReady() {
+    return FN.data.FICHA_FILES.every(function (f) { return !!FN.data.get(f); });
+  }
+
   function renderAll() {
     renderBackup();
     renderKits();
@@ -1192,33 +1211,52 @@
   }
 
   function init() {
-    var known = {};
-    FN.data.fichas().forEach(function (f) { known[f.id] = true; });
-    var sel = (FN.state.selection || []).filter(function (id) { return known[id]; });
+    var sel = (FN.state.selection || []).slice();
     if (!sel.length) {
       try {
         var raw = localStorage.getItem(LS_SEL);
         var arr = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(arr)) sel = arr.filter(function (id) { return typeof id === 'string' && known[id]; });
+        if (Array.isArray(arr)) sel = arr.filter(function (id) { return typeof id === 'string'; });
       } catch (e) { /* sin selección guardada */ }
     }
     FN.state.selection = sel;
-    var s = FN.state;
-    FN.state.selection = sel.filter(function (id) {
-      var f = fichaById(id);
-      return f && osOk(f, s);
-    });
+    if (allFichasReady()) pruneUnknown();
   }
 
+  FN.on('data:all', function () {
+    pruneUnknown();
+    renderAll();
+  });
+
   FN.on('state:change', function (d) {
-    var keys = Object.keys((d && d.patch) || {});
+    var patch = (d && d.patch) || {};
+    var keys = Object.keys(patch);
     if (keys.length === 1 && keys[0] === 'selection') {
       saveSel();
       updateSelectionUI();
       return;
     }
-    pruneForOs();
-    renderAll();
+
+    var focusEl = document.activeElement;
+    var focusId = focusEl && focusEl.id ? focusEl.id : null;
+    var oldTop = (focusId && (focusId.indexOf('kit-') === 0 || focusId === 'flt-safe')) && focusEl.getBoundingClientRect
+      ? focusEl.getBoundingClientRect().top : null;
+
+    if ('os' in patch) renderBackup();
+    renderKits();
+    renderFichas();
+    renderSelbar();
+
+    if (focusId) {
+      var target = document.getElementById(focusId);
+      if (target && target.focus) {
+        try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+        if (oldTop !== null && target.getBoundingClientRect) {
+          var diff = target.getBoundingClientRect().top - oldTop;
+          if (Math.abs(diff) > 1) window.scrollBy(0, diff);
+        }
+      }
+    }
   });
 
   FN.fichasUI = {

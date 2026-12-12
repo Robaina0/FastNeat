@@ -94,6 +94,15 @@
     return 'windows';
   }
 
+  function osIcon(os) {
+    return (typeof FN.osIcon === 'function' && os) ? FN.osIcon(os) : null;
+  }
+
+  function osBadge(os, label) {
+    var ico = osIcon(os);
+    return U.el('span', { class: 'badge' }, ico, ico ? ' ' : null, label);
+  }
+
   function hasAffiliateLinks() {
     var links = ((CFG.affiliates || {}).links) || {};
     var any = Object.keys(links).some(function (k) { return !!U.safeUrl(links[k]); });
@@ -223,7 +232,7 @@
   var draft = { exp: '', os: '', applied: '', text: '' };
   var draftTouched = false;
   var previewOn = false;
-  var formError = false;
+  var formError = ''; // '' | 'required' | 'short'
 
   function loadDraft() {
     try {
@@ -244,14 +253,23 @@
     return out;
   }
 
+  function effectiveApplied() {
+    if (draftTouched || draft.applied) return draft.applied;
+    if (FN.state && (FN.state.selection || []).length) {
+      return FN.state.selection.slice(0, 5).map(fichaTitle).join(', ');
+    }
+    return '';
+  }
+
   function reviewTitle() { return '[' + t('nav.reviews').split('/')[0].trim() + '] ' + t('reviews.exp.' + draft.exp); }
 
   function reviewMd() {
+    var appText = effectiveApplied().trim();
     var lines = [
       '**' + t('reviews.exp.label') + '** ' + t('reviews.exp.' + draft.exp),
       '**' + t('reviews.os.label') + '** ' + t('reviews.os.' + draft.os)
     ];
-    if (draft.applied.trim()) lines.push('**' + t('reviews.applied.label') + '** ' + draft.applied.trim());
+    if (appText) lines.push('**' + t('reviews.applied.label') + '** ' + appText);
     lines.push('**FastNeat:** v' + (CFG.version || ''), '', '**' + t('reviews.text.label') + '**', draft.text.trim());
     return lines.join('\n');
   }
@@ -306,9 +324,6 @@
     U.clear(m);
 
     if (!draft.os) draft.os = osFam();
-    if (!draftTouched && !draft.applied && FN.state && (FN.state.selection || []).length) {
-      draft.applied = FN.state.selection.slice(0, 5).map(fichaTitle).join(', ');
-    }
 
     var expSel = selectEl('rv-exp',
       [['worked', t('reviews.exp.worked')], ['partial', t('reviews.exp.partial')], ['problem', t('reviews.exp.problem')]],
@@ -317,30 +332,37 @@
       [['windows', t('reviews.os.windows')], ['linux', t('reviews.os.linux')], ['macos', t('reviews.os.macos')]],
       draft.os, function (v) { draft.os = v; saveDraft(); }, false);
     var applied = U.el('input', { type: 'text', id: 'rv-applied', maxlength: '200', placeholder: t('su.rev.applied.ph') });
-    applied.value = draft.applied;
+    applied.value = effectiveApplied();
     applied.addEventListener('input', function () { draft.applied = applied.value; draftTouched = true; saveDraft(); });
     var text = U.el('textarea', { id: 'rv-text', rows: '5', maxlength: '1500', placeholder: t('reviews.text.placeholder') });
     text.value = draft.text;
     text.addEventListener('input', function () { draft.text = text.value; draftTouched = true; saveDraft(); });
 
-    var err = U.el('p', { class: 'notice warn', role: 'alert', hidden: !formError, text: formError ? t('reviews.required') : '' });
+    var errText = formError === 'short' ? t('su.rev.short') : (formError ? t('reviews.required') : '');
+    var err = U.el('p', { class: 'notice warn', role: 'alert', hidden: !formError, text: errText });
 
     var form = U.el('form', {
       class: 'card stack', novalidate: true,
       onsubmit: function (e) {
         e.preventDefault();
-        formError = !draft.exp || draft.text.trim().length < 10;
+        if (!draft.exp) formError = 'required';
+        else if (draft.text.trim().length < 10) formError = 'short';
+        else formError = '';
+
         if (formError) {
           previewOn = false;
-          err.textContent = draft.exp ? t('su.rev.short') : t('reviews.required');
+          err.textContent = formError === 'short' ? t('su.rev.short') : t('reviews.required');
           err.hidden = false;
+          var oldPrev = U.$('#rv-preview');
+          if (oldPrev) oldPrev.hidden = true;
           return;
         }
         previewOn = true;
         saveDraft();
         renderReviews();
         var p = U.$('#rv-preview');
-        if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest', behavior: rm ? 'auto' : 'smooth' });
       }
     },
       U.el('h3', { text: t('reviews.title') }),
@@ -371,7 +393,7 @@
       kids.push(U.el('div', { class: 'review' },
         U.el('div', { class: 'review-head badges' },
           U.el('span', { class: 'badge' + expCls, text: t('reviews.exp.' + r.experience) }),
-          r.os ? U.el('span', { class: 'badge', text: t('reviews.os.' + r.os) }) : null,
+          r.os ? osBadge(r.os, t('reviews.os.' + r.os)) : null,
           r.sample ? U.el('span', { class: 'badge sample', text: t('reviews.sample.label') }) : null,
           r.status === 'resolved' ? U.el('span', { class: 'badge status-resolved', text: t('su.rev.resolved') }) : null,
           r.date ? U.el('span', { class: 'faint', text: r.date }) : null),
@@ -388,6 +410,7 @@
   var chat = [];
   var busy = false;
   var aiLog = null;
+  var activeSendBtn = null;
   var PROFILE_KEYS = ['os', 'device', 'brand', 'cpuClass', 'gpu', 'ramCapacity', 'ramGeneration', 'ramChannel',
     'storage', 'linuxBase', 'de', 'distro', 'macChip', 'macMemory', 'macVersion', 'mode'];
 
@@ -434,10 +457,10 @@
     aiLog.scrollTop = aiLog.scrollHeight;
   }
 
-  function ask(message, sendBtn) {
+  function ask(message) {
     if (busy || !message.trim()) return;
     busy = true;
-    sendBtn.disabled = true;
+    if (activeSendBtn) activeSendBtn.disabled = true;
     var history = chat.filter(function (c) { return !c.pending && !c.error; }).slice(-6)
       .map(function (c) { return { role: c.role === 'user' ? 'user' : 'assistant', text: String(c.text || '').slice(0, 1500) }; });
     var profile = {};
@@ -448,7 +471,11 @@
     chat.push(pending);
     renderLog();
 
-    function finish() { busy = false; sendBtn.disabled = false; renderLog(); }
+    function finish() {
+      busy = false;
+      if (activeSendBtn) activeSendBtn.disabled = false;
+      renderLog();
+    }
     function fail() { pending.pending = false; pending.error = true; pending.text = t('ai.error'); finish(); }
 
     if (navigator.onLine === false) { fail(); return; }
@@ -480,20 +507,21 @@
     var m = U.$('#mount-ai');
     if (!m) return;
     U.clear(m);
-    if (!CFG.workerUrl || !U.safeUrl(CFG.workerUrl)) { m.hidden = true; return; }
+    if (!CFG.workerUrl || !U.safeUrl(CFG.workerUrl)) { m.hidden = true; activeSendBtn = null; return; }
     m.hidden = false;
 
     aiLog = U.el('div', { class: 'chat-log', role: 'log', 'aria-live': 'polite' });
     var ta = U.el('textarea', { rows: '3', maxlength: '1500', 'aria-label': t('ai.title'), placeholder: t('ai.placeholder') });
     var btn = U.el('button', { type: 'submit', class: 'btn btn-primary', text: t('ai.send') });
     btn.disabled = busy;
+    activeSendBtn = btn;
     var form = U.el('form', {
       class: 'chat-form', onsubmit: function (e) {
         e.preventDefault();
         var v = ta.value;
         if (!v.trim()) return;
         ta.value = '';
-        ask(v, btn);
+        ask(v);
       }
     }, ta, btn);
     ta.addEventListener('keydown', function (e) {

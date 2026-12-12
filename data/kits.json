@@ -23,7 +23,7 @@
         "en": "Service tweaks (SysMain, indexing) give mixed results: measure before and after."
       }
     },
-{
+    {
       "id": "visual-recipe",
       "icon": "palette",
       "title": {
@@ -70,8 +70,8 @@
       },
       "rule": { "field": "safe_filter", "equals": true },
       "note": {
-        "es": "Incluye únicamente fichas con riesgo «Seguro» y safe_filter=true.",
-        "en": "Includes only fichas with «Safe» risk and safe_filter=true."
+        "es": "Incluye únicamente fichas con riesgo «Seguro» que no modifican servicios críticos ni parámetros profundos del sistema.",
+        "en": "Includes only «Safe» risk tweaks that do not alter critical services or deep system settings."
       }
     }
   ]

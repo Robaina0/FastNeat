@@ -1,6 +1,6 @@
 /* FastNeat — js/i18n.js
    Idioma ES/EN. Lee data/i18n.json (claves planas "nav.builder", etc.).
-   FALLBACK cubre textos nuevos que todavía no están en i18n.json. */
+   FALLBACK cubre textos nuevos y evita sobrescribir HTML válido con claves crudas antes de cargar i18n.json. */
 (function () {
   'use strict';
   var FN = window.FN = window.FN || {};
@@ -21,6 +21,8 @@
       'search.group.hardware': 'Hardware',
       'status.online': 'En línea',
       'status.offline': 'Modo Offline activo',
+      'sw.ready': 'Nueva versión lista. Recarga la página para aplicarla.',
+      'sw.updated': 'FastNeat se ha actualizado.',
       'footer.link.issues': 'Reportar error',
       'footer.link.email': 'Correo',
       'footer.link.paypal': 'PayPal',
@@ -41,6 +43,8 @@
       'search.group.hardware': 'Hardware',
       'status.online': 'Online',
       'status.offline': 'Offline mode active',
+      'sw.ready': 'New version ready. Reload the page to apply it.',
+      'sw.updated': 'FastNeat has been updated.',
       'footer.link.issues': 'Report a bug',
       'footer.link.email': 'Email',
       'footer.link.paypal': 'PayPal',
@@ -69,12 +73,16 @@
     } catch (e) { return null; }
   }
 
+  function resolve(key) {
+    if (dict[lang] && dict[lang][key] !== undefined) return dict[lang][key];
+    if (FALLBACK[lang] && FALLBACK[lang][key] !== undefined) return FALLBACK[lang][key];
+    if (dict.es && dict.es[key] !== undefined) return dict.es[key];
+    if (FALLBACK.es[key] !== undefined) return FALLBACK.es[key];
+    return undefined;
+  }
+
   function t(key, vars) {
-    var s;
-    if (dict[lang] && dict[lang][key] !== undefined) s = dict[lang][key];
-    else if (FALLBACK[lang] && FALLBACK[lang][key] !== undefined) s = FALLBACK[lang][key];
-    else if (dict.es && dict.es[key] !== undefined) s = dict.es[key];
-    else if (FALLBACK.es[key] !== undefined) s = FALLBACK.es[key];
+    var s = resolve(key);
     if (s === undefined) return key;
     if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
     return s;
@@ -91,19 +99,26 @@
   function apply(root) {
     root = root || document;
     Array.prototype.forEach.call(root.querySelectorAll('[data-i18n]'), function (n) {
-      n.textContent = t(n.getAttribute('data-i18n'));
+      var val = resolve(n.getAttribute('data-i18n'));
+      if (val !== undefined) n.textContent = val;
     });
     Array.prototype.forEach.call(root.querySelectorAll('[data-i18n-attr]'), function (n) {
       n.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
         var i = pair.indexOf(':');
         if (i < 0) return;
-        n.setAttribute(pair.slice(0, i).trim(), t(pair.slice(i + 1).trim()));
+        var val = resolve(pair.slice(i + 1).trim());
+        if (val !== undefined) n.setAttribute(pair.slice(0, i).trim(), val);
       });
     });
     if (root === document) {
-      document.title = t('meta.title');
-      var m = document.querySelector('meta[name="description"]');
-      if (m) m.setAttribute('content', t('meta.description'));
+      var page = document.body && document.body.getAttribute('data-page');
+      if (page !== '404') {
+        var title = resolve('meta.title');
+        if (title !== undefined) document.title = title;
+        var desc = resolve('meta.description');
+        var m = document.querySelector('meta[name="description"]');
+        if (m && desc !== undefined) m.setAttribute('content', desc);
+      }
     }
   }
 
