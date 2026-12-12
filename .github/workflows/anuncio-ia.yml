@@ -1,0 +1,90 @@
+name: Anuncio IA en Discord
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  publicar-anuncio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio con historial
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Leer cambios y enviar webhook con IA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 - << 'EOF'
+          import os, subprocess, json, urllib.request
+
+          # 1. Obtener mensajes de commit y resumen de archivos modificados
+          commit_msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B"]).decode("utf-8").strip()
+          diff_stat = subprocess.check_output(["git", "diff", "--stat", "HEAD~1", "HEAD"]).decode("utf-8").strip()
+          diff_code = subprocess.check_output(["git", "diff", "HEAD~1", "HEAD"]).decode("utf-8", errors="ignore")[:3500]
+
+          # Evitar publicar si el commit incluye [skip-anuncio]
+          if "[skip-anuncio]" in commit_msg.lower():
+              print("Anuncio omitido por etiqueta en el commit.")
+              exit(0)
+
+          # 2. Consultar a GitHub Models (gratuito con GITHUB_TOKEN)
+          prompt = (
+              "Eres el sistema oficial de anuncios de FastNeat (plataforma web minimalista de optimización y software ligero). "
+              "Lee el siguiente commit y diff de GitHub y redacta un anuncio corto, directo y técnico en español para Discord. "
+              "Usa viñetas con '•' para listar las novedades reales para el usuario final (ignora cambios triviales de formato). "
+              "No saludes ni agregues despedidas. Máximo 600 caracteres.\n\n"
+              f"Mensaje del commit: {commit_msg}\n"
+              f"Archivos modificados:\n{diff_stat}\n"
+              f"Extracto de cambios:\n{diff_code}"
+          )
+
+          ai_req = urllib.request.Request(
+              "https://models.inference.ai.azure.com/chat/completions",
+              data=json.dumps({
+                  "model": "gpt-4o-mini",
+                  "messages": [{"role": "user", "content": prompt}],
+                  "temperature": 0.4
+              }).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"
+              }
+          )
+
+          with urllib.request.urlopen(ai_req) as res:
+              ai_data = json.loads(res.read().decode("utf-8"))
+              resumen_ia = ai_data["choices"][0]["message"]["content"].strip()
+
+          # 3. Enviar Embed limpio a Discord
+          payload = {
+              "embeds": [
+                  {
+                      "author": {"name": "FN • ACTUALIZACIÓN DE FASTNEAT"},
+                      "title": commit_msg.splitlines()[0][:250],
+                      "description": resumen_ia,
+                      "color": 2522296,
+                      "footer": {"text": "FastNeat • GitHub CI/CD"}
+                  }
+              ]
+          }
+
+          discord_req = urllib.request.Request(
+              os.environ["WEBHOOK_URL"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "FastNeat-Bot/1.0"
+              }
+          )
+          urllib.request.urlopen(discord_req)
+          print("Anuncio enviado correctamente.")
+          EOF

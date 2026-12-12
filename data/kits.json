@@ -23,9 +23,13 @@
         "en": "Service tweaks (SysMain, indexing) give mixed results: measure before and after."
       }
     },
-    {
-      "id": "visual-recipe", "icon": "palette",
-      "title": { "es": "Receta visual: XFCE / Windows lindo y ligero", "en": "Visual recipe: pretty, light XFCE / Windows" },
+{
+      "id": "visual-recipe",
+      "icon": "palette",
+      "title": {
+        "es": "Receta visual: escritorio lindo y ligero",
+        "en": "Visual recipe: clean, lightweight desktop"
+      },
       "description": {
         "es": "Estética sin procesos pesados: tema oscuro, menús, dock ligero, íconos y cursores.",
         "en": "Aesthetics without heavy processes: dark theme, menus, light dock, icons and cursors."

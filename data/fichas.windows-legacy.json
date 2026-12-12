@@ -1,261 +1,876 @@
 {
-  "file": "fichas.windows-legacy.json",
-  "fichas": [
-    {
-      "id": "wl-menu-delay",
-      "block_id": "win-aesthetics",
-      "os": ["windows-xp", "windows-7", "windows-8", "windows-8-1"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "seguro",
-      "title": { "es": "Menús más ágiles (MenuShowDelay)", "en": "Snappier menus (MenuShowDelay)" },
-      "tested_versions": "windows-xp, windows-7, windows-8, windows-8-1",
-      "verification": "community",
-      "tested_by_fn": false,
-      "before": { "es": "Los submenús esperan 400 ms antes de abrirse.", "en": "Submenus wait 400 ms before opening." },
-      "after": { "es": "HKCU\\Control Panel\\Desktop\\MenuShowDelay = 50 (cadena).", "en": "HKCU\\Control Panel\\Desktop\\MenuShowDelay = 50 (string)." },
-      "impact": { "es": "Mejora la sensación de respuesta, no el rendimiento real. Cierra sesión para aplicar.", "en": "Improves perceived responsiveness, not real performance. Sign out to apply." },
-      "gui_steps": {
-        "es": ["No hay interruptor estándar en la GUI; usa el comando."],
-        "en": ["There is no standard GUI switch; use the command."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 50 /f",
-      "cmd_undo": "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 400 /f",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": true,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-visual-fx-gui",
-      "block_id": "win-aesthetics",
-      "os": ["windows-xp", "windows-7", "windows-8", "windows-8-1"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "seguro",
-      "title": { "es": "Efectos visuales: «Ajustar para obtener el mejor rendimiento» (asistido)", "en": "Visual effects: «Adjust for best performance» (guided)" },
-      "tested_versions": "windows-xp, windows-7, windows-8, windows-8-1",
-      "verification": "docs",
-      "tested_by_fn": false,
-      "before": { "es": "Sombras, animaciones y transparencias activas.", "en": "Shadows, animations and transparency are on." },
-      "after": { "es": "Abre Propiedades del sistema; el cambio lo haces tú en la GUI (no se edita ninguna clave a mano).", "en": "Opens System Properties; you make the change in the GUI (no registry key is edited by hand)." },
-      "impact": { "es": "En equipos con 1–4 GB de RAM o GPU integrada vieja, el escritorio se siente más fluido. Puedes volver a «Dejar que Windows elija».", "en": "On machines with 1–4 GB RAM or old integrated GPUs the desktop feels smoother. You can go back to «Let Windows choose»." },
-      "gui_steps": {
-        "es": ["Se abre Propiedades del sistema → pestaña Opciones avanzadas → Rendimiento → Configuración.", "Elige «Ajustar para obtener el mejor rendimiento» (opcional: marca «Suavizar bordes de fuentes de pantalla»)."],
-        "en": ["System Properties opens → Advanced tab → Performance → Settings.", "Pick «Adjust for best performance» (optional: tick «Smooth edges of screen fonts»)."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "sysdm.cpl",
-      "cmd_undo": "# Reversión manual: sysdm.cpl → Opciones avanzadas → Rendimiento → «Dejar que Windows elija la configuración».",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": false,
-      "safe_filter": true,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-xp-themes-off",
-      "block_id": "win-aesthetics",
-      "os": ["windows-xp"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "intermedio",
-      "title": { "es": "XP: pasar al tema clásico (servicio Themes)", "en": "XP: switch to the Classic theme (Themes service)" },
-      "tested_versions": "windows-xp",
-      "verification": "community",
-      "tested_by_fn": false,
-      "before": { "es": "Tema Luna activo.", "en": "Luna theme active." },
-      "after": { "es": "El servicio Themes pasa a Deshabilitado y se detiene; XP vuelve al estilo clásico.", "en": "The Themes service is set to Disabled and stopped; XP falls back to the classic style." },
-      "impact": { "es": "Ahorra algo de RAM y GPU en máquinas muy limitadas; el ahorro exacto no está garantizado: mídelo. Visualmente es el XP gris clásico.", "en": "Saves some RAM and GPU on very limited machines; the exact saving is not guaranteed: measure it. Visually it is the classic grey XP." },
-      "gui_steps": {
-        "es": ["Clic derecho en el escritorio → Propiedades → Temas → «Windows clásico».", "Es la vía más simple sin tocar servicios."],
-        "en": ["Right-click the desktop → Properties → Themes → «Windows Classic».", "This is the simplest route without touching services."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "net stop Themes\nsc config Themes start= disabled",
-      "cmd_undo": "sc config Themes start= auto\nnet start Themes",
-      "requires_admin": true,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": false,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-aero-off",
-      "block_id": "win-aesthetics",
-      "os": ["windows-7"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "intermedio",
-      "title": { "es": "Windows 7: desactivar Aero (servicio uxsms)", "en": "Windows 7: disable Aero (uxsms service)" },
-      "tested_versions": "windows-7",
-      "verification": "community",
-      "tested_by_fn": false,
-      "before": { "es": "Aero con transparencias y composición por GPU.", "en": "Aero with transparency and GPU compositing." },
-      "after": { "es": "El servicio «Administrador de sesión del Administrador de ventanas del escritorio» (uxsms) se deshabilita: Windows 7 usa el tema Básico.", "en": "The «Desktop Window Manager Session Manager» service (uxsms) is disabled: Windows 7 uses the Basic theme." },
-      "impact": { "es": "Puede ayudar con GPU integradas muy antiguas. En equipos con GPU decente, la diferencia es mínima.", "en": "May help with very old integrated GPUs. On machines with a decent GPU the difference is minimal." },
-      "gui_steps": {
-        "es": ["Escritorio → Personalizar → elige un tema «Básico y de alto contraste» (más simple que tocar servicios)."],
-        "en": ["Desktop → Personalize → pick a «Basic and High Contrast» theme (simpler than touching services)."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "net stop uxsms\nsc config uxsms start= disabled",
-      "cmd_undo": "sc config uxsms start= auto\nnet start uxsms",
-      "requires_admin": true,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": false,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-power-high",
-      "block_id": "win-power-gpu",
-      "os": ["windows-7", "windows-8", "windows-8-1"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "seguro",
-      "title": { "es": "Plan de energía «Alto rendimiento»", "en": "Power plan: High performance" },
-      "tested_versions": "windows-7, windows-8, windows-8-1",
-      "verification": "docs",
-      "tested_by_fn": false,
-      "before": { "es": "Plan «Equilibrado».", "en": "«Balanced» plan." },
-      "after": { "es": "powercfg activa el esquema Alto rendimiento (GUID 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c).", "en": "powercfg activates the High performance scheme (GUID 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c)." },
-      "impact": { "es": "Mejora un poco la latencia al subir de carga. En laptops sube consumo y calor.", "en": "Slightly lowers latency when load ramps up. On laptops it raises power and heat." },
-      "gui_steps": {
-        "es": ["Panel de control → Opciones de energía → Alto rendimiento."],
-        "en": ["Control Panel → Power Options → High performance."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
-      "cmd_undo": "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": true,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-power-xp",
-      "block_id": "win-power-gpu",
-      "os": ["windows-xp"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "seguro",
-      "title": { "es": "XP: esquema de energía «Siempre activado»", "en": "XP: «Always On» power scheme" },
-      "tested_versions": "windows-xp",
-      "verification": "community",
-      "tested_by_fn": false,
-      "before": { "es": "Esquema «Hogar/oficina» (escritorio) o «Portátil».", "en": "«Home/Office Desk» (desktop) or «Portable/Laptop» scheme." },
-      "after": { "es": "powercfg /setactive «Always On».", "en": "powercfg /setactive «Always On»." },
-      "impact": { "es": "Evita que el procesador reduzca frecuencia por inactividad; en laptops reduce la autonomía.", "en": "Keeps the processor from stepping down when idle; on laptops it reduces battery life." },
-      "gui_steps": {
-        "es": ["Panel de control → Opciones de energía → Combinaciones de energía → «Siempre activado»."],
-        "en": ["Control Panel → Power Options → Power Schemes → «Always On»."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "powercfg /list\npowercfg /setactive \"Always On\"",
-      "cmd_undo": "rem Ejecuta 'powercfg /list' y vuelve a tu esquema previo; en escritorio suele ser:\npowercfg /setactive \"Home/Office Desk\"",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": true,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-startup-audit",
-      "block_id": "win-services",
-      "os": ["windows-xp", "windows-7", "windows-8", "windows-8-1"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "rendimiento",
-      "risk": "seguro",
-      "title": { "es": "Auditar inicio con msconfig y wmic (solo lectura)", "en": "Audit startup with msconfig and wmic (read-only)" },
-      "tested_versions": "windows-xp, windows-7, windows-8, windows-8-1",
-      "verification": "docs",
-      "tested_by_fn": false,
-      "before": { "es": "Programas añadidos al inicio durante años.", "en": "Programs added to startup over the years." },
-      "after": { "es": "Lista las entradas de inicio. No modifica nada. XP Home no incluye wmic: usa msconfig.", "en": "Lists startup entries. Changes nothing. XP Home does not include wmic: use msconfig." },
-      "impact": { "es": "Es la mejora más rentable en equipos viejos: menos programas residentes, menos RAM ocupada y arranque más corto.", "en": "The most worthwhile gain on old machines: fewer resident programs, less RAM used and a shorter boot." },
-      "gui_steps": {
-        "es": ["Win+R → msconfig → pestaña «Inicio de Windows» (Windows 8/8.1: Administrador de tareas → Inicio).", "Desmarca lo que no uses y reinicia."],
-        "en": ["Win+R → msconfig → «Startup» tab (Windows 8/8.1: Task Manager → Startup).", "Untick what you do not use and reboot."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "wmic startup get Caption,Command,Location",
-      "cmd_undo": "rem Solo lectura: nada que revertir. Para restaurar un elemento: msconfig -> marcar de nuevo.",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": false,
-      "automatable": true,
-      "safe_filter": true,
-      "kits": ["old-pc"],
-      "sources": []
-    },
-    {
-      "id": "wl-show-extensions",
-      "block_id": "win-aesthetics",
-      "os": ["windows-xp", "windows-7", "windows-8", "windows-8-1"],
-      "linux_base": null,
-      "desktop_env": null,
-      "laptop_brand": null,
-      "device": "any",
-      "mode": "estetica",
-      "risk": "seguro",
-      "title": { "es": "Mostrar extensiones de archivo (legacy)", "en": "Show file extensions (legacy)" },
-      "tested_versions": "windows-xp, windows-7, windows-8, windows-8-1",
-      "verification": "docs",
-      "tested_by_fn": false,
-      "before": { "es": "Extensiones conocidas ocultas.", "en": "Known extensions hidden." },
-      "after": { "es": "HKCU\\…\\Explorer\\Advanced\\HideFileExt = 0.", "en": "HKCU\\…\\Explorer\\Advanced\\HideFileExt = 0." },
-      "impact": { "es": "Mejor claridad y seguridad. Sin costo de rendimiento.", "en": "Better clarity and safety. No performance cost." },
-      "gui_steps": {
-        "es": ["Explorador → Herramientas (o Organizar) → Opciones de carpeta → Ver → desmarca «Ocultar las extensiones de archivo»."],
-        "en": ["Explorer → Tools (or Organize) → Folder options → View → untick «Hide extensions for known file types»."]
-      },
-      "shell": "cmd",
-      "cmd_apply": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 0 /f",
-      "cmd_undo": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 1 /f",
-      "requires_admin": false,
-      "reboot": false,
-      "modifies_system": true,
-      "automatable": true,
-      "safe_filter": true,
-      "kits": ["fresh-install"],
-      "sources": []
-    }
-  ]
+    "file":  "fichas.windows-legacy.json",
+    "fichas":  [
+                   {
+                       "id":  "wl-menu-delay",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Menús más ágiles (MenuShowDelay)",
+                                     "en":  "Snappier menus (MenuShowDelay)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "community",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Los submenús esperan 400 ms antes de abrirse.",
+                                      "en":  "Submenus wait 400 ms before opening."
+                                  },
+                       "after":  {
+                                     "es":  "HKCU\\Control Panel\\Desktop\\MenuShowDelay = 50 (cadena).",
+                                     "en":  "HKCU\\Control Panel\\Desktop\\MenuShowDelay = 50 (string)."
+                                 },
+                       "impact":  {
+                                      "es":  "Mejora la sensación de respuesta, no el rendimiento real. Cierra sesión para aplicar.",
+                                      "en":  "Improves perceived responsiveness, not real performance. Sign out to apply."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "No hay interruptor estándar en la GUI; usa el comando."
+                                                ],
+                                         "en":  [
+                                                    "There is no standard GUI switch; use the command."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 50 /f",
+                       "cmd_undo":  "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 400 /f",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-visual-fx-gui",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Efectos visuales: «Ajustar para obtener el mejor rendimiento» (asistido)",
+                                     "en":  "Visual effects: «Adjust for best performance» (guided)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Sombras, animaciones y transparencias activas.",
+                                      "en":  "Shadows, animations and transparency are on."
+                                  },
+                       "after":  {
+                                     "es":  "Abre Propiedades del sistema; el cambio lo haces tú en la GUI (no se edita ninguna clave a mano).",
+                                     "en":  "Opens System Properties; you make the change in the GUI (no registry key is edited by hand)."
+                                 },
+                       "impact":  {
+                                      "es":  "En equipos con 1–4 GB de RAM o GPU integrada vieja, el escritorio se siente más fluido. Puedes volver a «Dejar que Windows elija».",
+                                      "en":  "On machines with 1–4 GB RAM or old integrated GPUs the desktop feels smoother. You can go back to «Let Windows choose»."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Se abre Propiedades del sistema → pestaña Opciones avanzadas → Rendimiento → Configuración.",
+                                                    "Elige «Ajustar para obtener el mejor rendimiento» (opcional: marca «Suavizar bordes de fuentes de pantalla»)."
+                                                ],
+                                         "en":  [
+                                                    "System Properties opens → Advanced tab → Performance → Settings.",
+                                                    "Pick «Adjust for best performance» (optional: tick «Smooth edges of screen fonts»)."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "sysdm.cpl",
+                       "cmd_undo":  "# Reversión manual: sysdm.cpl → Opciones avanzadas → Rendimiento → «Dejar que Windows elija la configuración».",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  false,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-xp-themes-off",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-xp"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "intermedio",
+                       "title":  {
+                                     "es":  "XP: pasar al tema clásico (servicio Themes)",
+                                     "en":  "XP: switch to the Classic theme (Themes service)"
+                                 },
+                       "tested_versions":  "windows-xp",
+                       "verification":  "community",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Tema Luna activo.",
+                                      "en":  "Luna theme active."
+                                  },
+                       "after":  {
+                                     "es":  "El servicio Themes pasa a Deshabilitado y se detiene; XP vuelve al estilo clásico.",
+                                     "en":  "The Themes service is set to Disabled and stopped; XP falls back to the classic style."
+                                 },
+                       "impact":  {
+                                      "es":  "Ahorra algo de RAM y GPU en máquinas muy limitadas; el ahorro exacto no está garantizado: mídelo. Visualmente es el XP gris clásico.",
+                                      "en":  "Saves some RAM and GPU on very limited machines; the exact saving is not guaranteed: measure it. Visually it is the classic grey XP."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Clic derecho en el escritorio → Propiedades → Temas → «Windows clásico».",
+                                                    "Es la vía más simple sin tocar servicios."
+                                                ],
+                                         "en":  [
+                                                    "Right-click the desktop → Properties → Themes → «Windows Classic».",
+                                                    "This is the simplest route without touching services."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "net stop Themes\nsc config Themes start= disabled",
+                       "cmd_undo":  "sc config Themes start= auto\nnet start Themes",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  false,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-aero-off",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-7"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "intermedio",
+                       "title":  {
+                                     "es":  "Windows 7: desactivar Aero (servicio uxsms)",
+                                     "en":  "Windows 7: disable Aero (uxsms service)"
+                                 },
+                       "tested_versions":  "windows-7",
+                       "verification":  "community",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Aero con transparencias y composición por GPU.",
+                                      "en":  "Aero with transparency and GPU compositing."
+                                  },
+                       "after":  {
+                                     "es":  "El servicio «Administrador de sesión del Administrador de ventanas del escritorio» (uxsms) se deshabilita: Windows 7 usa el tema Básico.",
+                                     "en":  "The «Desktop Window Manager Session Manager» service (uxsms) is disabled: Windows 7 uses the Basic theme."
+                                 },
+                       "impact":  {
+                                      "es":  "Puede ayudar con GPU integradas muy antiguas. En equipos con GPU decente, la diferencia es mínima.",
+                                      "en":  "May help with very old integrated GPUs. On machines with a decent GPU the difference is minimal."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Escritorio → Personalizar → elige un tema «Básico y de alto contraste» (más simple que tocar servicios)."
+                                                ],
+                                         "en":  [
+                                                    "Desktop → Personalize → pick a «Basic and High Contrast» theme (simpler than touching services)."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "net stop uxsms\nsc config uxsms start= disabled",
+                       "cmd_undo":  "sc config uxsms start= auto\nnet start uxsms",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  false,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-power-high",
+                       "block_id":  "win-power-gpu",
+                       "os":  [
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Plan de energía «Alto rendimiento»",
+                                     "en":  "Power plan: High performance"
+                                 },
+                       "tested_versions":  "windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Plan «Equilibrado».",
+                                      "en":  "«Balanced» plan."
+                                  },
+                       "after":  {
+                                     "es":  "powercfg activa el esquema Alto rendimiento (GUID 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c).",
+                                     "en":  "powercfg activates the High performance scheme (GUID 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c)."
+                                 },
+                       "impact":  {
+                                      "es":  "Mejora un poco la latencia al subir de carga. En laptops sube consumo y calor.",
+                                      "en":  "Slightly lowers latency when load ramps up. On laptops it raises power and heat."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Panel de control → Opciones de energía → Alto rendimiento."
+                                                ],
+                                         "en":  [
+                                                    "Control Panel → Power Options → High performance."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+                       "cmd_undo":  "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-power-xp",
+                       "block_id":  "win-power-gpu",
+                       "os":  [
+                                  "windows-xp"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "XP: esquema de energía «Siempre activado»",
+                                     "en":  "XP: «Always On» power scheme"
+                                 },
+                       "tested_versions":  "windows-xp",
+                       "verification":  "community",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Esquema «Hogar/oficina» (escritorio) o «Portátil».",
+                                      "en":  "«Home/Office Desk» (desktop) or «Portable/Laptop» scheme."
+                                  },
+                       "after":  {
+                                     "es":  "powercfg /setactive «Always On».",
+                                     "en":  "powercfg /setactive «Always On»."
+                                 },
+                       "impact":  {
+                                      "es":  "Evita que el procesador reduzca frecuencia por inactividad; en laptops reduce la autonomía.",
+                                      "en":  "Keeps the processor from stepping down when idle; on laptops it reduces battery life."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Panel de control → Opciones de energía → Combinaciones de energía → «Siempre activado»."
+                                                ],
+                                         "en":  [
+                                                    "Control Panel → Power Options → Power Schemes → «Always On»."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "powercfg /list\npowercfg /setactive \"Always On\"",
+                       "cmd_undo":  "rem Ejecuta \u0027powercfg /list\u0027 y vuelve a tu esquema previo; en escritorio suele ser:\npowercfg /setactive \"Home/Office Desk\"",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-startup-audit",
+                       "block_id":  "win-services",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Auditar inicio con msconfig y wmic (solo lectura)",
+                                     "en":  "Audit startup with msconfig and wmic (read-only)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Programas añadidos al inicio durante años.",
+                                      "en":  "Programs added to startup over the years."
+                                  },
+                       "after":  {
+                                     "es":  "Lista las entradas de inicio. No modifica nada. XP Home no incluye wmic: usa msconfig.",
+                                     "en":  "Lists startup entries. Changes nothing. XP Home does not include wmic: use msconfig."
+                                 },
+                       "impact":  {
+                                      "es":  "Es la mejora más rentable en equipos viejos: menos programas residentes, menos RAM ocupada y arranque más corto.",
+                                      "en":  "The most worthwhile gain on old machines: fewer resident programs, less RAM used and a shorter boot."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Win+R → msconfig → pestaña «Inicio de Windows» (Windows 8/8.1: Administrador de tareas → Inicio).",
+                                                    "Desmarca lo que no uses y reinicia."
+                                                ],
+                                         "en":  [
+                                                    "Win+R → msconfig → «Startup» tab (Windows 8/8.1: Task Manager → Startup).",
+                                                    "Untick what you do not use and reboot."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "wmic startup get Caption,Command,Location",
+                       "cmd_undo":  "rem Solo lectura: nada que revertir. Para restaurar un elemento: msconfig -\u003e marcar de nuevo.",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  false,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-show-extensions",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "estetica",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Mostrar extensiones de archivo (legacy)",
+                                     "en":  "Show file extensions (legacy)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Extensiones conocidas ocultas.",
+                                      "en":  "Known extensions hidden."
+                                  },
+                       "after":  {
+                                     "es":  "HKCU\\…\\Explorer\\Advanced\\HideFileExt = 0.",
+                                     "en":  "HKCU\\…\\Explorer\\Advanced\\HideFileExt = 0."
+                                 },
+                       "impact":  {
+                                      "es":  "Mejor claridad y seguridad. Sin costo de rendimiento.",
+                                      "en":  "Better clarity and safety. No performance cost."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Explorador → Herramientas (o Organizar) → Opciones de carpeta → Ver → desmarca «Ocultar las extensiones de archivo»."
+                                                ],
+                                         "en":  [
+                                                    "Explorer → Tools (or Organize) → Folder options → View → untick «Hide extensions for known file types»."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 0 /f",
+                       "cmd_undo":  "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 1 /f",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "fresh-install"
+                                ],
+                       "sources":  [
+
+                                   ]
+                   },
+                   {
+                       "id":  "wl-wer-ersvc-off",
+                       "block_id":  "win-services",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Desactivar Informes de errores de Windows (WerSvc / ERSvc)",
+                                     "en":  "Disable Windows Error Reporting service (WerSvc / ERSvc)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Cuando un programa se cierra con error, Windows intenta recopilar volcados y buscar soluciones en línea, congelando la ventana.",
+                                      "en":  "When a program crashes, Windows tries to collect dumps and check online for solutions, freezing the window."
+                                  },
+                       "after":  {
+                                     "es":  "Se detiene y deshabilita WerSvc (Windows 7/8/8.1) y ERSvc (Windows XP).",
+                                     "en":  "WerSvc (Windows 7/8/8.1) and ERSvc (Windows XP) are stopped and disabled."
+                                 },
+                       "impact":  {
+                                      "es":  "Evita bloqueos largos tras el cierre de una app en equipos con 1–4 GB de RAM y libera algo de memoria en reposo.",
+                                      "en":  "Prevents long hangs after an app crash on 1–4 GB RAM machines and frees a little idle memory."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Win+R → services.msc.",
+                                                    "Busca «Servicio de informe de errores de Windows» (WerSvc) o «Servicio de informe de errores» (ERSvc en XP).",
+                                                    "Propiedades → Tipo de inicio: Deshabilitado → Detener → Aceptar."
+                                                ],
+                                         "en":  [
+                                                    "Win+R → services.msc.",
+                                                    "Locate «Windows Error Reporting Service» (WerSvc) or «Error Reporting Service» (ERSvc on XP).",
+                                                    "Properties → Startup type: Disabled → Stop → OK."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "sc stop WerSvc 2\u003enul\nsc config WerSvc start= disabled 2\u003enul\nsc stop ERSvc 2\u003enul\nsc config ERSvc start= disabled 2\u003enul",
+                       "cmd_undo":  "sc config WerSvc start= demand 2\u003enul\nsc config ERSvc start= auto 2\u003enul\nsc start ERSvc 2\u003enul",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows/win32/wer/windows-error-reporting"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-autoplay-off",
+                       "block_id":  "win-services",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Desactivar Reproducción automática (AutoPlay) en USB y CD/DVD",
+                                     "en":  "Disable AutoPlay for USB drives and CD/DVD media"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Al conectar una memoria USB o disco, Windows escanea todos los archivos y abre el cuadro de Reproducción automática.",
+                                      "en":  "When plugging in a USB drive or disc, Windows scans all files and pops up the AutoPlay dialog."
+                                  },
+                       "after":  {
+                                     "es":  "NoDriveTypeAutoRun queda en 255 (0xFF): se desactiva AutoPlay en todas las unidades del usuario.",
+                                     "en":  "NoDriveTypeAutoRun is set to 255 (0xFF): AutoPlay is disabled across all drive types for the user."
+                                 },
+                       "impact":  {
+                                      "es":  "Evita bloqueos del Explorador al insertar pendrives llenos y protege frente a malware por autorun.inf en sistemas antiguos.",
+                                      "en":  "Prevents Explorer stalls when inserting full flash drives and protects against autorun.inf malware on older systems."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Windows 7/8/8.1: Panel de control → Reproducción automática → desmarca «Usar la reproducción automática para todos los medios y dispositivos».",
+                                                    "Windows XP: usa el comando o directiva gpedit.msc → Desactivar reproducción automática."
+                                                ],
+                                         "en":  [
+                                                    "Windows 7/8/8.1: Control Panel → AutoPlay → uncheck «Use AutoPlay for all media and devices».",
+                                                    "Windows XP: use the command or gpedit.msc → Turn off Autoplay."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\" /v NoDriveTypeAutoRun /t REG_DWORD /d 255 /f",
+                       "cmd_undo":  "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\" /v NoDriveTypeAutoRun /t REG_DWORD /d 145 /f",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc",
+                                    "fresh-install"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows/win32/shell/autoplay-reg"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-temp-cleanup",
+                       "block_id":  "win-storage-memory",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Limpiar carpetas temporales del usuario y del sistema (%TEMP%)",
+                                     "en":  "Clean user and system temporary folders (%TEMP%)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Instaladores antiguos y archivos temporales quedan acumulados en %TEMP% y C:\\Windows\\Temp.",
+                                      "en":  "Old installers and temporary files pile up inside %TEMP% and C:\\Windows\\Temp."
+                                  },
+                       "after":  {
+                                     "es":  "Se borran archivos sueltos y subcarpetas no bloqueadas en %TEMP% y %WINDIR%\\Temp (los archivos en uso se omiten solos).",
+                                     "en":  "Unlocked files and subfolders inside %TEMP% and %WINDIR%\\Temp are deleted (in-use files are skipped automatically)."
+                                 },
+                       "impact":  {
+                                      "es":  "Recupera espacio en discos mecánicos pequeños y reduce la cantidad de archivos sueltos que recorre el Explorador o el antivirus.",
+                                      "en":  "Reclaims space on small mechanical drives and reduces loose files scanned by Explorer or antivirus."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Win+R → escribe %temp% → Ctrl+A → Shift+Supr (omite los archivos actualmente en uso).",
+                                                    "O ejecuta cleanmgr (Liberador de espacio en disco)."
+                                                ],
+                                         "en":  [
+                                                    "Win+R → type %temp% → Ctrl+A → Shift+Delete (skip files currently in use).",
+                                                    "Or run cleanmgr (Disk Cleanup)."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "del /q /f /s \"%TEMP%\\*\" 2\u003enul\nfor /d %%p in (\"%TEMP%\\*\") do rmdir \"%%p\" /s /q 2\u003enul\ndel /q /f /s \"%WINDIR%\\Temp\\*\" 2\u003enul\nfor /d %%p in (\"%WINDIR%\\Temp\\*\") do rmdir \"%%p\" /s /q 2\u003enul",
+                       "cmd_undo":  "echo La limpieza de temporales no es reversible; solo elimina archivos descartables que no estaban en uso.",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+                                       "https://support.microsoft.com/windows/disk-cleanup-in-windows-8a96ff42-5751-39ad-23d6-434b4d5b9a68"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-defrag-hdd",
+                       "block_id":  "win-storage-memory",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Desfragmentar disco duro mecánico (solo HDD, nunca SSD)",
+                                     "en":  "Defragment mechanical hard drive (HDD only, never SSD)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "En un HDD mecánico, los archivos fragmentados obligan al cabezal físico a saltar entre sectores.",
+                                      "en":  "On a mechanical HDD, fragmented files force the physical read/write head to seek across sectors."
+                                  },
+                       "after":  {
+                                     "es":  "Ejecuta defrag C: para consolidar bloques contiguos en discos mecánicos.",
+                                     "en":  "Runs defrag C: to consolidate contiguous blocks on mechanical drives."
+                                 },
+                       "impact":  {
+                                      "es":  "Mejora los tiempos de carga y arranque en HDD con años de uso. NO ejecutes esto en un SSD (en Windows 7/8/8.1 usa solo si la unidad C: es HDD).",
+                                      "en":  "Improves boot and load times on heavily used HDDs. Do NOT run this on an SSD (on Windows 7/8/8.1 use only if drive C: is a mechanical HDD)."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Inicio → Accesorios → Herramientas del sistema → Desfragmentador de disco.",
+                                                    "Analiza la unidad C: y pulsa «Desfragmentar disco» solo si es un disco duro mecánico (HDD)."
+                                                ],
+                                         "en":  [
+                                                    "Start → Accessories → System Tools → Disk Defragmenter.",
+                                                    "Analyze drive C: and click «Defragment disk» only if it is a mechanical HDD."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "defrag C: /U /V",
+                       "cmd_undo":  "# Operación de mantenimiento de disco: no cambia ajustes del sistema.",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  false,
+                       "automatable":  true,
+                       "safe_filter":  false,
+                       "kits":  [
+                                    "old-pc"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows-server/administration/windows-commands/defrag"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-dns-cloudflare",
+                       "block_id":  "win-network",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "rendimiento",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Cambiar DNS a Cloudflare (1.1.1.1 / 1.0.0.1) vía netsh",
+                                     "en":  "Switch DNS to Cloudflare (1.1.1.1 / 1.0.0.1) via netsh"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "Las interfaces de red usan los servidores DNS asignados por el router o proveedor.",
+                                      "en":  "Network interfaces use the DNS servers assigned by your router or ISP."
+                                  },
+                       "after":  {
+                                     "es":  "Configura 1.1.1.1 y 1.0.0.1 en las interfaces estándar («Conexión de área local», «Ethernet» y «Wi-Fi») y vacía la caché DNS.",
+                                     "en":  "Sets 1.1.1.1 and 1.0.0.1 on standard interfaces («Local Area Connection», «Ethernet», and «Wi-Fi») and flushes DNS cache."
+                                 },
+                       "impact":  {
+                                      "es":  "Acelera la resolución de dominios al navegar sin consumir RAM extra. No reduce el ping dentro de juegos.",
+                                      "en":  "Speeds up domain resolution when browsing with zero extra RAM usage. Does not lower in-game ping."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Panel de control → Centro de redes y recursos compartidos → Cambiar configuración del adaptador.",
+                                                    "Clic derecho en tu red → Propiedades → Protocolo de Internet versión 4 (TCP/IPv4) → Usar las siguientes direcciones DNS: 1.1.1.1 y 1.0.0.1."
+                                                ],
+                                         "en":  [
+                                                    "Control Panel → Network and Sharing Center → Change adapter settings.",
+                                                    "Right-click your connection → Properties → Internet Protocol Version 4 (TCP/IPv4) → Use the following DNS addresses: 1.1.1.1 and 1.0.0.1."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "netsh interface ip set dns \"Conexión de área local\" static 1.1.1.1 primary 2\u003enul\nnetsh interface ip add dns \"Conexión de área local\" 1.0.0.1 index=2 2\u003enul\nnetsh interface ip set dns \"Local Area Connection\" static 1.1.1.1 primary 2\u003enul\nnetsh interface ip add dns \"Local Area Connection\" 1.0.0.1 index=2 2\u003enul\nnetsh interface ip set dns \"Ethernet\" static 1.1.1.1 primary 2\u003enul\nnetsh interface ip add dns \"Ethernet\" 1.0.0.1 index=2 2\u003enul\nnetsh interface ip set dns \"Wi-Fi\" static 1.1.1.1 primary 2\u003enul\nnetsh interface ip add dns \"Wi-Fi\" 1.0.0.1 index=2 2\u003enul\nipconfig /flushdns",
+                       "cmd_undo":  "netsh interface ip set dns \"Conexión de área local\" dhcp 2\u003enul\nnetsh interface ip set dns \"Local Area Connection\" dhcp 2\u003enul\nnetsh interface ip set dns \"Ethernet\" dhcp 2\u003enul\nnetsh interface ip set dns \"Wi-Fi\" dhcp 2\u003enul\nipconfig /flushdns",
+                       "requires_admin":  true,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc",
+                                    "fresh-install"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows-server/networking/technologies/netsh/netsh-interface-ip"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-dark-solid-wallpaper",
+                       "block_id":  "win-aesthetics",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "estetica",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Fondo de escritorio sólido oscuro (sin imagen en RAM)",
+                                     "en":  "Solid dark desktop wallpaper (no image cached in RAM)"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "El escritorio carga un mapa de bits de alta resolución en memoria al iniciar sesión.",
+                                      "en":  "The desktop loads a high-resolution bitmap into memory at logon."
+                                  },
+                       "after":  {
+                                     "es":  "Quita la ruta de Wallpaper y fija un fondo oscuro minimalista (#09090B -\u003e RGB 9 9 11).",
+                                     "en":  "Clears the Wallpaper path and sets a minimalist dark solid color (#09090B -\u003e RGB 9 9 11)."
+                                 },
+                       "impact":  {
+                                      "es":  "Estética limpia y minimalista; ahorra unos megabytes de RAM en equipos XP/7 muy justos.",
+                                      "en":  "Clean minimalist look; saves a few megabytes of RAM on very tight XP/7 machines."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Clic derecho en el Escritorio → Personalizar (o Propiedades en XP) → Fondo de escritorio → Colores sólidos.",
+                                                    "Elige negro o gris muy oscuro y guarda."
+                                                ],
+                                         "en":  [
+                                                    "Right-click Desktop → Personalize (or Properties on XP) → Desktop Background → Solid Colors.",
+                                                    "Pick black or very dark gray and save."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "reg add \"HKCU\\Control Panel\\Desktop\" /v Wallpaper /t REG_SZ /d \"\" /f\nreg add \"HKCU\\Control Panel\\Colors\" /v Background /t REG_SZ /d \"9 9 11\" /f\nRUNDLL32.EXE user32.dll,UpdatePerUserSystemParameters ,1 ,True",
+                       "cmd_undo":  "reg add \"HKCU\\Control Panel\\Colors\" /v Background /t REG_SZ /d \"0 78 152\" /f\nRUNDLL32.EXE user32.dll,UpdatePerUserSystemParameters ,1 ,True",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "old-pc",
+                                    "visual-recipe"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfoa"
+                                   ]
+                   },
+                   {
+                       "id":  "wl-cmd-quickedit-utf8",
+                       "block_id":  "win-terminal",
+                       "os":  [
+                                  "windows-xp",
+                                  "windows-7",
+                                  "windows-8",
+                                  "windows-8-1"
+                              ],
+                       "linux_base":  null,
+                       "desktop_env":  null,
+                       "laptop_brand":  null,
+                       "device":  "any",
+                       "mode":  "estetica",
+                       "risk":  "seguro",
+                       "title":  {
+                                     "es":  "Consola CMD: activar edición rápida (copiar/pegar con clic derecho) y historial ampliado",
+                                     "en":  "CMD console: enable QuickEdit (right-click copy/paste) and larger history"
+                                 },
+                       "tested_versions":  "windows-xp, windows-7, windows-8, windows-8-1",
+                       "verification":  "docs",
+                       "tested_by_fn":  false,
+                       "before":  {
+                                      "es":  "En Windows XP y 7, la consola CMD viene con QuickEdit desactivado y exige abrir el menú superior para copiar o pegar.",
+                                      "en":  "On Windows XP and 7, CMD ships with QuickEdit disabled and forces using the title-bar menu to copy or paste."
+                                  },
+                       "after":  {
+                                     "es":  "Activa QuickEdit=1, InsertMode=1 y amplía el búfer de historial en HKCU\\Console.",
+                                     "en":  "Enables QuickEdit=1, InsertMode=1, and increases command history buffer under HKCU\\Console."
+                                 },
+                       "impact":  {
+                                      "es":  "Hace mucho más cómoda la terminal clásica para ejecutar scripts y comandos sin costo de recursos.",
+                                      "en":  "Makes the classic console much easier to use for running scripts and commands at zero resource cost."
+                                  },
+                       "gui_steps":  {
+                                         "es":  [
+                                                    "Abre CMD → clic derecho en la barra de título → Valores predeterminados.",
+                                                    "Marca «Modo de edición rápida» y «Modo de inserción» y pulsa Aceptar."
+                                                ],
+                                         "en":  [
+                                                    "Open CMD → right-click the title bar → Defaults.",
+                                                    "Check «QuickEdit Mode» and «Insert Mode» and click OK."
+                                                ]
+                                     },
+                       "shell":  "cmd",
+                       "cmd_apply":  "reg add \"HKCU\\Console\" /v QuickEdit /t REG_DWORD /d 1 /f\nreg add \"HKCU\\Console\" /v InsertMode /t REG_DWORD /d 1 /f\nreg add \"HKCU\\Console\" /v HistoryBufferSize /t REG_DWORD /d 100 /f",
+                       "cmd_undo":  "reg add \"HKCU\\Console\" /v QuickEdit /t REG_DWORD /d 0 /f",
+                       "requires_admin":  false,
+                       "reboot":  false,
+                       "modifies_system":  true,
+                       "automatable":  true,
+                       "safe_filter":  true,
+                       "kits":  [
+                                    "terminal",
+                                    "old-pc"
+                                ],
+                       "sources":  [
+                                       "https://learn.microsoft.com/windows/console/console-reference"
+                                   ]
+                   }
+               ]
 }

@@ -4,23 +4,42 @@
     {
       "id": "mac-dock-fast",
       "block_id": "mac-aesthetics",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "rendimiento",
       "risk": "seguro",
-      "title": { "es": "Dock más rápido (sin retardo de autoocultado)", "en": "Faster Dock (no auto-hide delay)" },
+      "title": {
+        "es": "Dock más rápido (sin retardo de autoocultado)",
+        "en": "Faster Dock (no auto-hide delay)"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "community",
       "tested_by_fn": false,
-      "before": { "es": "El Dock espera y anima despacio al ocultarse/mostrarse.", "en": "The Dock waits and animates slowly when hiding/showing." },
-      "after": { "es": "defaults write com.apple.dock autohide-delay = 0 y autohide-time-modifier = 0.15; se reinicia el Dock.", "en": "defaults write com.apple.dock autohide-delay = 0 and autohide-time-modifier = 0.15; the Dock is restarted." },
-      "impact": { "es": "Solo mejora la sensación de respuesta. Solo se nota si el Dock está en autoocultado.", "en": "Only improves perceived responsiveness. Only noticeable if the Dock auto-hides." },
+      "before": {
+        "es": "El Dock espera y anima despacio al ocultarse/mostrarse.",
+        "en": "The Dock waits and animates slowly when hiding/showing."
+      },
+      "after": {
+        "es": "defaults write com.apple.dock autohide-delay = 0 y autohide-time-modifier = 0.15; se reinicia el Dock.",
+        "en": "defaults write com.apple.dock autohide-delay = 0 and autohide-time-modifier = 0.15; the Dock is restarted."
+      },
+      "impact": {
+        "es": "Solo mejora la sensación de respuesta. Solo se nota si el Dock está en autoocultado.",
+        "en": "Only improves perceived responsiveness. Only noticeable if the Dock auto-hides."
+      },
       "gui_steps": {
-        "es": ["Ajustes del Sistema → Escritorio y Dock → «Ocultar y mostrar automáticamente el Dock»."],
-        "en": ["System Settings → Desktop & Dock → «Automatically hide and show the Dock»."]
+        "es": [
+          "Ajustes del Sistema → Escritorio y Dock → «Ocultar y mostrar automáticamente el Dock»."
+        ],
+        "en": [
+          "System Settings → Desktop & Dock → «Automatically hide and show the Dock»."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "defaults write com.apple.dock autohide-delay -float 0\ndefaults write com.apple.dock autohide-time-modifier -float 0.15\nkillall Dock",
@@ -30,29 +49,50 @@
       "modifies_system": true,
       "automatable": true,
       "safe_filter": true,
-      "kits": ["visual-recipe"],
+      "kits": [
+        "visual-recipe"
+      ],
       "sources": []
     },
     {
       "id": "mac-window-anim-off",
       "block_id": "mac-aesthetics",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "rendimiento",
       "risk": "seguro",
-      "title": { "es": "Desactivar animaciones de apertura de ventanas", "en": "Disable window opening animations" },
+      "title": {
+        "es": "Desactivar animaciones de apertura de ventanas",
+        "en": "Disable window opening animations"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "community",
       "tested_by_fn": false,
-      "before": { "es": "Las ventanas se abren con animación de zoom.", "en": "Windows open with a zoom animation." },
-      "after": { "es": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled = false. Aplica al abrir apps nuevas.", "en": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled = false. Applies to newly opened apps." },
-      "impact": { "es": "Sensación de respuesta más inmediata, útil en Macs Intel antiguos. No libera recursos de forma significativa.", "en": "More immediate feel, useful on older Intel Macs. It does not free meaningful resources." },
+      "before": {
+        "es": "Las ventanas se abren con animación de zoom.",
+        "en": "Windows open with a zoom animation."
+      },
+      "after": {
+        "es": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled = false. Aplica al abrir apps nuevas.",
+        "en": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled = false. Applies to newly opened apps."
+      },
+      "impact": {
+        "es": "Sensación de respuesta más inmediata, útil en Macs Intel antiguos. No libera recursos de forma significativa.",
+        "en": "More immediate feel, useful on older Intel Macs. It does not free meaningful resources."
+      },
       "gui_steps": {
-        "es": ["Ajustes del Sistema → Accesibilidad → Pantalla → «Reducir movimiento» (efecto parecido y soportado oficialmente)."],
-        "en": ["System Settings → Accessibility → Display → «Reduce motion» (similar, officially supported effect)."]
+        "es": [
+          "Ajustes del Sistema → Accesibilidad → Pantalla → «Reducir movimiento» (efecto parecido y soportado oficialmente)."
+        ],
+        "en": [
+          "System Settings → Accessibility → Display → «Reduce motion» (similar, officially supported effect)."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false",
@@ -62,29 +102,50 @@
       "modifies_system": true,
       "automatable": true,
       "safe_filter": true,
-      "kits": ["old-pc"],
+      "kits": [
+        "old-pc"
+      ],
       "sources": []
     },
     {
       "id": "mac-reduce-transparency",
       "block_id": "mac-aesthetics",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "rendimiento",
       "risk": "seguro",
-      "title": { "es": "Reducir transparencia (solo GUI)", "en": "Reduce transparency (GUI only)" },
+      "title": {
+        "es": "Reducir transparencia (solo GUI)",
+        "en": "Reduce transparency (GUI only)"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "docs",
       "tested_by_fn": false,
-      "before": { "es": "Barras y paneles translúcidos.", "en": "Translucent bars and panels." },
-      "after": { "es": "Se cambia desde Ajustes del Sistema. No se escribe ninguna clave a mano (defaults sobre com.apple.universalaccess está restringido en macOS recientes).", "en": "Changed from System Settings. No key is written by hand (defaults on com.apple.universalaccess is restricted on recent macOS)." },
-      "impact": { "es": "Ayuda en Macs Intel con GPU integrada antigua; en Apple Silicon el efecto es mínimo.", "en": "Helps Intel Macs with old integrated GPUs; on Apple Silicon the effect is minimal." },
+      "before": {
+        "es": "Barras y paneles translúcidos.",
+        "en": "Translucent bars and panels."
+      },
+      "after": {
+        "es": "Se cambia desde Ajustes del Sistema. No se escribe ninguna clave a mano (defaults sobre com.apple.universalaccess está restringido en macOS recientes).",
+        "en": "Changed from System Settings. No key is written by hand (defaults on com.apple.universalaccess is restricted on recent macOS)."
+      },
+      "impact": {
+        "es": "Ayuda en Macs Intel con GPU integrada antigua; en Apple Silicon el efecto es mínimo.",
+        "en": "Helps Intel Macs with old integrated GPUs; on Apple Silicon the effect is minimal."
+      },
       "gui_steps": {
-        "es": ["Ajustes del Sistema → Accesibilidad → Pantalla → «Reducir transparencia»."],
-        "en": ["System Settings → Accessibility → Display → «Reduce transparency»."]
+        "es": [
+          "Ajustes del Sistema → Accesibilidad → Pantalla → «Reducir transparencia»."
+        ],
+        "en": [
+          "System Settings → Accessibility → Display → «Reduce transparency»."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "# Solo GUI: Ajustes del Sistema -> Accesibilidad -> Pantalla -> Reducir transparencia",
@@ -94,29 +155,50 @@
       "modifies_system": true,
       "automatable": false,
       "safe_filter": true,
-      "kits": ["old-pc"],
+      "kits": [
+        "old-pc"
+      ],
       "sources": []
     },
     {
       "id": "mac-show-extensions",
       "block_id": "mac-aesthetics",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "estetica",
       "risk": "seguro",
-      "title": { "es": "Mostrar extensiones de archivo en Finder", "en": "Show file extensions in Finder" },
+      "title": {
+        "es": "Mostrar extensiones de archivo en Finder",
+        "en": "Show file extensions in Finder"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "docs",
       "tested_by_fn": false,
-      "before": { "es": "Extensiones ocultas para tipos conocidos.", "en": "Extensions hidden for known types." },
-      "after": { "es": "defaults write NSGlobalDomain AppleShowAllExtensions = true y reinicio de Finder.", "en": "defaults write NSGlobalDomain AppleShowAllExtensions = true and Finder restart." },
-      "impact": { "es": "Más claridad y seguridad; sin costo de rendimiento.", "en": "More clarity and safety; no performance cost." },
+      "before": {
+        "es": "Extensiones ocultas para tipos conocidos.",
+        "en": "Extensions hidden for known types."
+      },
+      "after": {
+        "es": "defaults write NSGlobalDomain AppleShowAllExtensions = true y reinicio de Finder.",
+        "en": "defaults write NSGlobalDomain AppleShowAllExtensions = true and Finder restart."
+      },
+      "impact": {
+        "es": "Más claridad y seguridad; sin costo de rendimiento.",
+        "en": "More clarity and safety; no performance cost."
+      },
       "gui_steps": {
-        "es": ["Finder → Ajustes → Avanzado → «Mostrar todas las extensiones de archivo»."],
-        "en": ["Finder → Settings → Advanced → «Show all filename extensions»."]
+        "es": [
+          "Finder → Ajustes → Avanzado → «Mostrar todas las extensiones de archivo»."
+        ],
+        "en": [
+          "Finder → Settings → Advanced → «Show all filename extensions»."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "defaults write NSGlobalDomain AppleShowAllExtensions -bool true\nkillall Finder",
@@ -126,29 +208,50 @@
       "modifies_system": true,
       "automatable": true,
       "safe_filter": true,
-      "kits": ["fresh-install"],
+      "kits": [
+        "fresh-install"
+      ],
       "sources": []
     },
     {
       "id": "mac-spotlight-off",
       "block_id": "mac-services",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "rendimiento",
       "risk": "intermedio",
-      "title": { "es": "Pausar indexación de Spotlight", "en": "Pause Spotlight indexing" },
+      "title": {
+        "es": "Pausar indexación de Spotlight",
+        "en": "Pause Spotlight indexing"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "docs",
       "tested_by_fn": false,
-      "before": { "es": "Spotlight indexa en segundo plano (mds/mdworker).", "en": "Spotlight indexes in the background (mds/mdworker)." },
-      "after": { "es": "sudo mdutil -a -i off desactiva la indexación en los volúmenes.", "en": "sudo mdutil -a -i off disables indexing on volumes." },
-      "impact": { "es": "Útil temporalmente si mds/mdworker consumen CPU (tras migrar o restaurar). Costo: Spotlight deja de encontrar archivos nuevos. Verifica el consumo en Monitor de Actividad antes.", "en": "Useful temporarily if mds/mdworker eat CPU (after a migration or restore). Cost: Spotlight stops finding new files. Check usage in Activity Monitor first." },
+      "before": {
+        "es": "Spotlight indexa en segundo plano (mds/mdworker).",
+        "en": "Spotlight indexes in the background (mds/mdworker)."
+      },
+      "after": {
+        "es": "sudo mdutil -a -i off desactiva la indexación en los volúmenes.",
+        "en": "sudo mdutil -a -i off disables indexing on volumes."
+      },
+      "impact": {
+        "es": "Útil temporalmente si mds/mdworker consumen CPU (tras migrar o restaurar). Costo: Spotlight deja de encontrar archivos nuevos. Verifica el consumo en Monitor de Actividad antes.",
+        "en": "Useful temporarily if mds/mdworker eat CPU (after a migration or restore). Cost: Spotlight stops finding new files. Check usage in Activity Monitor first."
+      },
       "gui_steps": {
-        "es": ["Ajustes del Sistema → Siri y Spotlight → Privacidad de Spotlight: añade carpetas a excluir (más suave que apagarlo todo)."],
-        "en": ["System Settings → Siri & Spotlight → Spotlight Privacy: add folders to exclude (gentler than turning it all off)."]
+        "es": [
+          "Ajustes del Sistema → Siri y Spotlight → Privacidad de Spotlight: añade carpetas a excluir (más suave que apagarlo todo)."
+        ],
+        "en": [
+          "System Settings → Siri & Spotlight → Spotlight Privacy: add folders to exclude (gentler than turning it all off)."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "sudo mdutil -a -i off",
@@ -158,29 +261,50 @@
       "modifies_system": true,
       "automatable": true,
       "safe_filter": false,
-      "kits": ["old-pc"],
+      "kits": [
+        "old-pc"
+      ],
       "sources": []
     },
     {
       "id": "mac-login-audit",
       "block_id": "mac-services",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "rendimiento",
       "risk": "seguro",
-      "title": { "es": "Auditar elementos de inicio y agentes (solo lectura)", "en": "Audit login items and agents (read-only)" },
+      "title": {
+        "es": "Auditar elementos de inicio y agentes (solo lectura)",
+        "en": "Audit login items and agents (read-only)"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "docs",
       "tested_by_fn": false,
-      "before": { "es": "Apps y utilidades se registran para abrirse al iniciar sesión.", "en": "Apps and utilities register to launch at login." },
-      "after": { "es": "Lista agentes y daemons instalados. No modifica nada.", "en": "Lists installed agents and daemons. Changes nothing." },
-      "impact": { "es": "Te dice qué se ejecuta solo; lo desactivas tú desde Ajustes del Sistema.", "en": "Tells you what launches on its own; you disable it from System Settings." },
+      "before": {
+        "es": "Apps y utilidades se registran para abrirse al iniciar sesión.",
+        "en": "Apps and utilities register to launch at login."
+      },
+      "after": {
+        "es": "Lista agentes y daemons instalados. No modifica nada.",
+        "en": "Lists installed agents and daemons. Changes nothing."
+      },
+      "impact": {
+        "es": "Te dice qué se ejecuta solo; lo desactivas tú desde Ajustes del Sistema.",
+        "en": "Tells you what launches on its own; you disable it from System Settings."
+      },
       "gui_steps": {
-        "es": ["Ajustes del Sistema → General → Ítems de inicio de sesión: quita lo que no uses y revisa «Permitir en segundo plano»."],
-        "en": ["System Settings → General → Login Items: remove what you do not use and review «Allow in the Background»."]
+        "es": [
+          "Ajustes del Sistema → General → Ítems de inicio de sesión: quita lo que no uses y revisa «Permitir en segundo plano»."
+        ],
+        "en": [
+          "System Settings → General → Login Items: remove what you do not use and review «Allow in the Background»."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "ls -1 ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons 2>/dev/null\nlaunchctl list | head -n 40",
@@ -190,29 +314,51 @@
       "modifies_system": false,
       "automatable": true,
       "safe_filter": true,
-      "kits": ["fresh-install", "old-pc"],
+      "kits": [
+        "fresh-install",
+        "old-pc"
+      ],
       "sources": []
     },
     {
       "id": "mac-brew-starship",
       "block_id": "mac-terminal",
-      "os": ["macos-apple-silicon", "macos-intel"],
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
       "linux_base": null,
       "desktop_env": null,
       "laptop_brand": null,
       "device": "any",
       "mode": "estetica",
       "risk": "seguro",
-      "title": { "es": "Terminal rápida: Starship + fastfetch con Homebrew", "en": "Fast terminal: Starship + fastfetch with Homebrew" },
+      "title": {
+        "es": "Terminal rápida: Starship + fastfetch con Homebrew",
+        "en": "Fast terminal: Starship + fastfetch with Homebrew"
+      },
       "tested_versions": "macos-apple-silicon, macos-intel",
       "verification": "needs-test",
       "tested_by_fn": false,
-      "before": { "es": "Zsh con el prompt por defecto.", "en": "Zsh with the default prompt." },
-      "after": { "es": "Se instalan fastfetch y starship con Homebrew y se añade una línea a ~/.zshrc (con copia de seguridad). Requiere Homebrew (brew.sh).", "en": "fastfetch and starship are installed with Homebrew and one line is added to ~/.zshrc (backed up). Requires Homebrew (brew.sh)." },
-      "impact": { "es": "Pequeño retardo por prompt (pocos ms). Íconos con Nerd Font.", "en": "Small per-prompt delay (a few ms). Icons need a Nerd Font." },
+      "before": {
+        "es": "Zsh con el prompt por defecto.",
+        "en": "Zsh with the default prompt."
+      },
+      "after": {
+        "es": "Se instalan fastfetch y starship con Homebrew y se añade una línea a ~/.zshrc (con copia de seguridad). Requiere Homebrew (brew.sh).",
+        "en": "fastfetch and starship are installed with Homebrew and one line is added to ~/.zshrc (backed up). Requires Homebrew (brew.sh)."
+      },
+      "impact": {
+        "es": "Pequeño retardo por prompt (pocos ms). Íconos con Nerd Font.",
+        "en": "Small per-prompt delay (a few ms). Icons need a Nerd Font."
+      },
       "gui_steps": {
-        "es": ["Instala una Nerd Font y selecciónala en Terminal/iTerm2 → Perfil → Texto."],
-        "en": ["Install a Nerd Font and select it in Terminal/iTerm2 → Profile → Text."]
+        "es": [
+          "Instala una Nerd Font y selecciónala en Terminal/iTerm2 → Perfil → Texto."
+        ],
+        "en": [
+          "Install a Nerd Font and select it in Terminal/iTerm2 → Profile → Text."
+        ]
       },
       "shell": "bash",
       "cmd_apply": "brew install fastfetch starship\ntouch ~/.zshrc\ncp ~/.zshrc ~/.zshrc.fastneat.bak\necho 'eval \"$(starship init zsh)\" # fastneat' >> ~/.zshrc",
@@ -222,8 +368,406 @@
       "modifies_system": true,
       "automatable": true,
       "safe_filter": true,
-      "kits": ["terminal", "visual-recipe"],
-      "sources": ["https://brew.sh", "https://starship.rs"]
+      "kits": [
+        "terminal",
+        "visual-recipe"
+      ],
+      "sources": [
+        "https://brew.sh",
+        "https://starship.rs"
+      ]
+    },
+    {
+      "id": "mac-startup-mute",
+      "block_id": "mac-services",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Silenciar el sonido de arranque de Mac (Startup Chime)",
+        "en": "Mute Mac startup chime"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "El Mac emite el acorde de inicio al encender si el volumen del sistema estaba activo.",
+        "en": "The Mac plays the startup chime on boot if system volume was active."
+      },
+      "after": {
+        "es": "Se escribe StartupMute=%01 en NVRAM para mantener silencioso el encendido.",
+        "en": "StartupMute=%01 is written to NVRAM to keep boot silent."
+      },
+      "impact": {
+        "es": "Solo estético/sonoro, sin impacto en rendimiento.",
+        "en": "Purely aesthetic/audio preference, no performance impact."
+      },
+      "gui_steps": {
+        "es": [
+          "Ajustes del Sistema → Sonido → desactiva «Reproducir sonido al arrancar»."
+        ],
+        "en": [
+          "System Settings → Sound → turn off «Play sound on startup»."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "sudo nvram StartupMute=%01",
+      "cmd_undo": "sudo nvram StartupMute=%00",
+      "requires_admin": true,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "visual-recipe"
+      ],
+      "sources": [
+        "https://support.apple.com/guide/mac-help/turn-mac-startup-sound-on-or-off-mchlp1112/mac"
+      ]
+    },
+    {
+      "id": "mac-dsstore-network-off",
+      "block_id": "mac-services",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "rendimiento",
+      "risk": "seguro",
+      "title": {
+        "es": "Evitar archivos .DS_Store en carpetas de red y memorias USB",
+        "en": "Prevent .DS_Store files on network shares and USB drives"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "Finder crea archivos ocultos .DS_Store en cada carpeta que abres dentro de discos externos o recursos compartidos.",
+        "en": "Finder creates hidden .DS_Store files in every folder you browse on external drives or network shares."
+      },
+      "after": {
+        "es": "DSDontWriteNetworkStores y DSDontWriteUSBStores quedan en true para el usuario.",
+        "en": "DSDontWriteNetworkStores and DSDontWriteUSBStores are set to true for the user."
+      },
+      "impact": {
+        "es": "Reduce escrituras innecesarias en red y evita dejar archivos basura al compartir pendrives con Windows o Linux.",
+        "en": "Cuts unnecessary network writes and avoids cluttering flash drives shared with Windows or Linux."
+      },
+      "gui_steps": {
+        "es": [
+          "No tiene interruptor gráfico; se configura con defaults write y requiere cerrar sesión o reiniciar Finder."
+        ],
+        "en": [
+          "No GUI switch; configured via defaults write and takes effect after sign-out or restarting Finder."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true\ndefaults write com.apple.desktopservices DSDontWriteUSBStores -bool true",
+      "cmd_undo": "defaults delete com.apple.desktopservices DSDontWriteNetworkStores\ndefaults delete com.apple.desktopservices DSDontWriteUSBStores",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "fresh-install"
+      ],
+      "sources": [
+        "https://support.apple.com/102064"
+      ]
+    },
+    {
+      "id": "mac-show-hidden-files",
+      "block_id": "mac-aesthetics",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Mostrar archivos y carpetas ocultos en Finder por defecto",
+        "en": "Show hidden files and folders in Finder by default"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "Finder oculta archivos que empiezan por punto (.zshrc, .config, .git) salvo que pulses Cmd+Shift+.",
+        "en": "Finder hides dotfiles (.zshrc, .config, .git) unless you press Cmd+Shift+."
+      },
+      "after": {
+        "es": "AppleShowAllFiles pasa a true y se reinicia Finder.",
+        "en": "AppleShowAllFiles is set to true and Finder is restarted."
+      },
+      "impact": {
+        "es": "Facilita editar archivos de configuración sin pasar siempre por terminal; sin costo de rendimiento.",
+        "en": "Makes editing dotfiles easier without always opening a terminal; zero performance cost."
+      },
+      "gui_steps": {
+        "es": [
+          "En cualquier ventana de Finder puedes alternar al instante con el atajo Cmd + Shift + Punto (.)."
+        ],
+        "en": [
+          "In any Finder window you can toggle immediately with Cmd + Shift + Period (.)."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "defaults write com.apple.finder AppleShowAllFiles -bool true\nkillall Finder",
+      "cmd_undo": "defaults write com.apple.finder AppleShowAllFiles -bool false\nkillall Finder",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "fresh-install",
+        "visual-recipe"
+      ],
+      "sources": []
+    },
+    {
+      "id": "mac-screenshots-folder",
+      "block_id": "mac-aesthetics",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Guardar capturas de pantalla en ~/Pictures/Screenshots (sin llenar el Escritorio)",
+        "en": "Save screenshots to ~/Pictures/Screenshots (keep Desktop clean)"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "macOS guarda todas las capturas directamente sobre el Escritorio.",
+        "en": "macOS saves every screenshot directly onto the Desktop."
+      },
+      "after": {
+        "es": "Crea ~/Pictures/Screenshots, lo define en com.apple.screencapture y reinicia SystemUIServer.",
+        "en": "Creates ~/Pictures/Screenshots, sets it in com.apple.screencapture, and restarts SystemUIServer."
+      },
+      "impact": {
+        "es": "Mantiene el Escritorio despejado y ordenado sin instalar utilidades externas.",
+        "en": "Keeps the Desktop tidy without installing third-party utilities."
+      },
+      "gui_steps": {
+        "es": [
+          "Pulsa Cmd + Shift + 5 → Opciones → Guardar en → Otra ubicación → selecciona Imágenes/Screenshots."
+        ],
+        "en": [
+          "Press Cmd + Shift + 5 → Options → Save to → Other Location → pick Pictures/Screenshots."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "mkdir -p \"$HOME/Pictures/Screenshots\"\ndefaults write com.apple.screencapture location \"$HOME/Pictures/Screenshots\"\nkillall SystemUIServer",
+      "cmd_undo": "defaults write com.apple.screencapture location \"$HOME/Desktop\"\nkillall SystemUIServer",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "fresh-install",
+        "visual-recipe"
+      ],
+      "sources": [
+        "https://support.apple.com/guide/mac-help/take-a-screenshot-mh26782/mac"
+      ]
+    },
+    {
+      "id": "mac-finder-path-status",
+      "block_id": "mac-aesthetics",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Mostrar barra de ruta y barra de estado en Finder",
+        "en": "Show path bar and status bar in Finder"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "Finder oculta la ruta completa de carpetas y el contador de elementos y espacio libre.",
+        "en": "Finder hides the full folder path and the item count / free space bar."
+      },
+      "after": {
+        "es": "Activa ShowPathbar y ShowStatusBar en com.apple.finder y reinicia Finder.",
+        "en": "Enables ShowPathbar and ShowStatusBar in com.apple.finder and restarts Finder."
+      },
+      "impact": {
+        "es": "Mejora la navegación y deja visible cuánto espacio libre queda en el SSD sin costo de rendimiento.",
+        "en": "Improves navigation and keeps remaining SSD free space visible at zero performance cost."
+      },
+      "gui_steps": {
+        "es": [
+          "Abre Finder → menú superior «Visualización» → «Mostrar barra de ruta» y «Mostrar barra de estado»."
+        ],
+        "en": [
+          "Open Finder → top menu «View» → «Show Path Bar» and «Show Status Bar»."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "defaults write com.apple.finder ShowPathbar -bool true\ndefaults write com.apple.finder ShowStatusBar -bool true\nkillall Finder",
+      "cmd_undo": "defaults write com.apple.finder ShowPathbar -bool false\ndefaults write com.apple.finder ShowStatusBar -bool false\nkillall Finder",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "fresh-install",
+        "visual-recipe"
+      ],
+      "sources": [
+        "https://support.apple.com/guide/mac-help/see-the-path-to-a-folder-mchlp1774/mac"
+      ]
+    },
+    {
+      "id": "mac-zsh-autosuggestions-brew",
+      "block_id": "mac-terminal",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Zsh: autocompletado por historial y resaltado de sintaxis con Homebrew",
+        "en": "Zsh: history autosuggestions and syntax highlighting via Homebrew"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "Zsh en macOS no sugiere comandos previos ni resalta errores de sintaxis mientras escribes.",
+        "en": "Default macOS Zsh does not suggest previous commands or highlight syntax errors as you type."
+      },
+      "after": {
+        "es": "Instala zsh-autosuggestions y zsh-syntax-highlighting vía Homebrew y los carga desde ~/.zshrc (con respaldo previo).",
+        "en": "Installs zsh-autosuggestions and zsh-syntax-highlighting via Homebrew and sources them in ~/.zshrc (with backup)."
+      },
+      "impact": {
+        "es": "Hace mucho más ágil la terminal sin instalar frameworks pesados como Oh My Zsh.",
+        "en": "Makes the terminal much faster to use without installing heavy frameworks like Oh My Zsh."
+      },
+      "gui_steps": {
+        "es": [
+          "Requiere Homebrew instalado (brew.sh).",
+          "Ejecuta el comando y abre una pestaña nueva en Terminal o iTerm2."
+        ],
+        "en": [
+          "Requires Homebrew installed (brew.sh).",
+          "Run the command and open a new tab in Terminal or iTerm2."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "brew install zsh-autosuggestions zsh-syntax-highlighting\n[ -f \"$HOME/.zshrc\" ] || touch \"$HOME/.zshrc\"\ncp \"$HOME/.zshrc\" \"$HOME/.zshrc.fastneat-zsh.bak\"\nPREFIX=$(brew --prefix)\ngrep -q \"zsh-autosuggestions.zsh\" \"$HOME/.zshrc\" || echo \"source $PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh # fastneat\" >> \"$HOME/.zshrc\"\ngrep -q \"zsh-syntax-highlighting.zsh\" \"$HOME/.zshrc\" || echo \"source $PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh # fastneat\" >> \"$HOME/.zshrc\"",
+      "cmd_undo": "[ -f \"$HOME/.zshrc.fastneat-zsh.bak\" ] && mv \"$HOME/.zshrc.fastneat-zsh.bak\" \"$HOME/.zshrc\"\nbrew uninstall zsh-autosuggestions zsh-syntax-highlighting",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "terminal"
+      ],
+      "sources": [
+        "https://github.com/zsh-users/zsh-autosuggestions",
+        "https://github.com/zsh-users/zsh-syntax-highlighting"
+      ]
+    },
+    {
+      "id": "mac-nerd-font-jetbrains",
+      "block_id": "mac-terminal",
+      "os": [
+        "macos-apple-silicon",
+        "macos-intel"
+      ],
+      "linux_base": null,
+      "desktop_env": null,
+      "laptop_brand": null,
+      "device": "any",
+      "mode": "estetica",
+      "risk": "seguro",
+      "title": {
+        "es": "Instalar JetBrainsMono Nerd Font con Homebrew (íconos para Starship)",
+        "en": "Install JetBrainsMono Nerd Font via Homebrew (icons for Starship)"
+      },
+      "tested_versions": "macos-apple-silicon, macos-intel",
+      "verification": "docs",
+      "tested_by_fn": false,
+      "before": {
+        "es": "Las fuentes del sistema de macOS no incluyen los glifos de Starship ni fastfetch.",
+        "en": "Built-in macOS fonts do not include Starship or fastfetch glyphs."
+      },
+      "after": {
+        "es": "Instala el cask oficial font-jetbrains-mono-nerd-font mediante Homebrew.",
+        "en": "Installs the official font-jetbrains-mono-nerd-font cask via Homebrew."
+      },
+      "impact": {
+        "es": "Solo estético; deja listos los íconos en Terminal, iTerm2, Kitty o Alacritty.",
+        "en": "Purely cosmetic; enables icons in Terminal, iTerm2, Kitty, or Alacritty."
+      },
+      "gui_steps": {
+        "es": [
+          "Abre Terminal → Ajustes → Perfiles → Texto → Tipo de letra → Cambiar.",
+          "Selecciona «JetBrainsMono Nerd Font»."
+        ],
+        "en": [
+          "Open Terminal → Settings → Profiles → Text → Font → Change.",
+          "Select «JetBrainsMono Nerd Font»."
+        ]
+      },
+      "shell": "bash",
+      "cmd_apply": "brew install --cask font-jetbrains-mono-nerd-font",
+      "cmd_undo": "brew uninstall --cask font-jetbrains-mono-nerd-font",
+      "requires_admin": false,
+      "reboot": false,
+      "modifies_system": true,
+      "automatable": true,
+      "safe_filter": true,
+      "kits": [
+        "terminal",
+        "visual-recipe"
+      ],
+      "sources": [
+        "https://www.nerdfonts.com"
+      ]
     }
   ]
 }
