@@ -407,6 +407,42 @@ tr:last-child td { border-bottom: 0; }
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- Reserva de altura anti-CLS (PageSpeed) ---------- */
+#goal-options {
+  min-height: 92px;
+}
+#mount-profile {
+  min-height: 220px;
+}
+#mount-backup {
+  min-height: 90px;
+}
+#mount-kits {
+  min-height: 290px;
+}
+#mount-fichas {
+  min-height: 1200px;
+}
+#mount-selbar {
+  min-height: 64px;
+}
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+@media (max-width: 760px) {
+  #goal-options {
+    min-height: 295px;
+  }
+  #mount-profile {
+    min-height: 440px;
+  }
+  #mount-kits {
+    min-height: 680px;
+  }
+}
+
 /* ---------- 15. Impresión ---------- */
 @media print {
   body { background: #fff; color: #000; }
