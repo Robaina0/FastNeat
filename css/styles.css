@@ -407,24 +407,69 @@ tr:last-child td { border-bottom: 0; }
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- Reserva de altura anti-CLS (PageSpeed) ---------- */
+/* ---------- 14b. Mejoras visuales, contraste AA y anti-CLS ---------- */
+:root {
+  --text-faint: #94A3B8;
+}
+
+/* 1. Profundidad y micro-interacciones */
+.hero {
+  background: radial-gradient(ellipse 75% 65% at 50% -15%, rgba(59, 130, 246, 0.11), transparent 70%);
+}
+.goal, .kit, .ficha, .btn {
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.goal:hover, .kit:hover {
+  background: #121C33;
+  transform: translateY(-1px);
+}
+.ficha:hover {
+  border-color: var(--border-strong);
+}
+
+/* 2. Jerarquía y escaneo rápido en fichas y navegación */
+.ficha {
+  border-left: 3px solid var(--border-strong);
+}
+.ficha:has(.risk-seguro) {
+  border-left-color: var(--ok);
+}
+.ficha:has(.risk-intermedio) {
+  border-left-color: var(--warn);
+}
+.ficha:has(.risk-avanzado) {
+  border-left-color: var(--danger);
+}
+.ficha.is-selected {
+  border-color: var(--accent);
+}
+.code pre {
+  max-height: 280px;
+  scrollbar-width: thin;
+}
+.nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* 3. Reserva de altura anti-CLS (PageSpeed) */
 #goal-options {
-  min-height: 92px;
+  min-height: 128px;
 }
 #mount-profile {
-  min-height: 220px;
+  min-height: 310px;
 }
 #mount-backup {
-  min-height: 90px;
+  min-height: 115px;
 }
 #mount-kits {
-  min-height: 290px;
+  min-height: 360px;
 }
 #mount-fichas {
-  min-height: 1200px;
+  min-height: 1400px;
 }
 #mount-selbar {
-  min-height: 64px;
+  min-height: 68px;
 }
 .site-footer {
   content-visibility: auto;
@@ -433,16 +478,15 @@ tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 760px) {
   #goal-options {
-    min-height: 295px;
+    min-height: 350px;
   }
   #mount-profile {
-    min-height: 440px;
+    min-height: 520px;
   }
   #mount-kits {
-    min-height: 680px;
+    min-height: 760px;
   }
 }
-
 /* ---------- 15. Impresión ---------- */
 @media print {
   body { background: #fff; color: #000; }
