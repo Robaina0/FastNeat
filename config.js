@@ -16,7 +16,7 @@
     /* ---------- Identidad ---------- */
     projectName: "FastNeat",
     shortName: "FN",
-    version: "0.1.0",
+    version: "0.2.0",
     tagline: {
       es: "Optimiza, personaliza y diagnostica tu equipo sin humo.",
       en: "Optimize, customize and diagnose your machine. No smoke."

@@ -314,9 +314,9 @@ textarea { min-height: 120px; resize: vertical; }
 .check input { margin-top: .28rem; accent-color: var(--accent-strong); cursor: pointer; }
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1rem; }
 .filters .field { min-width: 180px; flex: 1 1 180px; }
-.searchbox { max-width: 520px; }
+.searchbox { max-width: 520px; margin-bottom: 1rem; }
 
-.pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pills { display: flex; flex-wrap: wrap; gap: .6rem .45rem; margin-bottom: 1rem; }
 .pill {
   display: inline-flex; align-items: center; justify-content: center; gap: .42rem;
   background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border);
@@ -341,12 +341,17 @@ textarea { min-height: 120px; resize: vertical; }
 .card ul, .card ol { padding-left: 1.2rem; }
 details.card > summary { cursor: pointer; font-weight: 600; }
 details.card[open] > summary { margin-bottom: .65rem; }
-.grid { display: grid; gap: .95rem; }
+.grid { display: grid; gap: 1rem; margin-bottom: 1.1rem; }
+.grid:last-child { margin-bottom: 0; }
 .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 @media (max-width: 700px) {
   .grid.cols-2 { grid-template-columns: 1fr; }
 }
+.grid > .card { display: flex; flex-direction: column; gap: .85rem; }
+.grid > .card > .notice:last-child { margin-top: auto; }
+
 .kv { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: .35rem 1rem; margin: 0; font-size: .92rem; }
 .kv dt { color: var(--text-dim); }
 .kv dd { margin: 0; min-width: 0; }
@@ -502,7 +507,7 @@ tr:last-child td { border-bottom: 0; }
 tr.is-selected td { background: var(--accent-soft); }
 
 /* ---------- 13. Bloques de Etapa C ---------- */
-.tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .6rem .45rem; margin-bottom: 1rem; }
 .tabs a:not(.pill):not(.btn) { border-bottom: 2px solid transparent; }
 .tabs a.is-active:not(.pill):not(.btn),
 .tabs a[aria-current="page"]:not(.pill):not(.btn) { border-bottom-color: var(--accent); }
@@ -511,12 +516,53 @@ tr.is-selected td { background: var(--accent-soft); }
 
 .os-heading { display: flex; align-items: center; gap: .45rem; }
 
+/* Tarjetas grandes apiladas directamente dentro de una sección: 1.15rem entre ellas
+   (antes se tocaban: .card no tenía margen). margin-top evita sobrante al final de la sección. */
+.section-block > .card + .card,
+.section-block > .card + .notice,
+.section-block > .notice + .card,
+.section-block > .card + .stack,
+.section-block > .stack + .card { margin-top: 1.15rem; }
+
+/* Subtítulos internos de sección (Windows, Linux, Comandos...): aire arriba y abajo.
+   Solo hijos directos de la sección o de su .stack/.tab-panel; los h4 dentro de .card no se tocan. */
+.section-block > h4,
+.section-block > .stack > h4,
+.section-block > .tab-panel > h4,
+h4.os-heading { margin-top: 1.5rem; margin-bottom: .75rem; }
+/* Justo debajo del título de sección o al inicio del contenedor no hace falta el aire superior */
+.section-block > h3 + h4,
+.section-block > .stack > h4:first-child,
+.section-block > .tab-panel > h4:first-child,
+.section-block > h3 + h4.os-heading { margin-top: 0; }
+
+/* Software: filtros de SO y de categoría, cada uno en su recuadro suave */
+.filter-box {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--r-l);
+  padding: .65rem .85rem;
+  margin-bottom: .85rem;
+  min-width: 0;
+}
+.filter-box--cat { margin-bottom: 1.1rem; }
+.filter-box > .tabs { margin-bottom: 0; }
+
 .entry {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l);
-  padding: .95rem 1.15rem; margin-bottom: .85rem; min-width: 0;
+  padding: .95rem 1.15rem; margin-bottom: 1.15rem; min-width: 0;
   box-shadow: inset 0 1px 0 var(--highlight-top);
 }
 .entry > :last-child { margin-bottom: 0; }
+/* .entry dentro de una .card (primeros auxilios, etc.): sin borde ni fondo propios; la tarjeta externa ya es el recuadro */
+.card .entry {
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  padding: 0; margin-bottom: 1rem;
+}
+.card .entry:last-child { margin-bottom: 0; }
 .entry.is-selected {
   border-color: var(--accent);
   background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, var(--surface) 100%);

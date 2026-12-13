@@ -781,7 +781,9 @@
       });
     }));
 
-    m.appendChild(section(t('soft.table'), osTabs, catTabs, tableWrap));
+    var osBox = U.el('div', { class: 'filter-box filter-box--os' }, osTabs);
+    var catBox = U.el('div', { class: 'filter-box filter-box--cat' }, catTabs);
+    m.appendChild(section(t('soft.table'), osBox, catBox, tableWrap));
 
     /* Consejos de navegador */
     var bt = d.browser_tips;
@@ -1144,7 +1146,7 @@
           U.el('h3', { text: L(e.claim) }),
           U.el('span', { class: 'badge verdict-' + v, text: L((d.verdicts || {})[v]) || v })),
         U.el('p', { text: L(e.explanation) }),
-        e.alternative ? U.el('p', null, U.el('strong', { text: t('smoke.alternative') + ': ' }), L(e.alternative)) : null);
+e.alternative ? U.el('p', null, U.el('strong', { text: t('smoke.alternative') + ': ' }), L(e.alternative).replace(/^(Alternativa real|Real alternative)\s*:\s*/i, '')) : null);
       if (smokeFocus === e.id) node.classList.add('is-selected');
       smokeListEl.appendChild(node);
     });
